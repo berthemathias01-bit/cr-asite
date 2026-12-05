@@ -45,7 +45,7 @@ const note = s => { console.log(s); log.push(s); };
       const tmp = path.join(require('os').tmpdir(), 'site-' + tag + '.html'); fs.writeFileSync(tmp, html);
       for (const [n, vp] of [['5-site-' + tag + '-ordinateur', { width: 1440, height: 900 }], ['6-site-' + tag + '-telephone', { width: 390, height: 844 }]]) {
         const c2 = await browser.newContext({ viewport: vp, deviceScaleFactor: 2, locale: 'fr-FR', timezoneId: 'Europe/Paris', isMobile: vp.width < 500, hasTouch: vp.width < 500 });
-        const p2 = await c2.newPage(); await p2.goto('file://' + tmp); await p2.waitForLoadState('networkidle').catch(() => {}); await p2.waitForTimeout(6000);
+        const p2 = await c2.newPage(); await p2.goto('file://' + tmp); await p2.waitForLoadState('networkidle').catch(() => {}); for (let y = 0; y < 8; y++) { await p2.mouse.wheel(0, 700); await p2.waitForTimeout(600); } await p2.waitForTimeout(5000); await p2.evaluate(() => window.scrollTo(0, 0)); await p2.waitForTimeout(800);
         await p2.screenshot({ path: `${OUT}/${n}.png`, fullPage: true }); await c2.close();
       }
       await page.goto(APP + '#recherche'); await page.waitForSelector('.card', { timeout: 150000 }); await page.waitForTimeout(2500);

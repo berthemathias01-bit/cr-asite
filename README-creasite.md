@@ -1,4 +1,4 @@
-# Repère
+# Créasite
 
 Version gratuite d'un outil comme Slayte : trouver les commerces sans site internet, leur créer un site et le leur vendre.
 Un seul fichier, `index.html`. Pas de compte, pas de serveur, pas de crédits.
@@ -22,7 +22,7 @@ Tes prospects restent dans ton navigateur (localStorage). Pense à faire « Sauv
 
 ## Comparatif avec Slayte (décembre 2026)
 
-| | Slayte | Repère |
+| | Slayte | Créasite |
 |---|---|---|
 | Prix | 1 recherche et 1 site gratuits, puis 19,99 à 49,99 € HT par mois, crédits qui expirent chaque mois | Gratuit, sans limite |
 | Compte | Obligatoire, même pour voir la recherche | Aucun |

@@ -1,0 +1,59 @@
+const { chromium } = require('playwright');
+const fs = require('fs'), path = require('path');
+const OUT = path.join(process.cwd(), 'apercu'); fs.mkdirSync(OUT, { recursive: true });
+const APP = 'file://' + path.join(process.cwd(), 'index.html');
+const VILLE = process.env.VILLE || 'Armentières';
+const log = [];
+const note = s => { console.log(s); log.push(s); };
+(async () => {
+  const browser = await chromium.launch();
+  try {
+    const ctx = await browser.newContext({ viewport: { width: 1440, height: 900 }, deviceScaleFactor: 2, locale: 'fr-FR', timezoneId: 'Europe/Paris' });
+    const page = await ctx.newPage();
+    page.on('pageerror', e => note('pageerror: ' + e.message));
+    await page.goto(APP + '#kit'); await page.fill('#k-me', 'Mathias');
+    await page.goto(APP + '#accueil'); await page.waitForLoadState('networkidle').catch(() => {}); await page.waitForTimeout(1500);
+    await page.screenshot({ path: `${OUT}/1-accueil.png` });
+    await page.fill('#h-city', VILLE); await page.selectOption('#h-trade', '*');
+    await page.click('#hform button');
+    await page.waitForSelector('.card', { timeout: 150000 });
+    await page.waitForTimeout(4000);
+    const counts = await page.evaluate(() => ['none', 'social', 'all'].map(k => k + ' ' + document.querySelector('#c-' + k).textContent).join(', '));
+    note('Recherche ' + VILLE + ' : ' + counts);
+    await page.evaluate(() => window.scrollTo(0, document.querySelector('#res').getBoundingClientRect().top + scrollY - 64));
+    await page.waitForTimeout(1500);
+    await page.screenshot({ path: `${OUT}/2-recherche.png` });
+    const cards = await page.$$eval('.card', cs => cs.map(c => c.innerText.replace(/\n+/g, ' | ')));
+    note('Premières fiches :\n' + cards.slice(0, 25).join('\n'));
+    // fiche la plus complète avec horaires si possible
+    const idx = await page.$$eval('.card', cs => { const i = cs.findIndex(c => /\d\d \d\d|\+33/.test(c.innerText)); return i < 0 ? 0 : i; });
+    const card = page.locator('.card').nth(idx);
+    await card.locator('[data-a=more]').click();
+    await page.locator('.card').nth(idx).locator('[data-a=owner]').click().catch(() => {});
+    await page.waitForSelector('.owner, .det .mute', { timeout: 30000 }).catch(() => {});
+    await page.waitForTimeout(2500);
+    await page.locator('.card').nth(idx).scrollIntoViewIfNeeded();
+    await page.screenshot({ path: `${OUT}/3-fiche.png` });
+    note('Fiche choisie : ' + (await page.locator('.card').nth(idx).innerText()).replace(/\n+/g, ' | '));
+    await page.locator('.card').nth(idx).locator('[data-a=site]').click();
+    await page.waitForTimeout(3000);
+    await page.screenshot({ path: `${OUT}/4-generateur.png` });
+    const html = await page.evaluate(() => document.querySelector('#g-frame').srcdoc);
+    const tmp = path.join(require('os').tmpdir(), 'site.html'); fs.writeFileSync(tmp, html);
+    for (const [n, vp] of [['5-site-ordinateur', { width: 1440, height: 900 }], ['6-site-telephone', { width: 390, height: 844 }]]) {
+      const c2 = await browser.newContext({ viewport: vp, deviceScaleFactor: 2, locale: 'fr-FR', timezoneId: 'Europe/Paris', isMobile: vp.width < 500, hasTouch: vp.width < 500 });
+      const p2 = await c2.newPage(); await p2.goto('file://' + tmp); await p2.waitForLoadState('networkidle').catch(() => {}); await p2.waitForTimeout(4000);
+      await p2.screenshot({ path: `${OUT}/${n}.png`, fullPage: true }); await c2.close();
+    }
+    const m = await browser.newContext({ viewport: { width: 390, height: 844 }, deviceScaleFactor: 2, isMobile: true, hasTouch: true, locale: 'fr-FR' });
+    const mp = await m.newPage(); await mp.goto(APP + '#accueil'); await mp.waitForTimeout(1500);
+    await mp.screenshot({ path: `${OUT}/7-accueil-telephone.png` });
+    await mp.fill('#h-city', VILLE); await mp.selectOption('#h-trade', '*'); await mp.click('#hform button');
+    await mp.waitForSelector('.card', { timeout: 150000 }); await mp.waitForTimeout(2500);
+    await mp.screenshot({ path: `${OUT}/8-recherche-telephone.png` });
+    await mp.click('#mswitch button[data-m=map]'); await mp.waitForTimeout(3500);
+    await mp.screenshot({ path: `${OUT}/9-carte-telephone.png` });
+  } catch (e) { note('ERREUR ' + e.message); }
+  fs.writeFileSync(`${OUT}/journal.txt`, log.join('\n') + '\n');
+  await browser.close();
+})();

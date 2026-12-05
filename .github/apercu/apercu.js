@@ -7,9 +7,10 @@ const log = [];
 const note = s => { console.log(s); log.push(s); };
 (async () => {
   const browser = await chromium.launch();
+  let page;
   try {
     const ctx = await browser.newContext({ viewport: { width: 1440, height: 900 }, deviceScaleFactor: 2, locale: 'fr-FR', timezoneId: 'Europe/Paris' });
-    const page = await ctx.newPage();
+    page = await ctx.newPage();
     page.on('pageerror', e => note('pageerror: ' + e.message));
     await page.goto(APP + '#kit'); await page.fill('#k-me', 'Mathias');
     await page.goto(APP + '#accueil'); await page.waitForLoadState('networkidle').catch(() => {}); await page.waitForTimeout(1500);
@@ -60,7 +61,7 @@ const note = s => { console.log(s); log.push(s); };
     await mp.screenshot({ path: `${OUT}/8-recherche-telephone.png` });
     await mp.click('#mswitch button[data-m=map]'); await mp.waitForTimeout(3500);
     await mp.screenshot({ path: `${OUT}/9-carte-telephone.png` });
-  } catch (e) { note('ERREUR ' + e.message); }
+  } catch (e) { note('ERREUR ' + e.message); if (page) { note('Statut affiché : ' + await page.locator('#status, .status, #res').first().innerText().catch(() => '?')); await page.screenshot({ path: `${OUT}/0-erreur.png` }).catch(() => {}); } }
   fs.writeFileSync(`${OUT}/journal.txt`, log.join('\n') + '\n');
   await browser.close();
 })();

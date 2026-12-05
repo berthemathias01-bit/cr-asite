@@ -13,7 +13,10 @@ Deux fichiers, `index.html` (l'appli) et `moteur.js` (le moteur qui fabrique les
   - Textes, prestations et ambiance adaptés au métier et au type de commerce : pizzeria, friterie, sushi, barbier, boucherie, fromagerie, plombier…
   - Formes graphiques générées pour chaque commerce, animations au défilement, effets au survol, compteurs, statut « ouvert maintenant » en direct.
   - Réservation en ligne adaptée au métier : rendez-vous, table, commande à emporter, devis ou séjour. Les créneaux suivent les horaires du commerce. La demande arrive déjà rédigée par SMS, WhatsApp ou e-mail, avec ajout à l'agenda. On peut aussi relier son outil actuel (Planity, TheFork…).
-  - Aperçu ordinateur et téléphone, photos, vrai avis client, mentions légales et données Google (schema.org). Le site se télécharge en un seul fichier HTML qui appartient au client.
+  - « Remplir depuis Google » : on colle le texte d'une fiche Google ou un lien Google Maps, et le nom, le métier, l'adresse, le téléphone, les horaires et la note se remplissent. L'adresse est vérifiée avec la Base Adresse Nationale et le gérant est cherché au registre des entreprises. Le commerce est ajouté aux prospects.
+  - Photos par emplacement (principale, présentation, galerie) : depuis l'ordinateur, par glisser-déposer, en collant une image copiée depuis Google (Ctrl+V) ou parmi des photos d'ambiance libres de droits (Openverse, auteur crédité si besoin). On clique sur une image ou un texte directement dans l'aperçu pour le changer.
+  - Plan Google Maps à partir du nom et de l'adresse, note Google affichée à partir de 4/5.
+  - Aperçu ordinateur et téléphone, vrai avis client, mentions légales et données Google (schema.org). Le site se télécharge en un seul fichier HTML qui appartient au client.
 - **Kit de vente** : script d'appel, SMS, mail, relance, réponses aux objections, calculateur de devis avec ce qu'il reste après cotisations.
 
 ## Données utilisées (gratuites)
@@ -21,9 +24,11 @@ Deux fichiers, `index.html` (l'appli) et `moteur.js` (le moteur qui fabrique les
 - Commerces : OpenStreetMap via l'API Overpass
 - Communes : geo.api.gouv.fr
 - Entreprises : recherche-entreprises.api.gouv.fr
+- Adresses : Base Adresse Nationale (api-adresse.data.gouv.fr)
+- Photos d'ambiance : Openverse (licences CC0, domaine public et CC BY)
 - Fond de carte : OpenStreetMap
 
-Tes prospects restent dans ton navigateur (localStorage). Pense à faire « Sauvegarder » de temps en temps.
+Tes prospects restent dans ton navigateur (localStorage), les photos aussi (IndexedDB). Pense à faire « Sauvegarder » de temps en temps.
 
 ## Comparatif avec Slayte (décembre 2026)
 
@@ -39,7 +44,7 @@ Tes prospects restent dans ton navigateur (localStorage). Pense à faire « Sauv
 | Prix conseillé | Fourchette sans explication | Devis détaillé et modifiable |
 | Export | Non | CSV et sauvegarde JSON |
 
-Limite à connaître : OpenStreetMap recense moins de commerces que Google, surtout dans les petites villes. Pour ceux trouvés sur Google Maps, utilise « Ajouter à la main » dans Prospects.
+Limite à connaître : OpenStreetMap recense moins de commerces que Google, surtout dans les petites villes. Pour ceux trouvés sur Google, colle leur fiche dans « Remplir depuis Google ».
 
 ## Utilisation
 

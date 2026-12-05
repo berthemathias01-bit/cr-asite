@@ -1068,7 +1068,7 @@ a.tile:hover{transform:translateY(-4px);border-color:var(--acc2)}
 .ni .no{font:var(--hw) 17px var(--fh);color:var(--acc2);font-stretch:var(--hs)}.ni:hover .no{color:inherit}
 .ni b{font:var(--hw) clamp(24px,3.2vw,44px)/1.05 var(--fh);letter-spacing:var(--hl);text-transform:var(--h2t);font-stretch:var(--hs)}
 .ni svg{width:28px;height:28px;fill:none;stroke:currentColor;stroke-width:1.8;transition:transform .4s}.ni:hover svg{transform:rotate(-45deg)}
-.ab{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.9fr);gap:clamp(40px,7vw,120px);align-items:center}
+.ab{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.9fr);gap:clamp(40px,7vw,120px);align-items:center}.ab.solo{grid-template-columns:minmax(0,1fr)}.ab.solo .big{max-width:25em}.inf.solo{grid-template-columns:minmax(0,1fr)}.inf.solo .hrs{max-width:560px}
 .big{font:var(--hw) clamp(26px,2.8vw,38px)/1.28 var(--fh);letter-spacing:var(--hl);font-stretch:var(--hs);margin:0 0 30px}
 .sig{display:flex;align-items:center;gap:16px;margin:0 0 30px;font:var(--hw) 26px/1 var(--fh);font-style:italic}.sig::before{content:"";width:40px;height:1.5px;background:var(--acc)}
 .ab .art{aspect-ratio:1}
@@ -1176,8 +1176,46 @@ ${grain}
 ${extra}`;
 }
 
+/* Édition directe dans l'aperçu de l'appli (jamais dans le site téléchargé) */
+function ED(Y) {
+ var d = document, de = d.documentElement, post = function (m) { m.cs = 1; parent.postMessage(m, '*'); };
+ var s = d.createElement('style');
+ s.textContent = '[data-slot]{cursor:pointer}[data-slot]:hover{outline:3px dashed var(--acc);outline-offset:4px}'
+  + '.ed-tag{position:fixed;z-index:300;pointer-events:none;padding:8px 13px;border-radius:999px;background:#111;color:#fff;font:600 13px/1 system-ui,sans-serif;box-shadow:0 8px 24px rgba(0,0,0,.3);display:none;white-space:nowrap}'
+  + '[data-f]{outline:1.5px dashed transparent;outline-offset:8px;border-radius:4px;transition:outline-color .2s}[data-f]:hover{outline-color:var(--acc)}[data-f]:focus{outline:2px solid var(--acc);cursor:text}'
+  + '.ed-add{position:absolute;right:clamp(16px,4vw,48px);bottom:clamp(20px,4vw,48px);z-index:6;padding:13px 20px;border-radius:999px;border:2px dashed currentColor;background:transparent;color:var(--ink);font:600 14px var(--fb);cursor:pointer;opacity:.75;transition:opacity .2s}.ed-add:hover{opacity:1}.h-full .ed-add{color:#fff}'
+  + '.ed-ph{display:grid;place-items:center;aspect-ratio:4/5;border:2px dashed var(--line2);background:transparent!important;text-align:center;color:var(--mut);font:600 16px var(--fb);padding:20px;transition:border-color .2s,color .2s}.ed-ph:hover{border-color:var(--acc);color:var(--ink)}'
+  + '.ed-ph small,.ed-gal small{display:block;font-weight:400;font-size:13px;margin-top:8px;opacity:.85}'
+  + '.ed-gal{flex:0 0 auto;width:clamp(220px,30vw,380px);height:clamp(280px,42vw,540px);border-radius:var(--r);border:2px dashed var(--line2);background:transparent;color:var(--mut);font:600 16px var(--fb);cursor:pointer;scroll-snap-align:center;transition:border-color .2s,color .2s}.ed-gal:hover{border-color:var(--acc);color:var(--ink)}';
+ d.head.appendChild(s);
+ var tag = d.createElement('div'); tag.className = 'ed-tag'; d.body.appendChild(tag);
+ d.addEventListener('mousemove', function (e) {
+  var t = e.target.closest ? e.target.closest('[data-slot],[data-f]') : null;
+  if (!t || t.matches('.ed-add,.ed-gal,.ed-ph') || d.activeElement === t) { tag.style.display = 'none'; return; }
+  tag.textContent = t.hasAttribute('data-f') ? '✎ Clique pour modifier le texte' : (t.querySelector('img') || t.tagName === 'IMG' ? '📷 Remplacer la photo' : '📷 Mettre une photo ici');
+  tag.style.display = 'block'; tag.style.left = Math.min(e.clientX + 16, innerWidth - tag.offsetWidth - 8) + 'px'; tag.style.top = (e.clientY + 18) + 'px';
+ });
+ d.addEventListener('mouseleave', function () { tag.style.display = 'none'; });
+ d.addEventListener('click', function (e) {
+  var t = e.target.closest ? e.target.closest('[data-slot]') : null; if (!t) return;
+  e.preventDefault(); e.stopPropagation(); post({t:'slot', i:+t.getAttribute('data-slot')});
+ }, true);
+ [].forEach.call(d.querySelectorAll('[data-f]'), function (el) {
+  try { el.contentEditable = 'plaintext-only'; } catch (x) { el.contentEditable = 'true'; }
+  if (el.contentEditable !== 'plaintext-only') el.contentEditable = 'true';
+  var tm;
+  el.addEventListener('input', function () { clearTimeout(tm); tm = setTimeout(function () { post({t:'text', f:el.getAttribute('data-f'), v:el.innerText.replace(/[ \t]+\n/g, '\n').trim()}); }, 250); });
+  el.addEventListener('keydown', function (e) { if (e.key === 'Enter' && el.getAttribute('data-f') === 'tag') { e.preventDefault(); el.blur(); } });
+  el.addEventListener('focus', function () { tag.style.display = 'none'; });
+ });
+ if (Y > 0) { de.style.scrollBehavior = 'auto'; scrollTo(0, Y); setTimeout(function () { scrollTo(0, Y); de.style.scrollBehavior = ''; }, 80); }
+ var sc; addEventListener('scroll', function () { clearTimeout(sc); sc = setTimeout(function () { post({t:'scroll', y:Math.round(scrollY)}); }, 150); }, {passive:true});
+}
+
 function build(d, photos = [], o = {}) {
- photos = (photos || []).filter(Boolean);
+ const PH = (photos || []).map(x => x ? (typeof x === 'string' ? {src:x} : x.src ? x : null) : null);
+ const edit = !!o.edit, artMode = d.art === 'none' || d.art === 'plus' ? d.art : 'auto';
+ const F = f => edit ? ` data-f="${f}"` : '';
  const X = resolve(d), st = X.st, p = X.p, sid = X.styleId, e = esc;
  const name = (d.name || 'Votre commerce').trim(), city = (d.cityName || '').trim();
  const bg = st.bg, ink = st.ink, acc = X.acc;
@@ -1189,14 +1227,15 @@ function build(d, photos = [], o = {}) {
  const intro = !o.noIntro;
  const V = [`--bg:${bg}`, `--alt:${st.alt}`, `--ink:${ink}`, `--mut:${mut}`, `--line:${line}`, `--line2:${line2}`, `--card:${st.card}`, `--acc:${acc}`, `--acc2:${acc2}`, `--acc3:${acc3}`, `--on:${on}`, `--soft:${soft}`, `--soft2:${soft2}`,
   `--deep1:${deep1}`, `--deep2:${deep2}`, `--fh:${st.h}`, `--fb:${st.b}`, `--hw:${st.hw}`, `--hl:${st.hl}`, `--hs:${st.hs}`, `--h2t:${st.h2t}`, `--r:${st.r}px`, `--rb:${st.rb}`, '--max:1240px', '--gut:clamp(20px,4vw,48px)', '--hh:76px',
-  `--mk:${mock ? '34px' : '0px'}`, '--mb:0px', `--d0:${intro ? '1.25s' : '.15s'}`, `--mapf:${st.dark ? 'invert(.9) hue-rotate(180deg) grayscale(.7) contrast(.9)' : sid === 'editorial' || sid === 'terroir' ? 'grayscale(.85) sepia(.18) contrast(.95)' : 'grayscale(.6) contrast(.96)'}`].join(';');
+  `--mk:${mock ? '34px' : '0px'}`, '--mb:0px', `--d0:${intro ? '1.25s' : '.15s'}`, '--mapf:none'].join(';');
 
  const tel = (d.phone || '').trim(), telHref = tel ? 'tel:' + telIntl(tel) : '';
  const full = [d.addr, d.city].filter(Boolean).join(', ');
  const maps = 'https://www.google.com/maps/search/?api=1&query=' + enc([name, full].filter(Boolean).join(' '));
  const hasGeo = d.lat != null && d.lon != null && d.lat !== '' && isFinite(d.lat) && isFinite(d.lon);
  const la = +d.lat, lo = +d.lon;
- const mapSrc = hasGeo ? `https://www.openstreetmap.org/export/embed.html?bbox=${(lo - .005).toFixed(5)}%2C${(la - .0027).toFixed(5)}%2C${(lo + .005).toFixed(5)}%2C${(la + .0027).toFixed(5)}&layer=mapnik&marker=${la.toFixed(6)}%2C${lo.toFixed(6)}` : '';
+ const mapQ = full ? name + ', ' + full : hasGeo ? la.toFixed(6) + ',' + lo.toFixed(6) : '';
+ const mapSrc = mapQ ? 'https://maps.google.com/maps?q=' + enc(mapQ) + '&z=16&hl=fr&output=embed' : '';
  const year = new Date().getFullYear(), since = /^(19|20)\d\d$/.test(String(d.since || '').trim()) ? +d.since : 0, yrs = since ? year - since : 0;
  const booking = X.mode !== 'none' && !X.bookUrl;
  const ctaHref = X.mode === 'none' ? (telHref || maps) : X.bookUrl || '#reserver';
@@ -1204,12 +1243,17 @@ function build(d, photos = [], o = {}) {
  const cta = X.mode === 'none' ? (tel ? 'Appeler' : 'Itinéraire') : p.cta, short = SHORT[X.mode];
  const PAIR = {flow:'orbs', bloom:'orbs', orbit:'aperture', wheat:'bloom', blob:'bloom', blueprint:'blueprint', orbs:'flow', stripes:'orbit', aperture:'orbit'};
  const art = (k, cls = '') => A.art(k === 1 ? PAIR[X.motif] || X.motif : X.motif, X.seed + k * 101, {glyph:p.glyph, uid:'a' + k}).replace('class="mo', 'class="mo ' + cls);
- const photo = (i, alt) => photos[i] ? `<img src="${photos[i]}" alt="${e(alt)}">` : '';
+ const photo = (i, alt) => PH[i] ? `<img src="${PH[i].src}" alt="${e(alt)}">` : '';
+ const heroImg = photo(0, name) || (artMode !== 'none' ? art(0) : '');
+ const HV = !heroImg && X.hero === 'split' ? 'centered' : X.hero;
+ const addHero = edit && !photo(0, name) ? '<button type="button" class="ed-add" data-slot="0">＋ Photo principale</button>' : '';
  const firstAddr = d.addr ? d.addr : city;
  const live = X.known ? '<span class="live"><i class="dot"></i><span data-st></span></span>' : '';
  const eyebrow = `<p class="eyebrow">${e(p.l)}${city ? ' · ' + e(city) : ''}</p>`;
  const ctas = `<a class="btn mag" href="${e(ctaHref)}"${ctaExt}>${e(cta)} <span class="ar">→</span></a>${tel && X.mode !== 'none' ? `<a class="btn o" href="${telHref}">${ICO.tel}${e(tel)}</a>` : full ? `<a class="btn o" href="${e(maps)}" target="_blank" rel="noopener">${ICO.pin}Itinéraire</a>` : ''}`;
- const meta = (since || firstAddr) ? `<div class="meta">${since ? `<span>${ICO.star}Depuis ${since}</span>` : ''}${firstAddr ? `<span>${ICO.pin}${e(firstAddr)}</span>` : ''}</div>` : '';
+ const gn = parseFloat(String(d.gnote || '').replace(',', '.')), gc = parseInt(String(d.gavis || '').replace(/\D/g, ''), 10) || 0;
+ const gOk = gn >= 4 && gn <= 5 && gc >= 5, gTxt = gOk ? String(gn.toFixed(1)).replace('.', ',') + '/5 sur Google' + ' · ' + gc + ' avis' : '';
+ const meta = (since || firstAddr || gOk) ? `<div class="meta">${gOk ? `<span>${ICO.star}${e(gTxt)}</span>` : ''}${since ? `<span>${ICO.star}Depuis ${since}</span>` : ''}${firstAddr ? `<span>${ICO.pin}${e(firstAddr)}</span>` : ''}</div>` : '';
  const stampTxt = (() => { let t = [p.l, city, since ? 'depuis ' + since : ''].filter(Boolean).join(' · ') + ' · '; while (t.length < 38) t += t; return t.slice(0, 46); })();
  const useStamp = ['editorial', 'douceur', 'terroir'].includes(sid);
  const h1 = `<h1 class="h1 fit">${split(name, sid)}</h1>`;
@@ -1217,20 +1261,20 @@ function build(d, photos = [], o = {}) {
 
  /* héros */
  let hero;
- if (X.hero === 'giant') {
+ if (HV === 'giant') {
   hero = `<section class="hero h-giant" id="top">${sid === 'nuit' ? `<div class="kin" aria-hidden="true"><div>${(e(name) + ' · ').repeat(6)}</div><div>${(e(p.l) + ' · ').repeat(6)}</div></div>` : ''}<div class="glow"></div>
-<div class="gart" data-px="0.12"><div class="art fi" style="--d:.1s;width:100%;height:100%;border-radius:50%">${photo(0, name) || art(0)}</div></div>
-<div class="w"><div class="gtop fi" style="--d:.2s">${live}${eyebrow}</div>${h1}<div class="gbot"><p class="lead fi" style="--d:.7s">${e(d.tag)}</p><div class="row fi" style="--d:.85s">${ctas}</div></div></div></section>`;
- } else if (X.hero === 'full') {
-  hero = `<section class="hero h-full" id="top"><div class="fbg" data-px="0.22" style="--line2:rgba(255,255,255,.26);--soft2:${O.mix(acc3, '#000000', .35)};--bg:${deep2};--ink:#fff">${photo(0, name) || art(0)}</div>
-<div class="w"><div class="fi" style="--d:.15s">${live}</div><div class="fi" style="--d:.25s">${eyebrow}</div>${h1}<p class="lead fi" style="--d:.7s">${e(d.tag)}</p><div class="row fi" style="--d:.85s">${ctas}</div>${meta.replace('class="meta"', 'class="meta fi" style="--d:1s"')}</div>
+${heroImg ? `<div class="gart" data-px="0.12"><div class="art fi" data-slot="0" style="--d:.1s;width:100%;height:100%;border-radius:50%">${heroImg}</div></div>` : ''}${addHero}
+<div class="w"><div class="gtop fi" style="--d:.2s">${live}${eyebrow}</div>${h1}<div class="gbot"><p class="lead fi"${F('tag')} style="--d:.7s">${e(d.tag)}</p><div class="row fi" style="--d:.85s">${ctas}</div></div></div></section>`;
+ } else if (HV === 'full') {
+  hero = `<section class="hero h-full" id="top"><div class="fbg" data-px="0.22"${heroImg ? ' data-slot="0"' : ''} style="--line2:rgba(255,255,255,.26);--soft2:${O.mix(acc3, '#000000', .35)};--bg:${deep2};--ink:#fff">${heroImg}</div>${addHero}
+<div class="w"><div class="fi" style="--d:.15s">${live}</div><div class="fi" style="--d:.25s">${eyebrow}</div>${h1}<p class="lead fi"${F('tag')} style="--d:.7s">${e(d.tag)}</p><div class="row fi" style="--d:.85s">${ctas}</div>${meta.replace('class="meta"', 'class="meta fi" style="--d:1s"')}</div>
 <a class="scroll" href="#offre" aria-label="Voir la suite"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 5v14M6 13l6 6 6-6"/></svg></a></section>`;
- } else if (X.hero === 'centered') {
-  hero = `<section class="hero h-center" id="top"><div class="w"><div class="fi" style="--d:.1s">${live}</div><div class="fi" style="--d:.2s">${eyebrow}</div>${h1}<p class="lead fi" style="--d:.7s">${e(d.tag)}</p><div class="row c fi" style="--d:.85s">${ctas}</div>${meta.replace('class="meta"', 'class="meta fi" style="--d:1s"')}
-<div class="cwrap" data-px="-0.05"><div class="art tilt fi" style="--d:.45s">${photo(0, name) || art(0)}</div>${useStamp ? A.stamp(stampTxt, 'stp0') : ''}${fc}</div></div></section>`;
+ } else if (HV === 'centered') {
+  hero = `<section class="hero h-center" id="top"><div class="w"><div class="fi" style="--d:.1s">${live}</div><div class="fi" style="--d:.2s">${eyebrow}</div>${h1}<p class="lead fi"${F('tag')} style="--d:.7s">${e(d.tag)}</p><div class="row c fi" style="--d:.85s">${ctas}</div>${meta.replace('class="meta"', 'class="meta fi" style="--d:1s"')}
+${heroImg ? `<div class="cwrap" data-px="-0.05"><div class="art tilt fi" data-slot="0" style="--d:.45s">${heroImg}</div>${useStamp ? A.stamp(stampTxt, 'stp0') : ''}${fc}</div>` : addHero}</div></section>`;
  } else {
-  hero = `<section class="hero h-split" id="top"><div class="glow"></div><div class="w hg"><div><div class="fi" style="--d:.1s">${live}</div><div class="fi" style="--d:.2s">${eyebrow}</div>${h1}<p class="lead fi" style="--d:.7s">${e(d.tag)}</p><div class="row fi" style="--d:.85s">${ctas}</div>${meta.replace('class="meta"', 'class="meta fi" style="--d:1s"')}</div>
-<div class="ha" data-px="-0.06"><div class="art tilt fi" style="--d:.35s">${photo(0, name) || art(0)}</div>${useStamp ? A.stamp(stampTxt, 'stp0') : ''}${fc}</div></div></section>`;
+  hero = `<section class="hero h-split" id="top"><div class="glow"></div><div class="w hg"><div><div class="fi" style="--d:.1s">${live}</div><div class="fi" style="--d:.2s">${eyebrow}</div>${h1}<p class="lead fi"${F('tag')} style="--d:.7s">${e(d.tag)}</p><div class="row fi" style="--d:.85s">${ctas}</div>${meta.replace('class="meta"', 'class="meta fi" style="--d:1s"')}</div>
+<div class="ha" data-px="-0.06"><div class="art tilt fi" data-slot="0" style="--d:.35s">${heroImg}</div>${useStamp ? A.stamp(stampTxt, 'stp0') : ''}${fc}</div></div></section>`;
  }
 
  /* bandeau défilant */
@@ -1275,8 +1319,9 @@ function build(d, photos = [], o = {}) {
 
  /* la maison */
  const showOwner = d.showOwner && (d.first || '').trim();
- const about = d.about ? `<section id="maison" data-n><div class="w ab"><div class="rv"><p class="eyebrow">${e(p.ab)}</p><p class="big">${e(d.about)}</p>${showOwner ? `<p class="sig">${e(d.first.trim())}</p>` : ''}${pk.length && !bento ? `<div class="pills">${pk.map(([i, t]) => `<span>${ICO[i]}${e(t)}</span>`).join('')}</div>` : ''}<div class="row" style="margin-top:34px"><a class="btn mag" href="${e(ctaHref)}"${ctaExt}>${e(cta)} <span class="ar">→</span></a></div></div>
-<div class="rv" style="--dl:.12s"><div class="art tilt">${photo(1, name + ', photo 2') || art(1)}</div></div></div></section>` : '';
+ const abImg = photo(1, name + ', photo 2') || (artMode === 'plus' ? art(1) : '');
+ const about = d.about ? `<section id="maison" data-n><div class="w ab${abImg || edit ? '' : ' solo'}"><div class="rv"><p class="eyebrow">${e(p.ab)}</p><p class="big"${F('about')}>${e(d.about)}</p>${showOwner ? `<p class="sig">${e(d.first.trim())}</p>` : ''}${pk.length && !bento ? `<div class="pills">${pk.map(([i, t]) => `<span>${ICO[i]}${e(t)}</span>`).join('')}</div>` : ''}<div class="row" style="margin-top:34px"><a class="btn mag" href="${e(ctaHref)}"${ctaExt}>${e(cta)} <span class="ar">→</span></a></div></div>
+${abImg ? `<div class="rv" style="--dl:.12s"><div class="art tilt" data-slot="1">${abImg}</div></div>` : edit ? '<div class="rv"><div class="art ed-ph" data-slot="1"><span>＋ Ajouter une photo<small>la devanture, l\'équipe, l\'intérieur…</small></span></div></div>' : ''}</div></section>` : '';
 
  /* étapes pour les artisans */
  const steps = X.mode === 'devis' ? `<section data-n><div class="w"><div class="shd rv"><div><p class="eyebrow">Comment ça se passe</p><h2>Simple, du premier appel au chantier fini</h2></div></div><div class="steps">${[['Vous décrivez votre besoin', 'En ligne sur cette page ou par téléphone, en quelques minutes.'], ['On en parle et on chiffre', 'On vous rappelle, on vient voir si besoin et vous recevez un devis clair.'], ['On réalise, vous validez', 'Le travail est fait proprement, aux dates prévues ensemble.']].map(([t, x], i) => `<div class="step rv" style="--dl:${i * .08}s"><h3>${t}</h3><p>${x}</p></div>`).join('')}</div></div></section>` : '';
@@ -1293,17 +1338,18 @@ function build(d, photos = [], o = {}) {
   : `<div class="bk rv" id="bk"><noscript><p>${tel ? `Appelez-nous au <a href="${telHref}">${e(tel)}</a>.` : ''}</p></noscript></div>`}</div></section>`;
 
  /* galerie, avis */
- const gal = photos.length >= 3 ? `<section data-n><div class="w"><div class="shd rv"><div><p class="eyebrow">En images</p><h2>Chez ${e(name)}</h2></div></div></div><div class="gal rv">${photos.slice(1).map((ph, i) => `<img src="${ph}" alt="${e(name)}, photo ${i + 2}" loading="lazy" draggable="false">`).join('')}</div></section>` : '';
+ const GP = PH.map((x, i) => x && i >= 2 ? [x, i] : null).filter(Boolean), gNext = Math.max(2, ...GP.map(g => g[1] + 1));
+ const gal = GP.length >= 2 || (edit && gNext < 8) ? `<section data-n><div class="w"><div class="shd rv"><div><p class="eyebrow">En images</p><h2>Chez ${e(name)}</h2></div></div></div><div class="gal rv">${GP.map(([x, i]) => `<img src="${x.src}" alt="${e(name)}, photo ${i}" loading="lazy" draggable="false" data-slot="${i}">`).join('')}${edit && gNext < 8 ? `<button type="button" class="ed-gal" data-slot="${gNext}">＋ Ajouter des photos<small>${GP.length < 2 ? 'La galerie apparaît à partir de 2 photos' : 'Jusqu\'à 6 photos'}</small></button>` : ''}</div></section>` : '';
  const rev = d.rev ? `<section data-n><div class="w rv"><p class="eyebrow">Ils en parlent</p><blockquote style="margin:0"><p class="qt">${e(d.rev)}</p><footer class="qa">${ICO.star}${e(d.revby || 'Avis client')}, avis Google</footer></blockquote></div></section>` : '';
 
  /* infos pratiques */
  const hrsRows = X.known ? `<div class="hrs">${X.sched.map((ivs, i) => `<div data-day="${i}"><span>${O.DNAME[i]}</span><span>${O.fIv(ivs)}</span></div>`).join('')}</div>` : (d.hours ? `<div class="hrs">${String(d.hours).split('\n').filter(Boolean).map(l => `<div><span>${e(l)}</span></div>`).join('')}</div>` : '');
  const reviews = 'https://www.google.com/maps/search/?api=1&query=' + enc([name, d.city].filter(Boolean).join(' ') + ' avis');
- const infos = `<section id="infos" data-n><div class="w inf"><div class="rv"><p class="eyebrow">Infos pratiques</p><h2>Venir chez ${e(name)}</h2>${X.known ? `<p class="live" style="margin-bottom:22px"><i class="dot"></i><span data-st></span></p>` : ''}${hrsRows}
+ const infos = `<section id="infos" data-n><div class="w inf${mapSrc ? '' : ' solo'}"><div class="rv"><p class="eyebrow">Infos pratiques</p><h2>Venir chez ${e(name)}</h2>${X.known ? `<p class="live" style="margin-bottom:22px"><i class="dot"></i><span data-st></span></p>` : ''}${hrsRows}
 <div class="ct">${full ? `<div><span class="k">Adresse</span><span class="v">${e(d.addr || '')}${d.addr && d.city ? ', ' : ''}${e(d.city || '')}</span><br><a class="sub" href="${e(maps)}" target="_blank" rel="noopener">Itinéraire ${'→'}</a></div>` : ''}
 ${tel ? `<div><span class="k">Téléphone</span><a class="v" href="${telHref}">${e(tel)}</a></div>` : ''}${X.email ? `<div><span class="k">E-mail</span><a class="v" href="mailto:${e(X.email)}">${e(X.email)}</a></div>` : ''}
-<div><a class="sub" href="${e(reviews)}" target="_blank" rel="noopener">${ICO.star.replace('<svg', '<svg width="16" height="16" style="fill:currentColor"')}Voir les avis Google</a></div></div></div>
-<div class="mapw rv" style="--dl:.1s">${hasGeo ? `<iframe src="${e(mapSrc)}" title="Plan d'accès, ${e(name)}" loading="eager"></iframe><a class="pin" href="${e(maps)}" target="_blank" rel="noopener">Ouvrir dans Maps</a>` : `<div class="art">${art(2)}</div>`}</div></div></section>`;
+<div><a class="sub" href="${e(reviews)}" target="_blank" rel="noopener">${ICO.star.replace('<svg', '<svg width="16" height="16" style="fill:currentColor"')}${gc ? 'Voir les ' + gc + ' avis Google' : 'Voir les avis Google'}</a></div></div></div>
+${mapSrc ? `<div class="mapw rv" style="--dl:.1s"><iframe src="${e(mapSrc)}" title="Plan d'accès, ${e(name)}" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe></div>` : ''}</div></section>`;
 
  /* questions */
  const fq = [];
@@ -1315,7 +1361,7 @@ ${tel ? `<div><span class="k">Téléphone</span><a class="v" href="${telHref}">$
   sejour:() => fq.push(['Comment réserver ?', `Directement sur cette page ou par téléphone${tf}, sans passer par une plateforme.`]),
   message:() => fq.push(['Peut-on vous poser une question avant de passer ?', `Bien sûr. Écrivez-nous sur cette page ou appelez-nous${tf}.`])}[X.mode] || (() => {}))();
  if (X.known) fq.push(['Quels sont vos horaires ?', hoursSentence(X.sched)]);
- if (full) fq.push(['Où vous trouver ?', `${full}.${hasGeo ? ' Le plan est juste au-dessus.' : ''}`]);
+ if (full) fq.push(['Où vous trouver ?', `${full}.${mapSrc ? ' Le plan est juste au-dessus.' : ''}`]);
  if (d.zone) fq.push(['Dans quel secteur intervenez-vous ?', d.zone + '.']);
  const x = d.x || {};
  if (x.takeaway === 'yes' && X.mode !== 'commande') fq.push(['Proposez-vous la vente à emporter ?', 'Oui, tout est disponible à emporter.']);
@@ -1325,7 +1371,7 @@ ${tel ? `<div><span class="k">Téléphone</span><a class="v" href="${telHref}">$
 
  /* appel final */
  const CT = {rdv:'On vous garde un créneau ?', table:'On vous garde une table ?', commande:'Une envie ? Commandez.', devis:'Un projet ? Parlons-en.', sejour:'Envie de venir ?', message:'Une question ? Écrivez-nous.', none:'Passez nous voir.'}[X.mode];
- const ctaSec = `<section class="cta"><div class="cart" aria-hidden="true">${art(3)}</div><div class="w"><h2 class="rv">${e(CT)}</h2><div class="row c rv" style="--dl:.1s"><a class="btn mag" href="${e(ctaHref)}"${ctaExt}>${e(cta)} <span class="ar">→</span></a>${tel && X.mode !== 'none' ? `<a class="btn o" href="${telHref}">${e(tel)}</a>` : ''}</div></div></section>`;
+ const ctaSec = `<section class="cta">${artMode !== 'none' ? `<div class="cart" aria-hidden="true">${art(3)}</div>` : ''}<div class="w"><h2 class="rv">${e(CT)}</h2><div class="row c rv" style="--dl:.1s"><a class="btn mag" href="${e(ctaHref)}"${ctaExt}>${e(cta)} <span class="ar">→</span></a>${tel && X.mode !== 'none' ? `<a class="btn o" href="${telHref}">${e(tel)}</a>` : ''}</div></div></section>`;
 
  /* pied de page */
  const me = (o.me || '').trim();
@@ -1333,7 +1379,7 @@ ${tel ? `<div><span class="k">Téléphone</span><a class="v" href="${telHref}">$
 <div><p class="k">Adresse</p><p>${full ? `${e(d.addr || '')}${d.addr ? '<br>' : ''}${e(d.city || '')}` : e(city)}</p></div>
 <div><p class="k">Contact</p><p>${tel ? `<a href="${telHref}">${e(tel)}</a><br>` : ''}${X.email ? `<a href="mailto:${e(X.email)}">${e(X.email)}</a><br>` : ''}<a href="#reserver">${e(cta)}</a></p></div></div>
 <div class="fb"><span>© ${year} ${e(name)}</span><details><summary>Mentions légales</summary><p>Éditeur du site ${e(name)}${d.siren ? ', SIREN ' + e(d.siren) : ''}${full ? ', ' + e(full) : ''}${tel ? ', ' + e(tel) : ''}. Hébergeur ${d.host ? e(d.host) : 'à renseigner'}. Ce site ne dépose aucun cookie. Les demandes envoyées depuis ce site servent uniquement à vous répondre.</p></details>
-<button type="button" class="lnk" data-share>Partager</button>${d.credit !== false && me ? `<span>Site réalisé par ${e(me)}</span>` : ''}</div></div></footer>`;
+<button type="button" class="lnk" data-share>Partager</button>${PH.some(x => x && x.credit) ? `<span class="crd">Photos d'illustration : ${PH.filter(x => x && x.credit).map(x => x.credit.u ? `<a href="${e(x.credit.u)}" target="_blank" rel="noopener">${e(x.credit.t)}</a>` : e(x.credit.t)).join(', ')}</span>` : ''}${d.credit !== false && me ? `<span>Site réalisé par ${e(me)}</span>` : ''}</div></div></footer>`;
  const mbar = `<nav class="mbar" aria-label="Actions rapides">${tel ? `<a href="${telHref}">${ICO.tel}<span>Appeler</span></a>` : ''}${X.mode !== 'none' ? `<a class="p" href="${e(ctaHref)}"${ctaExt}>${ICO.cal}<span>${e(short)}</span></a>` : ''}${full ? `<a href="${e(maps)}" target="_blank" rel="noopener">${ICO.pin}<span>Y aller</span></a>` : ''}</nav>`;
 
  const header = `<header class="hd${X.hero === 'full' ? ' lite' : ''}">${mock ? `<div class="mk">${me ? `Maquette proposée par&nbsp;<b>${e(me)}</b>${o.meTel ? '&nbsp;· ' + e(o.meTel) : ''}.&nbsp;` : 'Maquette.&nbsp;'}<span class="mk2">Ce site n'est pas encore officiel.</span></div>` : ''}<div class="w"><a class="logo" href="#top" aria-label="${e(name)}, accueil">${A.logo(name, sid)}<span>${e(name)}</span></a><nav class="nav" aria-label="Navigation">${offer ? `<a href="#offre">${e(p.svc)}</a>` : ''}${about ? `<a href="#maison">${e(p.ab)}</a>` : ''}<a href="#infos">Infos</a><a class="btn mag" href="${e(ctaHref)}"${ctaExt}>${e(short)}</a></nav></div></header>`;
@@ -1378,6 +1424,7 @@ ${body}
 ${footer}
 ${mbar}
 <script>(${RT.toString()})(${json(cfg)});<\/script>
+${edit ? `<script>(${ED.toString()})(${+o.scrollY || 0});<\/script>` : ''}
 </body></html>`;
 }
 

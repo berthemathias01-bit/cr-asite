@@ -221,8 +221,32 @@ input:focus,select:focus,textarea:focus{outline:none;border-color:var(--blue);bo
 .frame[data-d=mobile] iframe{width:390px;max-width:100%}
 .hint{font-size:13px;color:var(--mute);margin-top:6px}
 .drop{font-size:14px;color:var(--mute)}
-.thumbs{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}
-.thumbs img{width:64px;height:64px;object-fit:cover;border-radius:10px}
+.gimp{background:var(--panel);border-radius:16px;padding:14px}
+.gimp textarea{min-height:72px;font-size:15px;resize:vertical}
+.gimp-b{display:flex;gap:12px;align-items:flex-start;justify-content:space-between;margin-top:8px}.gimp-b .hint{margin:0}.gimp-b .btn{flex:none}
+.impr{margin-top:12px;border-top:1px solid var(--line);padding-top:12px}
+.impl{list-style:none;margin:0;padding:0;display:grid;gap:7px;font-size:14px}
+.impl li{display:grid;grid-template-columns:18px 96px minmax(0,1fr);gap:6px;align-items:baseline}
+.impl b{color:var(--mute);font-weight:600}.impl .ok b{color:var(--green,#34c759)}.impl span{font-weight:600}.impl em{font-style:normal;color:var(--mute);overflow-wrap:anywhere}
+.impn{font-size:14px;color:var(--mute);margin:10px 0 0}.impr>.impn:first-child{margin:0}
+.impw{font-size:14px;background:var(--orangebg);border-radius:10px;padding:8px 10px;margin:0 0 10px}
+.slots{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+.slot{position:relative;aspect-ratio:1;border-radius:12px;border:1.5px dashed var(--line);background:var(--panel);display:grid;place-items:center;cursor:pointer;overflow:hidden;color:var(--mute);transition:border-color .2s,color .2s}
+.slot:first-child{grid-column:span 2;grid-row:span 2}
+.slot:hover,.slot.drop,.slot:focus-visible{border-color:var(--blue);color:var(--blue);outline:0}
+.slot.on{border:0}
+.slot img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.slot b{font-size:24px;font-weight:300;margin-top:-12px}
+.slot span{position:absolute;left:6px;bottom:6px;font-size:11px;font-weight:600;padding:2px 7px;border-radius:7px;background:var(--card);color:var(--ink);max-width:calc(100% - 12px);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.slot .x{position:absolute;right:5px;top:5px;width:26px;height:26px;border-radius:50%;border:0;background:rgb(0 0 0/.6);color:#fff;cursor:pointer;font-size:16px;line-height:1}
+.dlg{border:0;border-radius:20px;padding:22px;width:min(820px,94vw);max-width:none;background:var(--card);color:var(--ink);box-shadow:0 30px 80px rgb(0 0 0/.3)}
+.dlg.sm{width:min(440px,94vw)}.dlg::backdrop{background:rgb(0 0 0/.42)}.dlg h3{margin:0}
+.dlg-b{display:grid;gap:8px}.dlg-s{display:flex;gap:8px;margin-top:14px}.dlg-s input{flex:1}
+.amb{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px;max-height:min(60vh,560px);overflow:auto;margin-top:12px}
+.amb button{position:relative;aspect-ratio:4/3;border:0;padding:0;border-radius:10px;overflow:hidden;cursor:pointer;background:var(--soft)}
+.amb img{width:100%;height:100%;object-fit:cover;transition:transform .3s}.amb button:hover img{transform:scale(1.05)}
+.amb span{position:absolute;left:6px;bottom:6px;font-size:10px;font-weight:600;padding:2px 6px;border-radius:5px;background:rgb(0 0 0/.55);color:#fff}
+.amb button.busy{opacity:.45;cursor:progress}.amb button.on{outline:3px solid var(--blue);outline-offset:-3px}
 @media(max-width:900px){.gen{grid-template-columns:minmax(0,1fr)}.prev{position:static}.frame{height:75svh}}
 
 /* kit */
@@ -535,6 +559,7 @@ details.obj p{margin-top:8px;color:var(--ink)}
   <div class="ptools">
    <div class="seg" id="pseg" role="group" aria-label="Filtrer par statut"></div>
    <button class="btn sm" id="padd" type="button">Ajouter à la main</button>
+   <button class="btn sm" id="pgoo" type="button">Importer depuis Google</button>
    <button class="btn sm" id="pcsv" type="button">Exporter (Excel)</button>
    <button class="btn sm" id="pbak" type="button">Sauvegarder</button>
    <label class="btn sm" for="pimp" style="margin:0;color:var(--ink);font-size:14px;font-weight:500">Restaurer</label>
@@ -566,11 +591,19 @@ details.obj p{margin-top:8px;color:var(--ink)}
   </div>
   <div class="gen">
    <form class="gform" id="gform">
-    <div><label for="g-src">Partir d'un prospect</label><select id="g-src"></select></div>
+    <div class="gimp"><label for="g-imp">Remplir depuis Google</label>
+     <textarea id="g-imp" rows="3" placeholder="Colle ici le lien Google Maps du commerce, ou le texte de sa fiche Google"></textarea>
+     <div class="gimp-b"><p class="hint">Sur Google, sélectionne la fiche du commerce, du nom jusqu'aux horaires, copie et colle ici. Nom, adresse, téléphone, horaires, note et métier se remplissent seuls.</p><button class="btn sm primary" type="button" id="g-impgo">Remplir le site</button></div>
+     <div id="g-impr" class="impr" hidden></div></div>
+    <div><label for="g-src">Ou partir d'un prospect</label><select id="g-src"></select></div>
     <div><div class="lrow"><label>Style du site</label><button class="btn sm" type="button" id="g-var" title="Autre mise en page, autres formes, autre couleur">↻ Nouvelle variante</button></div>
      <div class="stl" id="g-style" role="group" aria-label="Style du site"></div>
      <p class="hint" id="g-shint"></p></div>
     <div><label>Couleur</label><div class="sw" id="g-col"></div></div>
+    <div><div class="lrow"><label>Photos</label><span style="display:flex;gap:6px"><button class="btn sm" type="button" id="g-add">Ajouter</button><button class="btn sm" type="button" id="g-amb">Photos d'ambiance</button></span></div>
+     <div class="slots" id="g-slots"></div><input type="file" id="g-file" accept="image/*" hidden>
+     <p class="hint">Clique sur une case ou directement sur une image de l'aperçu. Tu peux aussi glisser une photo, ou la copier depuis sa fiche Google (clic droit, « Copier l'image ») puis faire Ctrl+V ici. Les photos restent sur ton appareil.</p></div>
+    <div><label for="g-art">Formes graphiques quand il manque une photo</label><select id="g-art"><option value="auto">En haut de page seulement</option><option value="plus">Partout</option><option value="none">Aucune, texte seul</option></select></div>
     <div class="two">
      <div><label for="g-name">Nom du commerce</label><input id="g-name" type="text"></div>
      <div><label for="g-trade">Métier</label><select id="g-trade"></select></div>
@@ -604,7 +637,10 @@ details.obj p{margin-top:8px;color:var(--ink)}
     <label class="check"><input type="checkbox" id="g-owner">Signer la présentation avec son prénom</label>
     <div><label for="g-rev">Un vrai avis client à citer (facultatif)</label><textarea id="g-rev" rows="3" placeholder="Copie un avis réel depuis sa fiche Google"></textarea></div>
     <div><label for="g-revby">Auteur de l'avis</label><input id="g-revby" type="text"></div>
-    <div><label for="g-photos">Photos (la première sert d'image principale)</label><input id="g-photos" type="file" accept="image/*" multiple><div class="thumbs" id="g-thumbs"></div><p class="hint">Prends-les sur place ou demande-les au commerçant. Les photos restent sur ton appareil.</p></div>
+    <div class="two">
+     <div><label for="g-gnote">Note Google</label><input id="g-gnote" type="text" inputmode="decimal" placeholder="ex. 4,7"></div>
+     <div><label for="g-gavis">Nombre d'avis</label><input id="g-gavis" type="text" inputmode="numeric" placeholder="ex. 128"></div>
+    </div><p class="hint" style="margin-top:-6px">Affichée en haut du site à partir de 4/5 et 5 avis.</p>
     <div class="two">
      <div><label for="g-siren">SIREN (mentions légales)</label><input id="g-siren" type="text" inputmode="numeric"></div>
      <div><label for="g-host">Hébergeur (mentions légales)</label><input id="g-host" type="text" placeholder="ex. Netlify, Cloudflare…"></div>
@@ -634,6 +670,12 @@ details.obj p{margin-top:8px;color:var(--ink)}
   </div>
  </div>
 </section>
+
+<dialog id="sdlg" class="dlg sm"><h3 id="sdlg-t">Photo</h3><p class="small mute" style="margin:6px 0 16px">Prends-la sur place, demande-la au commerçant, ou copie-la depuis sa fiche Google (clic droit, « Copier l'image ») puis fais Ctrl+V.</p>
+ <div class="dlg-b"><button class="btn primary" type="button" data-s="file">Choisir sur l'ordinateur</button><button class="btn" type="button" data-s="amb">Photos d'ambiance</button><button class="btn" type="button" data-s="del">Retirer la photo</button><button class="btn" type="button" data-s="x">Annuler</button></div></dialog>
+<dialog id="amb" class="dlg"><div class="lrow" style="align-items:flex-start"><div><h3>Photos d'ambiance</h3><p class="small mute" style="margin-top:4px">Photos libres de droits pour illustrer la maquette, l'auteur est crédité en bas du site si besoin. Pour le vrai site, remplace-les par ses propres photos.</p></div><button class="btn sm" type="button" id="amb-ok">Terminé</button></div>
+ <form id="amb-f" class="dlg-s"><input id="amb-q" type="search" aria-label="Rechercher des photos" placeholder="ex. bread, haircut, pizza"><button class="btn sm primary">Chercher</button></form>
+ <div class="amb" id="amb-r"></div></dialog>
 
 <!-- KIT -->
 <section class="view" id="v-kit">
@@ -684,7 +726,7 @@ details.obj p{margin-top:8px;color:var(--ink)}
   <div class="about">
    <div class="panel"><h3>Les commerces</h3><p>Ils viennent d'OpenStreetMap, la carte collaborative mondiale, interrogée en direct. « Sans site » veut dire qu'aucun site n'y est renseigné. Vérifie toujours en un clic avant d'appeler, les boutons sont sur chaque fiche.</p></div>
    <div class="panel"><h3>Les gérants</h3><p>Le bouton « Trouver le gérant » interroge l'annuaire officiel des entreprises (data.gouv.fr). Tu obtiens le SIREN, la date de création et le nom du dirigeant quand il est public. C'est une correspondance probable, contrôle le nom avant de l'utiliser.</p></div>
-   <div class="panel"><h3>La limite à connaître</h3><p>OpenStreetMap recense moins de commerces que Google, surtout dans les petites villes, et le téléphone manque souvent. Quand tu repères un commerce sur Google Maps, ajoute-le à la main dans Prospects, il profite ensuite du générateur et du kit.</p></div>
+   <div class="panel"><h3>La limite à connaître</h3><p>OpenStreetMap recense moins de commerces que Google, surtout dans les petites villes, et le téléphone manque souvent. Quand tu repères un commerce sur Google, colle sa fiche ou son lien Google Maps dans « Remplir depuis Google », en haut de Créer un site. Il est ajouté à tes prospects avec son adresse, ses horaires et sa note.</p></div>
    <div class="panel"><h3>Tes données</h3><p>Prospects, notes et réglages sont enregistrés dans ce navigateur uniquement. Utilise Sauvegarder dans Prospects pour garder une copie ou passer sur un autre appareil.</p></div>
   </div>
  </div>
@@ -750,7 +792,7 @@ try { store = JSON.parse(localStorage.getItem(KEY)) || {}; } catch { store = {};
 store = {...DEF, ...store, s:{...DEF.s, ...(store.s || {}), calc:{...DEF.s.calc, ...((store.s || {}).calc || {})}}, p:store.p || {}};
 const save = () => { try { localStorage.setItem(KEY, JSON.stringify(store)); } catch {} };
 
-const st = {city:store.s.city, results:[], web:'none', trade:null, sel:null, open:null, owners:{}, shown:150, sugg:[], si:-1, busy:false, pf:'all', photos:[]};
+const st = {city:store.s.city, results:[], web:'none', trade:null, sel:null, open:null, owners:{}, shown:150, sugg:[], si:-1, busy:false, pf:'all', photos:[], py:0, slotSel:null, amb:[]};
 
 /* ---------- toast ---------- */
 let tTimer;
@@ -1045,30 +1087,31 @@ $('#mswitch').addEventListener('click', e => {
  if (b.dataset.m === 'map') setTimeout(() => { map && map.invalidateSize(); if (st.sel && markers.get(st.sel)) map.panTo(markers.get(st.sel).getLatLng()); }, 30);
 });
 
+async function lookupCompany(name, postcode, dep) {
+ const p = new URLSearchParams({q:name, per_page:'5', etat_administratif:'A'});
+ if (postcode) p.set('code_postal', postcode); else if (dep) p.set('departement', dep);
+ const get = async q => { const r = await fetch('https://recherche-entreprises.api.gouv.fr/search?' + q); return r.ok ? (await r.json()).results || [] : []; };
+ let res = await get(p);
+ if (!res.length && postcode && dep) { p.delete('code_postal'); p.set('departement', dep); res = await get(p); }
+ const x = res[0]; if (!x) return null;
+ const d = (x.dirigeants || []).find(d => d.type_dirigeant === 'personne physique' || d.nom);
+ const dir = d ? [d.prenoms, d.nom].filter(Boolean).join(' ').toLowerCase().replace(/\s*\(([^)]*)\)/g, (m, u, i, all) => all.slice(0, i).includes(u.trim()) ? '' : m).replace(/(^|[\s(-])\p{L}/gu, m => m.toUpperCase()) : '';
+ const role = d?.qualite ? d.qualite.toLowerCase() : 'dirigeant';
+ const dt = x.date_creation ? new Date(x.date_creation + 'T12:00:00').toLocaleDateString('fr-FR', {month:'long', year:'numeric'}) : '';
+ const forme = x.complements?.est_entrepreneur_individuel ? 'entreprise individuelle' : '';
+ const nn = v => String(v || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim();
+ const names = [x.nom_complet, x.nom_raison_sociale, ...(x.matching_etablissements || []).flatMap(m => m.liste_enseignes || [])].map(nn).filter(Boolean), bn = nn(name);
+ const strong = !!bn && names.some(n => n.includes(bn) || (n.length > 3 && bn.includes(n)));
+ const since = x.date_creation ? +x.date_creation.slice(0, 4) : '';
+ const first = d && d.prenoms ? d.prenoms.split(/[\s,]+/)[0].toLowerCase().replace(/(^|-)\p{L}/gu, m => m.toUpperCase()) : '';
+ return {nom:x.nom_complet || x.nom_raison_sociale || '', siren:x.siren || '', date:dt, dir, role, forme, since, first, strong};
+}
 async function findOwner(b) {
  st.owners[b.id] = 'load'; render();
  try {
-  const p = new URLSearchParams({q:b.name, per_page:'5', etat_administratif:'A'});
-  if (b.postcode) p.set('code_postal', b.postcode); else if (st.city?.departement?.code) p.set('departement', st.city.departement.code);
-  const get = async q => { const r = await fetch('https://recherche-entreprises.api.gouv.fr/search?' + q); return r.ok ? (await r.json()).results || [] : []; };
-  let res = await get(p);
-  if (!res.length && b.postcode && st.city?.departement?.code) { p.delete('code_postal'); p.set('departement', st.city.departement.code); res = await get(p); }
-  const x = res[0];
-  if (!x) { st.owners[b.id] = 'none'; }
-  else {
-   const d = (x.dirigeants || []).find(d => d.type_dirigeant === 'personne physique' || d.nom);
-   const dir = d ? [d.prenoms, d.nom].filter(Boolean).join(' ').toLowerCase().replace(/\s*\(([^)]*)\)/g, (m, u, i, all) => all.slice(0, i).includes(u.trim()) ? '' : m).replace(/(^|[\s(-])\p{L}/gu, m => m.toUpperCase()) : '';
-   const role = d?.qualite ? d.qualite.toLowerCase() : 'dirigeant';
-   const dt = x.date_creation ? new Date(x.date_creation + 'T12:00:00').toLocaleDateString('fr-FR', {month:'long', year:'numeric'}) : '';
-   const forme = x.complements?.est_entrepreneur_individuel ? 'entreprise individuelle' : '';
-   const nn = v => String(v || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim();
-   const names = [x.nom_complet, x.nom_raison_sociale, ...(x.matching_etablissements || []).flatMap(m => m.liste_enseignes || [])].map(nn).filter(Boolean), bn = nn(b.name);
-   const strong = !!bn && names.some(n => n.includes(bn) || (n.length > 3 && bn.includes(n)));
-   const since = x.date_creation ? +x.date_creation.slice(0, 4) : '';
-   const first = d && d.prenoms ? d.prenoms.split(/[\s,]+/)[0].toLowerCase().replace(/(^|-)\p{L}/gu, m => m.toUpperCase()) : '';
-   st.owners[b.id] = {nom:x.nom_complet || x.nom_raison_sociale || '', siren:x.siren || '', date:dt, dir, role, forme, since, first, strong};
-   if (store.p[b.id]) Object.assign(store.p[b.id], {owner:dir, siren:x.siren, since, first, strong}), save();
-  }
+  const o = await lookupCompany(b.name, b.postcode, st.city?.departement?.code);
+  st.owners[b.id] = o || 'none';
+  if (o && store.p[b.id]) Object.assign(store.p[b.id], {owner:o.dir, siren:o.siren, since:o.since, first:o.first, strong:o.strong}), save();
  } catch { st.owners[b.id] = 'none'; }
  render();
 }
@@ -1209,6 +1252,7 @@ $('#pgrid').addEventListener('click', e => {
 });
 $('#a-trade').innerHTML = TRADES.map(t => `<option value="${t.id}">${esc(t.l)}</option>`).join('');
 $('#padd').onclick = () => { $('#addform').classList.toggle('hidden'); $('#a-name').focus(); };
+$('#pgoo').onclick = () => { location.hash = 'site'; setTimeout(() => { $('#g-imp').scrollIntoView({block:'center'}); $('#g-imp').focus(); }, 250); };
 $('#a-cancel').onclick = () => $('#addform').classList.add('hidden');
 $('#addform').addEventListener('submit', e => {
  e.preventDefault();
@@ -1242,13 +1286,13 @@ function draftFrom(src) {
   phone:src.phone || '', email:src.email || '', addr:src.street || '', city:[src.postcode, cityName].filter(Boolean).join(' '), hours:src.hours || '', ohRaw:src.ohRaw || '',
   zone:t.t === 'atelier' && cityName ? `${cityName} et alentours` : '', rev:'', revby:'', siren:strong ? src.siren || o.siren || '' : '', host:'', lat:src.lat ?? null, lon:src.lon ?? null, mock:true,
   x:src.x || {}, since:strong ? String(src.since || o.since || '') : '', first:strong ? src.first || o.first || '' : '', showOwner:strong && !!(src.first || o.first),
-  smsTo:'', bookUrl:'', wa:true, credit:true};
+  smsTo:'', bookUrl:src.book || '', wa:true, credit:true, gnote:src.gnote ? String(src.gnote).replace('.', ',') : '', gavis:src.gavis ? String(src.gavis) : ''};
  retext(d); d.hoursOrig = d.hours;
  return d;
 }
 function retext(d) { if (!MOT) return; const c = MOT.content(d); d.tag = c.tag; d.about = c.about; d.serv = c.serv; }
-function startSite(id) { const p = store.p[id] || st.results.find(b => b.id === id); if (!p) return; store.draft = draftFrom(p); st.photos = []; save(); location.hash = 'site'; }
-const G = ['name', 'tag', 'about', 'serv', 'phone', 'email', 'addr', 'city', 'hours', 'zone', 'rev', 'revby', 'siren', 'host', 'smsTo', 'bookUrl', 'since', 'first'];
+function startSite(id) { const p = store.p[id] || st.results.find(b => b.id === id); if (!p) return; store.draft = draftFrom(p); st.py = 0; pFirst = true; save(); location.hash = 'site'; }
+const G = ['name', 'tag', 'about', 'serv', 'phone', 'email', 'addr', 'city', 'hours', 'zone', 'rev', 'revby', 'gnote', 'gavis', 'siren', 'host', 'smsTo', 'bookUrl', 'since', 'first'];
 const CHK = {mock:'mock', credit:'credit', wa:'wa', owner:'showOwner'};
 function migrate(d) {
  if (d.v === 2) return d;
@@ -1263,8 +1307,8 @@ function renderGen() {
  $('#g-trade').innerHTML = TRADES.map(t => `<option value="${t.id}"${t.id === d.trade ? ' selected' : ''}>${esc(t.l)}</option>`).join('');
  G.forEach(k => { $('#g-' + k).value = d[k] || ''; });
  Object.entries(CHK).forEach(([id, k]) => { $('#g-' + id).checked = d[k] !== false; });
- $('#g-owner').checked = !!d.showOwner;
- renderThumbs(); genUI(); preview();
+ $('#g-owner').checked = !!d.showOwner; $('#g-art').value = d.art || 'auto';
+ renderSlots(); genUI(); preview(); loadPhotos();
 }
 function genUI() {
  const d = store.draft, I = MOT.describe(d), S = MOT.STYLES;
@@ -1281,8 +1325,8 @@ function genUI() {
  else { h.className = 'hint'; h.textContent = 'Le client remplit le formulaire, la demande part déjà rédigée ' + [I.sms && 'par SMS', I.sms && I.wa && 'par WhatsApp', I.email && 'par e-mail'].filter(Boolean).join(', ').replace(/, ([^,]*)$/, ' ou $1') + '. Les créneaux suivent ses horaires' + (I.known ? '.' : ', à compléter (horaires types en attendant).'); }
 }
 let pTimer, pFirst = true;
-const siteOf = (d, live) => MOT ? MOT.build(d, st.photos, {me:store.s.me || '', meTel:store.s.tel || '', noIntro:!!live}) : '';
-function preview() { clearTimeout(pTimer); pTimer = setTimeout(() => { $('#g-frame').srcdoc = siteOf(store.draft, !pFirst); pFirst = false; }, 180); }
+const siteOf = d => MOT ? MOT.build(d, st.photos, {me:store.s.me || '', meTel:store.s.tel || ''}) : '';
+function preview() { clearTimeout(pTimer); pTimer = setTimeout(() => { if (!MOT) return; $('#g-frame').srcdoc = MOT.build(store.draft, st.photos, {me:store.s.me || '', meTel:store.s.tel || '', noIntro:!pFirst, edit:true, scrollY:pFirst ? 0 : st.py || 0}); pFirst = false; }, 180); }
 const regen = () => { save(); genUI(); preview(); };
 $('#gform').addEventListener('input', e => {
  const k = e.target.id.replace('g-', '');
@@ -1293,19 +1337,44 @@ $('#gform').addEventListener('change', e => {
  const id = e.target.id.replace('g-', '');
  if (CHK[id]) { store.draft[CHK[id]] = e.target.checked; save(); preview(); }
  if (id === 'mode') { store.draft.mode = e.target.value; regen(); }
+ if (id === 'art') { store.draft.art = e.target.value; save(); preview(); }
 });
-$('#g-src').addEventListener('change', e => { const p = store.p[e.target.value]; if (p) { store.draft = draftFrom(p); st.photos = []; pFirst = true; save(); renderGen(); } });
+$('#g-src').addEventListener('change', e => { const p = store.p[e.target.value]; if (p) { store.draft = draftFrom(p); st.py = 0; pFirst = true; save(); renderGen(); } });
 $('#g-trade').addEventListener('change', e => { const d = store.draft; d.trade = e.target.value; d.x = {}; retext(d); save(); renderGen(); });
 $('#g-style').addEventListener('click', e => { const b = e.target.closest('button'); if (b) { store.draft.style = b.dataset.s; store.draft.color = ''; pFirst = true; regen(); } });
 $('#g-var').onclick = () => { store.draft.seed = (+store.draft.seed || 0) + 1; store.draft.color = ''; pFirst = true; regen(); };
 $('#g-col').addEventListener('click', e => { const b = e.target.closest('button'); if (b) { store.draft.color = b.dataset.c; $$('#g-col button').forEach(x => x.setAttribute('aria-pressed', x === b)); $('#g-pick').value = b.dataset.c || MOT.describe(store.draft).acc; regen(); } });
 $('#g-dev').addEventListener('click', e => { const b = e.target.closest('button'); if (b) { $('#frame').dataset.d = b.dataset.d; $$('#g-dev button').forEach(x => x.setAttribute('aria-pressed', x === b)); } });
 $('#g-reset').onclick = () => { const d = store.draft; const keep = {style:d.style, seed:d.seed, color:d.color, mode:d.mode}; store.draft = Object.assign(draftFrom(store.p[d.src] || {name:d.name, trade:d.trade, city:d.cityName}), keep); save(); renderGen(); toast('Textes remis par défaut'); };
-const slug = s => (s || 'site').normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '') || 'site';
+const slug = s => (s || 'site').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '') || 'site';
 $('#g-dl').onclick = () => download(slug(store.draft.name) + '.html', siteOf(store.draft), 'text/html');
 $('#g-copy').onclick = () => copy(siteOf(store.draft));
 $('#g-open').onclick = () => { const u = URL.createObjectURL(new Blob([siteOf(store.draft)], {type:'text/html'})); const w = window.open(u, '_blank'); if (!w) toast('Ton navigateur a bloqué la fenêtre, utilise Télécharger'); };
-function renderThumbs() { $('#g-thumbs').innerHTML = st.photos.map((p, i) => `<img src="${p}" alt="Photo ${i + 1}">`).join(''); }
+/* photos : 0 principale, 1 présentation, 2 à 7 galerie. Gardées dans le navigateur (IndexedDB) */
+const SLOTS = ['Principale', 'Présentation', 'Galerie 1', 'Galerie 2', 'Galerie 3', 'Galerie 4', 'Galerie 5', 'Galerie 6'];
+const PDB = (() => {
+ let db; const open = () => db || (db = new Promise((res, rej) => { const r = indexedDB.open('creasite', 1); r.onupgradeneeded = () => r.result.createObjectStore('photos'); r.onsuccess = () => res(r.result); r.onerror = () => rej(r.error); }));
+ const run = (mode, fn) => open().then(x => new Promise((res, rej) => { const t = x.transaction('photos', mode), q = fn(t.objectStore('photos')); t.oncomplete = () => res(q && q.result); t.onerror = () => rej(t.error); }));
+ return {get:k => run('readonly', s => s.get(k)).catch(() => null), set:(k, v) => run('readwrite', s => s.put(v, k)).catch(() => toast('Les photos ne peuvent pas être gardées sur cet appareil, elles restent jusqu\'au rechargement')), del:k => run('readwrite', s => s.delete(k)).catch(() => {})};
+})();
+const phKey = () => 'ph:' + (store.draft.src || 'exemple');
+let phLoaded = null;
+async function loadPhotos() { const k = phKey(); if (phLoaded === k) return; phLoaded = k; st.photos = []; renderSlots(); const v = await PDB.get(k); if (phKey() !== k) return; st.photos = Array.isArray(v) ? v : []; renderSlots(); if (st.photos.length) preview(); }
+function renderSlots() {
+ const P = st.photos;
+ $('#g-slots').innerHTML = SLOTS.map((l, i) => { const ph = P[i]; return `<div class="slot${ph ? ' on' : ''}" data-i="${i}" tabindex="0" role="button" aria-label="${l}, ${ph ? 'changer la photo' : 'ajouter une photo'}">${ph ? `<img src="${ph.src}" alt="">` : '<b>＋</b>'}<span>${l}</span>${ph ? `<button type="button" class="x" data-x="${i}" aria-label="Retirer la photo ${l}">×</button>` : ''}</div>`; }).join('');
+}
+function setPhoto(i, v) {
+ const P = st.photos.slice(); while (P.length <= i) P.push(null); P[i] = v; while (P.length && !P[P.length - 1]) P.pop();
+ st.photos = P; const k = phKey(); P.some(Boolean) ? PDB.set(k, P) : PDB.del(k); renderSlots(); preview();
+}
+const firstFree = (from = 0) => { for (let i = from; i < SLOTS.length; i++) if (!st.photos[i]) return i; return -1; };
+async function addFiles(files, at) {
+ files = [...files].filter(f => /^image\//.test(f.type)); if (!files.length) return 0;
+ let i = at ?? firstFree(), n = 0; if (i < 0) { toast('Les 8 emplacements sont pleins, retire une photo d\'abord'); return 0; }
+ for (const f of files) { const src = await shrink(f); if (src) { setPhoto(i, {src}); n++; } i = firstFree(i + 1); if (i < 0) break; }
+ return n;
+}
 function shrink(file) {
  return new Promise(res => {
   const img = new Image(); const u = URL.createObjectURL(file);
@@ -1314,7 +1383,306 @@ function shrink(file) {
   img.src = u;
  });
 }
-$('#g-photos').addEventListener('change', async e => { const fs = [...e.target.files].slice(0, 6); st.photos = (await Promise.all(fs.map(shrink))).filter(Boolean); renderThumbs(); preview(); });
+/* choix d'un emplacement : depuis la grille ou en cliquant sur une image de l'aperçu */
+function pickSlot(i) {
+ st.slotSel = i; const has = !!st.photos[i];
+ $('#sdlg-t').textContent = i === 0 ? 'Photo principale, en haut du site' : i === 1 ? 'Photo de la présentation' : 'Photo de la galerie';
+ $('#sdlg [data-s=del]').hidden = !has; $('#sdlg [data-s=file]').textContent = has ? 'Remplacer par une photo de l\'ordinateur' : 'Choisir sur l\'ordinateur';
+ $('#sdlg').showModal();
+}
+$('#sdlg').addEventListener('click', e => {
+ const b = e.target.closest('[data-s]'); if (!b) { if (e.target === $('#sdlg')) $('#sdlg').close(); return; }
+ const s = b.dataset.s, i = st.slotSel;
+ if (s === 'file') { $('#g-file').dataset.i = i; $('#g-file').multiple = i >= 2; $('#g-file').click(); }
+ if (s === 'amb') openAmb();
+ if (s === 'del') { setPhoto(i, null); toast('Photo retirée'); }
+ $('#sdlg').close();
+});
+$('#sdlg').addEventListener('close', () => { if (!$('#amb').open) st.slotSel = null; });
+$('#g-file').addEventListener('change', async e => { const i = e.target.dataset.i === '' || e.target.dataset.i == null ? undefined : +e.target.dataset.i; const n = await addFiles(e.target.files, i); e.target.value = ''; e.target.dataset.i = ''; st.slotSel = null; if (n) toast(n > 1 ? n + ' photos ajoutées' : 'Photo ajoutée'); });
+$('#g-slots').addEventListener('click', e => { const x = e.target.closest('[data-x]'); if (x) { setPhoto(+x.dataset.x, null); return; } const s = e.target.closest('.slot'); if (s) pickSlot(+s.dataset.i); });
+$('#g-slots').addEventListener('keydown', e => { const s = e.target.closest('.slot'); if (s && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); pickSlot(+s.dataset.i); } });
+$('#g-slots').addEventListener('dragover', e => { e.preventDefault(); $$('.slot.drop').forEach(x => x.classList.remove('drop')); e.target.closest('.slot')?.classList.add('drop'); });
+$('#g-slots').addEventListener('dragleave', e => { if (!e.currentTarget.contains(e.relatedTarget)) $$('.slot.drop').forEach(x => x.classList.remove('drop')); });
+$('#g-slots').addEventListener('drop', async e => { e.preventDefault(); const s = e.target.closest('.slot'); $$('.slot.drop').forEach(x => x.classList.remove('drop')); const n = await addFiles(e.dataTransfer.files, s ? +s.dataset.i : undefined); if (n) toast(n > 1 ? n + ' photos ajoutées' : 'Photo ajoutée'); });
+$('#g-add').onclick = () => { $('#g-file').dataset.i = ''; $('#g-file').multiple = true; $('#g-file').click(); };
+document.addEventListener('paste', async e => {
+ if (location.hash !== '#site') return;
+ const fs = [...(e.clipboardData?.files || [])].filter(f => /^image\//.test(f.type)); if (!fs.length) return;
+ e.preventDefault(); const at = st.slotSel ?? undefined;
+ if ($('#sdlg').open) $('#sdlg').close();
+ const n = await addFiles(fs, at); st.slotSel = null; if (n) toast('Photo collée');
+});
+/* photos d'ambiance libres de droits (Openverse) */
+const AMB = {resto:'restaurant dish', cafe:'coffee cafe', boulang:'bread bakery', bouche:'butcher meat', coiff:'hair salon', beaute:'spa massage', fleur:'flower bouquet', garage:'car mechanic', autoec:'driving car', plomb:'plumbing pipes', elec:'electrician', couvr:'roof tiles', menuis:'woodworking', bat:'house renovation', jardin:'garden landscaping', sante:'physiotherapy', animaux:'dog grooming', sport:'gym fitness', heberg:'guest room bedroom', photo:'photographer camera', bout:'boutique clothes'};
+function ambQuery(d) {
+ const x = d.x || {}, c = (x.cuisine || '') + ' ' + (x.k || '') + ' ' + (d.name || '');
+ if (d.trade === 'resto' || d.trade === 'cafe') for (const [re, q] of [[/pizz/i, 'pizza'], [/burger/i, 'burger'], [/sushi|japon/i, 'sushi'], [/kebab|tacos/i, 'kebab'], [/cr[eê]pe/i, 'crepes'], [/frit/i, 'french fries'], [/indi/i, 'indian food'], [/chin|asia|tha[iï]|viet|wok/i, 'asian food'], [/bar\b|pub|bi[eè]re/i, 'beer bar']]) if (re.test(c)) return q;
+ if (d.trade === 'coiff' && (/barb/i.test(d.name || '') || /barber/.test(x.hd || ''))) return 'barber';
+ if (d.trade === 'bouche') for (const [re, q] of [[/fromag|cheese/i, 'cheese'], [/poisson|seafood|mar[ée]e/i, 'fish market'], [/cave|wine|vin\b/i, 'wine bottles'], [/chocolat|confectionery/i, 'chocolate']]) if (re.test(c)) return q;
+ return AMB[d.trade] || 'shop';
+}
+function openAmb() { $('#amb-q').value = ambQuery(store.draft); $('#amb').showModal(); ambSearch(); }
+async function ambSearch() {
+ const q = $('#amb-q').value.trim(), r = $('#amb-r'); if (!q) return;
+ r.innerHTML = '<p class="small mute">Recherche…</p>';
+ try {
+  const res = await fetch('https://api.openverse.org/v1/images/?' + new URLSearchParams({q, license:'cc0,pdm,by', page_size:'40', mature:'false'}));
+  if (!res.ok) throw new Error(res.status === 429 ? 'Trop de recherches d\'affilée, réessaie dans une minute.' : 'Le service de photos ne répond pas (' + res.status + ').');
+  st.amb = ((await res.json()).results || []).filter(x => (x.width || 0) >= 700);
+  r.innerHTML = st.amb.length ? st.amb.map((x, i) => `<button type="button" data-a="${i}" title="${esc(x.title || '')}"><img src="${esc(x.thumbnail)}" alt="" loading="lazy"><span>${esc((x.license || '').toUpperCase())}</span></button>`).join('') : '<p class="small mute">Aucune photo. Essaie un autre mot, en anglais ça marche souvent mieux (bread, haircut, pizza…).</p>';
+ } catch (err) { r.innerHTML = `<p class="small mute">${esc(err.message && !/fetch/i.test(err.message) ? err.message : 'Le service de photos ne répond pas. Vérifie ta connexion.')}</p>`; }
+}
+$('#amb-f').addEventListener('submit', e => { e.preventDefault(); ambSearch(); });
+$('#amb-ok').onclick = () => $('#amb').close();
+$('#amb').addEventListener('close', () => { st.slotSel = null; });
+$('#amb-r').addEventListener('click', async e => {
+ const b = e.target.closest('[data-a]'); if (!b || b.classList.contains('busy')) return;
+ const x = st.amb[+b.dataset.a], i = st.slotSel ?? firstFree(); if (i < 0) return toast('Les 8 emplacements sont pleins');
+ b.classList.add('busy'); let src = null;
+ for (const u of [x.url, x.thumbnail]) { try { const r = await fetch(u); if (!r.ok) continue; src = await shrink(await r.blob()); if (src) break; } catch {} }
+ b.classList.remove('busy'); if (!src) return toast('Cette photo ne se télécharge pas, choisis-en une autre');
+ const by = (x.license || '').toLowerCase() === 'by';
+ setPhoto(i, {src, credit:by ? {t:(x.creator || 'Auteur inconnu') + ' (CC BY' + (x.license_version ? ' ' + x.license_version : '') + ')', u:x.foreign_landing_url || x.url} : null});
+ b.classList.add('on'); toast(SLOTS[i] + ' : photo ajoutée');
+ if (st.slotSel != null) { st.slotSel = null; $('#amb').close(); }
+});
+$('#g-amb').onclick = () => { st.slotSel = null; openAmb(); };
+/* messages de l'aperçu : clic sur une image, texte modifié, position */
+addEventListener('message', e => {
+ const m = e.data; if (!m || !m.cs || e.source !== $('#g-frame').contentWindow) return;
+ if (m.t === 'scroll') st.py = m.y;
+ if (m.t === 'slot' && m.i >= 0 && m.i < SLOTS.length) pickSlot(m.i);
+ if (m.t === 'text' && (m.f === 'tag' || m.f === 'about') && typeof m.v === 'string') { store.draft[m.f] = m.v.slice(0, 2000); $('#g-' + m.f).value = store.draft[m.f]; save(); }
+});
+
+/* ---------- import depuis Google : lecture d'un lien ou du texte d'une fiche ---------- */
+const nrm = s => String(s || '').normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase();
+/* catégorie Google -> [métier, sous-type, cuisine] */
+const GCAT = [
+ [/auto[- ]?ecole|ecole de conduite/, 'autoec'],
+ [/poissonnerie|maree/, 'bouche', 'seafood'], [/boucherie|charcuterie|volailler/, 'bouche', 'butcher'], [/fromage/, 'bouche', 'cheese'],
+ [/caviste|cave a vin|cave a biere|vins et spiritueux/, 'bouche', 'wine'], [/primeur|fruits et legumes/, 'bouche', 'greengrocer'],
+ [/epicerie|traiteur/, 'bouche', 'deli'], [/produits fermiers|vente directe|ferme pedagogique|magasin de producteurs/, 'bouche', 'farm'], [/torrefact/, 'bouche', 'coffee'],
+ [/pizz/, 'resto', '', 'pizza'], [/kebab|tacos|grec\b/, 'resto', 'fast_food', 'kebab'], [/burger/, 'resto', 'fast_food', 'burger'],
+ [/sushi|japonais/, 'resto', '', 'sushi'], [/chinois|asiatique|vietnam|thai|coreen|\bwok/, 'resto', '', 'asian'], [/indien|pakistan/, 'resto', '', 'indian'],
+ [/creperie|crepe/, 'resto', '', 'crepe'], [/friterie|baraque a frites|frites/, 'resto', 'fast_food', 'friture'],
+ [/libanais|marocain|mediterran|oriental|couscous|tunisien|algerien/, 'resto', '', 'mediterranean'], [/fruits de mer|restaurant de poisson/, 'resto', '', 'seafood'],
+ [/brasserie|bistro|estaminet|cuisine francaise|restaurant francais|gastronomique/, 'resto', '', 'french'],
+ [/restauration rapide|fast[- ]?food|snack|sandwicherie/, 'resto', 'fast_food'], [/restaurant|cantine|rotisserie/, 'resto'],
+ [/salon de the|coffee shop|\bcafe\b|cafeteria/, 'cafe'], [/\bbar\b|\bpub\b|bar a |brasseur|estaminet/, 'cafe', 'bar'],
+ [/boulangerie/, 'boulang'], [/patisserie/, 'boulang', 'pastry'], [/chocolat|confiserie/, 'boulang', 'chocolate'],
+ [/barbier|barber/, 'coiff', 'barber'], [/coiff/, 'coiff'],
+ [/tatou|tattoo|piercing/, 'beaute', 'tattoo'], [/massage|\bspa\b|bien[- ]etre|hammam/, 'beaute', 'massage'], [/parfum|cosmetique/, 'beaute', 'cosmetics'],
+ [/institut|esthetique|estheticienne|beaute|ongle|manucure|onglerie|epilation|maquill|cils/, 'beaute'],
+ [/fleur/, 'fleur'],
+ [/pneu/, 'garage', 'tyres'], [/concession|vente de voitures|voitures d'occasion|vehicules d'occasion|mandataire auto/, 'garage', 'car'], [/pieces auto|pieces detachees/, 'garage', 'car_parts'],
+ [/moto|scooter/, 'garage', 'motorcycle'], [/garage|mecanique|carrosserie|controle technique|reparation auto|centre auto|lavage auto/, 'garage'],
+ [/plomb|chauffag|climatisation|pompe a chaleur/, 'plomb'], [/electric/, 'elec'], [/couvreur|toiture|zinguerie/, 'couvr'],
+ [/menuis|ebeniste|charpent/, 'menuis'], [/macon|peintre|peinture|renovation|carreleur|carrelage|platrier|plaquiste|construction|batiment|isolation|facade|terrassement/, 'bat'],
+ [/paysagiste|jardinier|jardinerie|espaces verts|elagage/, 'jardin'],
+ [/kine/, 'sante', 'physiotherapist'], [/osteopath/, 'sante', 'osteopath'], [/podolog|pedicure/, 'sante', 'podiatrist'], [/psycholog|psychotherap/, 'sante', 'psychotherapist'],
+ [/orthophon/, 'sante', 'speech_therapist'], [/dieteti|nutrition/, 'sante', 'dietitian'], [/infirmi|sage[- ]femme|medecin|dentist|cabinet medical|ergotherap|sophrolog|naturopath|chiropract/, 'sante'],
+ [/veterinaire/, 'animaux', 'veterinary'], [/toilett/, 'animaux', 'pet_grooming'], [/animalerie/, 'animaux', 'pet'],
+ [/danse/, 'sport', 'dance'], [/salle de sport|fitness|musculation|crossfit|yoga|pilates|boxe|arts martiaux|club de sport|coach sportif|escalade/, 'sport'],
+ [/camping/, 'heberg', 'camp_site'], [/hotel/, 'heberg', 'hotel'], [/chambres? d'hotes?|maison d'hotes/, 'heberg', 'guest_house'], [/gite|location de vacances|meuble de tourisme|logement/, 'heberg', 'apartment'],
+ [/photograph|studio photo/, 'photo'],
+ [/opticien|lunett/, 'bout', 'optician'], [/velo|cycles/, 'bout', 'bicycle'], [/vetement|pret[- ]a[- ]porter|\bmode\b|lingerie/, 'bout', 'clothes'], [/chaussure/, 'bout', 'shoes'],
+ [/bijou|horlog/, 'bout', 'jewelry'], [/librairie/, 'bout', 'books'], [/meuble|ameublement/, 'bout', 'furniture'], [/decoration/, 'bout', 'interior_decoration'], [/jouet/, 'bout', 'toys'],
+ [/friperie|depot[- ]vente|seconde main/, 'bout', 'second_hand'], [/boutique|magasin|cadeau/, 'bout']
+];
+const gCat = s => { const t = nrm(s); const h = GCAT.find(([re]) => re.test(t)); return h ? {trade:h[1], k:h[2] || '', cuisine:h[3] || ''} : null; };
+const GDAY = {lundi:0, mardi:1, mercredi:2, jeudi:3, vendredi:4, samedi:5, dimanche:6, monday:0, tuesday:1, wednesday:2, thursday:3, friday:4, saturday:5, sunday:6};
+const GDAY_RE = /^(lundi|mardi|mercredi|jeudi|vendredi|samedi|dimanche|monday|tuesday|wednesday|thursday|friday|saturday|sunday)\b\.?\s*(?:\([^)]*\))?\s*:?\s*(.*)$/;
+/* « 06:30–12:30, 14:00–19:00 » -> intervalles en minutes ; [] si fermé ; null si rien de lisible */
+function gHours(v) {
+ const s = nrm(v).replace(/\([^)]*\)/g, ' ').replace(/[–—−]/g, '-').replace(/\s+/g, ' ').trim();
+ if (/^(ferme|closed)\b/.test(s) && !/\d/.test(s)) return [];
+ if (/24\s*h\s*(?:\/|sur)\s*24|24 ?heures sur|open 24|24 hours/.test(s)) return [[0, 1440]];
+ const t = s.replace(/(\d{1,2})\s*h\s*(\d{2})/g, '$1:$2').replace(/(\d{1,2})\s*h\b/g, '$1:00');
+ const re = /(\d{1,2})(?::(\d{2}))?\s*(am|pm|a\.m\.|p\.m\.)?\s*(?:-|a|to|jusqu'a)\s*(\d{1,2})(?::(\d{2}))?\s*(am|pm|a\.m\.|p\.m\.)?/g;
+ const cv = (h, ap) => { ap = (ap || '')[0]; return ap === 'p' && h < 12 ? h + 12 : ap === 'a' && h === 12 ? 0 : h; };
+ const out = []; let m;
+ while ((m = re.exec(t))) {
+  const b = cv(+m[4], m[6]) * 60 + +(m[5] || 0);
+  let a = cv(+m[1], m[3] || m[6]) * 60 + +(m[2] || 0);
+  if (!m[3] && m[6] && a >= b) a = cv(+m[1], '') * 60 + +(m[2] || 0);
+  if (+m[1] > 24 || +m[4] > 24) continue;
+  out.push([a, b <= a ? b + 1440 : b]);
+ }
+ return out.length ? out : null;
+}
+const gTm = m => m === 1440 ? '24:00' : String(Math.floor(m % 1440 / 60)).padStart(2, '0') + ':' + String(m % 60).padStart(2, '0');
+function gWeek(W) {
+ const D = ['Lun', 'Mar', 'Mer', 'Jeu', 'Ven', 'Sam', 'Dim'];
+ const key = v => v == null ? null : v.length ? v.map(([a, b]) => gTm(a) + '–' + gTm(b)).join(', ') : 'fermé';
+ const out = []; let i = 0;
+ while (i < 7) { const k = key(W[i]); if (k == null) { i++; continue; } let j = i; while (j < 6 && key(W[j + 1]) === k) j++; out.push((j > i ? D[i] + '–' + D[j] : D[i]) + ' ' + k); i = j + 1; }
+ return out.join('\n');
+}
+const G_SOC = /(^|\.)(facebook\.com|fb\.com|fb\.me|instagram\.com|tiktok\.com|linktr\.ee|snapchat\.com|x\.com|twitter\.com|youtube\.com|linkedin\.com)$/;
+const G_BOOK = /(^|\.)(planity\.com|doctolib\.fr|thefork\.(fr|com)|lafourchette\.com|treatwell\.fr|zenchef\.com|booksy\.com|kiute\.com|resy\.com|calendly\.com|guestonline\.io|maiia\.com|ubereats\.com|deliveroo\.fr|just-eat\.fr)$/;
+const G_SKIP = /(^|\.)(google\.[a-z.]+|goo\.gl|g\.co|g\.page|share\.google|gstatic\.com|googleusercontent\.com|pagesjaunes\.fr|tripadvisor\.[a-z.]+|yelp\.[a-z.]+|waze\.com|apple\.com|mappy\.com|justacote\.com)$/;
+const G_LABEL = new Set(['vue d\'ensemble', 'avis', 'a propos', 'itineraire', 'itineraires', 'enregistrer', 'a proximite', 'envoyer vers votre telephone', 'partager', 'appeler', 'site web', 'site internet', 'website', 'reserver', 'reserver une table', 'commander', 'menu', 'photos', 'horaires', 'plus', 'moins', 'voir plus', 'publications', 'resume', 'avis google', 'rediger un avis', 'ajouter une photo', 'demarrer', 'profils', 'en savoir plus', 'mises a jour', 'sponsorise', 'annonce', 'services', 'accessibilite', 'overview', 'reviews', 'about', 'directions', 'save', 'nearby', 'share', 'call', 'updates', 'more', 'ouvert', 'ferme', 'sur place', 'a emporter', 'livraison', 'contact', 'resultats', 'tout', 'images', 'actualites', 'videos', 'maps', 'shopping']);
+const G_LABEL_RE = /^(masquer|afficher|voir|horaires|adresse|address|telephone|phone|reservations?|commandes?|accessibilite|vous etes|suggerer|proposer|revendiquer|les horaires|plus de|derniere|mis a jour|questions?|rechercher|reponse|resultats? |copier|envoyer|signaler|gerer|modifier|obtenir|identifie|prix par|fourchette|zone desservie|paiements?|points forts|commodites|profil d'etablissement|fiche d'etablissement)\b|^(ouvert|ferme|ouvre|open|closed)( 24|$| definitivement| temporairement| bientot| maintenant| now)/;
+const G_PHONE = /(?:\+33\s?(?:\(0\)\s?)?|0033\s?|(?<![\d+])0)[1-9](?:[\s.-]?\d{2}){4}(?!\d)/;
+const G_ADDR = /^(.*?)[,\s]*\b((?:0[1-9]|[1-8]\d|9[0-8])\d{3})\s+([A-Za-zÀ-ÿ][A-Za-zÀ-ÿ'’ -]*?)(?:\s+cedex(?:\s*\d+)?)?(?:,\s*France)?$/i;
+const G_RATE = /^([1-5][,.]\d)\s*[★☆✩✭\s]*(?:\(\s*([\d\s.,]+\s*k?)\s*\))?\s*(?:([\d\s.,]+\s*k?)\s*(?:avis|reviews?)\b.*)?$/i;
+const gCount = s => { s = String(s || '').trim(); if (!s) return 0; if (/k$/i.test(s)) return Math.round(parseFloat(s.replace(',', '.')) * 1000); return parseInt(s.replace(/\D/g, ''), 10) || 0; };
+const gDec = s => { try { return decodeURIComponent(s.replace(/\+/g, ' ')); } catch { return s.replace(/\+/g, ' '); } };
+
+function parseGoogle(raw, html) {
+ const g = {name:'', street:'', postcode:'', city:'', phone:'', email:'', note:'', count:0, cat:'', trade:'', k:'', cuisine:'', site:'', hasSite:false, social:'', book:'', lat:null, lon:null, hours:'', days:0, closed:'', query:'', short:false, link:false};
+ const text = String(raw || '').replace(/[-​-‏‪-‮⁠﻿]/g, '').replace(/\r/g, '').replace(/[   ]/g, ' ');
+ const web = u => {
+  let x; try { x = new URL(/^https?:/i.test(u) ? u : 'https://' + u); } catch { return; }
+  const h = x.hostname.replace(/^www\./, '').toLowerCase();
+  if (G_SKIP.test(h)) return;
+  if (G_SOC.test(h)) { g.social = g.social || x.href; return; }
+  if (G_BOOK.test(h)) { if (x.pathname.length > 2 && !/ubereats|deliveroo|just-eat/.test(h)) g.book = g.book || x.href; return; }
+  g.site = g.site || x.href.replace(/\/$/, '');
+ };
+ const gurl = (u, onlyIf) => {
+  let x; try { x = new URL(u); } catch { return; }
+  const h = x.hostname.replace(/^www\./, '').toLowerCase();
+  if (/^(maps\.app\.goo\.gl|goo\.gl|g\.co|g\.page|share\.google)$/.test(h)) { g.short = true; return; }
+  if (!/(^|\.)google\.[a-z.]+$/.test(h)) return;
+  let m = x.pathname.match(/\/maps\/place\/([^/]+)/);
+  const pn = m ? gDec(m[1]).trim() : '';
+  if (onlyIf && nrm(pn) !== nrm(onlyIf)) return;
+  g.link = true;
+  if (pn && !G_ADDR.test(pn) && !/^-?\d+\.\d+,\s*-?\d+\.\d+$/.test(pn)) g.name = g.name || pn;
+  else if (pn && G_ADDR.test(pn) && !g.postcode) addr(pn);
+  m = u.match(/!3d(-?\d+(?:\.\d+)?)!4d(-?\d+(?:\.\d+)?)/) || u.match(/@(-?\d+\.\d+),(-?\d+\.\d+)/);
+  if (m && g.lat == null) { g.lat = +m[1]; g.lon = +m[2]; }
+  m = x.pathname.match(/\/maps\/search\/([^/@]+)/);
+  const q = m ? gDec(m[1]) : (/\/search|\/maps/.test(x.pathname) && (x.searchParams.get('q') || x.searchParams.get('query'))) || '';
+  if (q && !/^-?\d+\.\d+,\s*-?\d+\.\d+$/.test(q.trim())) g.query = g.query || q.trim();
+ };
+ const addr = line => {
+  const m = line.replace(/^(adresse|address)\s*:\s*/i, '').match(G_ADDR); if (!m) return false;
+  g.street = m[1].trim().replace(/[,\s]+$/, ''); g.postcode = m[2]; g.city = m[3].trim(); return true;
+ };
+ // liens présents dans le texte
+ (text.match(/https?:\/\/[^\s<>"'›]+/g) || []).forEach(u => gurl(u));
+ const L = text.split('\n').map(s => s.replace(/\s+/g, ' ').trim()).filter(Boolean);
+ const W = [null, null, null, null, null, null, null];
+ const cand = []; let rateAt = -1, nameAt = -1;
+ for (let i = 0; i < L.length; i++) {
+  const l = L[i].replace(/https?:\/\/\S+/g, '').trim(), n = nrm(l).replace(/[\s:·⋅•.]+$/, '');
+  if (!l) continue;
+  if (/^(?:https?:\/\/)?(?:www\.)?[a-z0-9][a-z0-9-]*(?:\.[a-z0-9-]+)*\.[a-z]{2,24}(?:[/?#]\S*)?$/i.test(l)) { web(l); continue; }
+  let m = l.match(/^(?:site(?: web| internet)?|website)\s*:\s*(\S+)$/i); if (m) { web(m[1]); g.hasSite = true; continue; }
+  if (/^(site web|site internet|website)$/.test(n)) { g.hasSite = true; continue; }
+  if (/ferme definitivement|definitivement ferme|permanently closed/.test(n)) g.closed = 'définitivement';
+  else if (/ferme temporairement|temporairement ferme|temporarily closed/.test(n)) g.closed = g.closed || 'temporairement';
+  const dm = n.match(GDAY_RE);
+  if (dm) {
+   let v = gHours(dm[2]);
+   if (v == null && i + 1 < L.length && !GDAY_RE.test(nrm(L[i + 1]))) { v = gHours(L[i + 1]); if (v != null) i++; }
+   if (v != null && W[GDAY[dm[1]]] == null) W[GDAY[dm[1]]] = v;
+   continue;
+  }
+  if (!g.phone && (m = l.match(G_PHONE))) { g.phone = fmtTel(m[0]); if (/^(t[ée]l[ée]phone|phone|appeler)?\s*:?\s*[\d+(]/i.test(l)) continue; }
+  if (!g.email && (m = l.match(/[\w.+-]+@[\w-]+(?:\.[\w-]+)+/))) g.email = m[0];
+  if (!g.postcode && l.length < 160 && addr(l)) continue;
+  if (rateAt < 0 && (m = l.match(G_RATE)) && !/€/.test(l)) {
+   rateAt = i; g.note = m[1].replace('.', ','); g.count = gCount(m[2] || m[3]);
+   continue;
+  }
+  if (rateAt >= 0 && i === rateAt + 1 && !g.count && (m = l.match(/^\(?\s*([\d\s.,]+\s*k?)\s*\)?\s*(?:avis|reviews?)?(?:\s+google)?$/i))) { g.count = gCount(m[1]); continue; }
+  if (/^ouvert 24 ?h ?\/ ?24$/.test(n) && W.every(x => x == null)) { for (let d = 0; d < 7; d++) W[d] = [[0, 1440]]; continue; }
+  if (G_LABEL.has(n) || G_LABEL_RE.test(n) || /[⋅]/.test(l) || /^[A-Z0-9]{4,}\+[A-Z0-9]{2,}/.test(l)) continue;
+  // catégorie : « Boulangerie· », « Restaurant italien · €€ », « Coiffeur à Lille », juste après la note
+  const part = l.split(/\s*[·•]\s*/)[0].trim();
+  const catLike = part.length >= 3 && part.length <= 60 && !/\d/.test(part) && (/[·•]/.test(l) || /\s(à|a|in)\s+\p{Lu}/u.test(part) || (rateAt >= 0 && i <= rateAt + 2));
+  if (catLike && nameAt >= 0) { cand.push(part); continue; }
+  if (nameAt < 0 && /\p{L}/u.test(l) && l.length >= 2 && l.length <= 90 && !/^\(?\d/.test(l) && !/\bavis\b|\breviews?\b/i.test(l)) { g.name = g.name || l; nameAt = i; continue; }
+ }
+ if (g.name && /,/.test(g.name) && G_ADDR.test(g.name) && !g.postcode) { const s = g.name; g.name = s.split(',')[0].trim(); addr(s.slice(s.indexOf(',') + 1)); }
+ if (g.street && g.name && nrm(g.street).startsWith(nrm(g.name) + ',')) g.street = g.street.slice(g.name.length + 1).trim();
+ if (!g.name && g.street.includes(',')) { const [a, ...r] = g.street.split(','); if (!/\d/.test(a) && r.join('').trim()) { g.name = a.trim(); g.street = r.join(',').trim(); } }
+ // liens copiés avec la fiche (bouton « Site Web », téléphone, lien Maps)
+ if (html && typeof DOMParser !== 'undefined') {
+  const doc = new DOMParser().parseFromString(html, 'text/html');
+  const un = h => { try { const u = new URL(h, 'https://www.google.com'); return /(^|\.)google\.[a-z.]+$/.test(u.hostname) && u.pathname === '/url' ? u.searchParams.get('q') || u.searchParams.get('url') || '' : u.href; } catch { return ''; } };
+  doc.querySelectorAll('a[href]').forEach(a => {
+   const h = a.getAttribute('href') || '', t = nrm(a.textContent).replace(/\s+/g, ' ').trim();
+   if (/^tel:/i.test(h)) { if (!g.phone) g.phone = fmtTel(gDec(h.slice(4))); }
+   else if (/^(site web|site internet|website)$/.test(t)) { const u = un(h); if (u) { web(u); g.hasSite = true; } }
+   else { const u = un(h); if (/\/maps\/place\//.test(u)) gurl(u, g.name || null); }
+  });
+ }
+ // métier : la catégorie d'abord, puis le nom
+ for (const c of [...cand, g.name]) { const h = c && gCat(c); if (h) { Object.assign(g, h); g.cat = c === g.name ? '' : c; break; } }
+ g.days = W.filter(x => x != null).length;
+ g.hours = gWeek(W);
+ if (g.site) g.hasSite = true;
+ return g;
+}
+/* remplissage : adresse officielle (BAN), registre des entreprises, puis prospect + brouillon de site */
+const getJSON = async (u, ms = 9000) => { const c = new AbortController(), t = setTimeout(() => c.abort(), ms); try { const r = await fetch(u, {signal:c.signal}); return r.ok ? await r.json() : null; } catch { return null; } finally { clearTimeout(t); } };
+const depOf = pc => !pc ? '' : pc.startsWith('97') ? pc.slice(0, 3) : pc.startsWith('20') ? (pc < '20200' ? '2A' : '2B') : pc.slice(0, 2);
+async function gEnrich(g) {
+ const ban = async () => {
+  if (g.postcode || g.street) {
+   const f = (await getJSON('https://api-adresse.data.gouv.fr/search/?' + new URLSearchParams({q:[g.street, g.postcode, g.city].filter(Boolean).join(' '), limit:'1'})))?.features?.[0];
+   if (f && f.properties.score > .45 && (!g.postcode || f.properties.postcode === g.postcode)) { if (g.lat == null) [g.lon, g.lat] = f.geometry.coordinates; g.city = f.properties.city || g.city; g.postcode = g.postcode || f.properties.postcode || ''; }
+  } else if (g.lat != null) {
+   const f = (await getJSON(`https://api-adresse.data.gouv.fr/reverse/?lon=${g.lon}&lat=${g.lat}&limit=1`))?.features?.[0];
+   if (f) { const p = f.properties; g.street = p.type === 'municipality' ? '' : p.name || ''; g.postcode = p.postcode || ''; g.city = p.city || ''; g.addrGuess = !!g.street; }
+  }
+ };
+ await ban();
+ g.company = g.name ? await lookupCompany(g.name, g.postcode, depOf(g.postcode)).catch(() => null) : null;
+ return g;
+}
+const gid = s => 'g' + [...nrm(s)].reduce((h, c) => (Math.imul(h, 31) + c.charCodeAt(0)) >>> 0, 7).toString(36);
+function impMsg(html) { const r = $('#g-impr'); r.innerHTML = html; r.hidden = !html; }
+async function importGoogle() {
+ const ta = $('#g-imp'), raw = ta.value.trim(), btn = $('#g-impgo');
+ if (!raw) { ta.focus(); return; }
+ const g = parseGoogle(raw, st.impHtml || ''); st.impHtml = '';
+ if (!g.name) {
+  impMsg(`<p class="impn">${g.short ? 'Ce lien court ne se lit pas depuis le navigateur. Ouvre-le, puis copie l\'adresse complète de la page (elle commence par google.com/maps/place/…), ou mieux, le texte de la fiche.'
+   : g.query ? `Ce lien contient seulement ta recherche « ${esc(g.query)} », pas la fiche du commerce. Clique sur sa fiche dans Google, sélectionne tout son texte (nom, adresse, horaires…), copie et colle ici.`
+   : 'Je n\'ai pas trouvé de nom de commerce là-dedans. Colle le lien Google Maps de la fiche, ou sélectionne le texte de la fiche Google (du nom jusqu\'aux horaires), copie et colle ici.'}</p>`);
+  return;
+ }
+ btn.disabled = true; btn.textContent = 'Je complète…';
+ impMsg('<p class="impn">J\'ai lu la fiche. Je vérifie l\'adresse et je cherche le gérant au registre des entreprises…</p>');
+ await gEnrich(g);
+ btn.disabled = false; btn.textContent = 'Remplir le site';
+ const o = g.company, id = gid(g.name + '|' + (g.postcode || g.city)), prev = store.p[id];
+ const trade = g.trade || 'bout';
+ store.p[id] = {...(prev || {status:'todo', calls:[], next:'', notes:'', amount:'', added:today()}),
+  id, name:g.name, trade, phone:g.phone, email:g.email, street:g.street, postcode:g.postcode, city:g.city, hours:g.hours, ohRaw:'',
+  web:g.hasSite ? 'site' : g.social ? 'social' : 'none', site:g.site, social:g.social, osm:'',
+  owner:o?.dir || '', siren:o?.siren || '', since:o?.since || '', first:o?.first || '', strong:!!o?.strong,
+  lat:g.lat, lon:g.lon, x:{k:g.k, cuisine:g.cuisine, hd:g.k === 'barber' ? 'barber' : ''}, gnote:g.note, gavis:g.count || '', book:g.book, from:'google'};
+ save(); updateCount();
+ store.draft = draftFrom(store.p[id]); st.py = 0; pFirst = true; save(); renderGen();
+ ta.value = '';
+ const ok = (k, v) => `<li class="ok"><b>✓</b><span>${k}</span><em>${v}</em></li>`, no = (k, v) => `<li><b>○</b><span>${k}</span><em>${v}</em></li>`;
+ const addr = [g.street, [g.postcode, g.city].filter(Boolean).join(' ')].filter(Boolean).join(', '), cat = g.cat.replace(/\s+(à|in)\s+\p{Lu}.*$/u, '');
+ const site = g.site ? `a déjà un site, <a href="${esc(g.site)}" target="_blank" rel="noopener">${esc(g.site.replace(/^https?:\/\/(www\.)?/, ''))}</a>` : g.hasSite ? 'a déjà un site (bouton « Site Web » sur sa fiche)' : g.social ? 'pas de site, seulement les réseaux sociaux' : 'aucun site trouvé sur sa fiche';
+ impMsg(`${g.closed ? `<p class="impw">Attention, Google indique que ce commerce est fermé ${g.closed}.</p>` : ''}<ul class="impl">
+  ${ok('Nom', esc(g.name))}
+  ${g.trade ? ok('Métier', (cat && nrm(cat) !== nrm(TR[trade].l) ? esc(cat) + ' → ' : '') + esc(TR[trade].l)) : no('Métier', 'pas reconnu, choisis-le plus bas')}
+  ${addr ? (g.addrGuess ? no('Adresse', esc(addr) + ', déduite du point sur la carte, vérifie le numéro') : ok('Adresse', esc(addr))) : no('Adresse', 'pas trouvée')}
+  ${g.phone ? ok('Téléphone', esc(g.phone)) : no('Téléphone', 'pas trouvé')}
+  ${g.days ? ok('Horaires', g.days === 7 ? 'toute la semaine' : g.days + ' jours sur 7') : no('Horaires', 'pas trouvés, horaires types en attendant')}
+  ${g.note ? ok('Note Google', esc(g.note) + '/5' + (g.count ? ', ' + g.count + ' avis' : '')) : no('Note Google', 'pas trouvée')}
+  ${o && o.strong ? ok('Gérant', esc(o.dir || o.nom) + (o.since ? ', depuis ' + o.since : '')) : no('Gérant', o ? 'résultat au registre pas assez sûr, je ne l\'affiche pas' : 'pas trouvé au registre')}
+  ${(g.site || g.hasSite ? no : ok)('Site actuel', site)}
+  ${g.book ? ok('Réservation', 'son lien de réservation est repris sur le site') : ''}
+  ${no('Photos', 'sur sa fiche Google, clic droit sur une photo, « Copier l\'image », puis Ctrl+V ici')}
+ </ul><p class="impn">${prev ? 'Prospect mis à jour.' : 'Ajouté à tes prospects.'} Vérifie les infos avec le commerçant avant de lui montrer.</p>`);
+ toast(g.name + ' : site prérempli');
+}
+$('#g-imp').addEventListener('paste', e => { st.impHtml = e.clipboardData?.getData('text/html') || ''; setTimeout(importGoogle, 0); });
+$('#g-imp').addEventListener('keydown', e => { if (e.key === 'Enter' && (e.ctrlKey || e.metaKey)) { e.preventDefault(); importGoogle(); } });
+$('#g-impgo').onclick = importGoogle;
 
 /* ---------- kit de vente ---------- */
 const CALC = [['base', 'Site vitrine une page'], ['pages', 'Page supplémentaire', 'qty'], ['photos', 'Séance photo sur place'], ['domaine', 'Nom de domaine et mise en ligne, 1re année'], ['gbp', 'Fiche Google optimisée'], ['maint', 'Suivi et modifications, par mois']];

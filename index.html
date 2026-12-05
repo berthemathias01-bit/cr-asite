@@ -201,6 +201,19 @@ input:focus,select:focus,textarea:focus{outline:none;border-color:var(--blue);bo
 .sw button{width:34px;height:34px;border-radius:50%;border:2px solid var(--card);box-shadow:0 0 0 1px var(--line);background:var(--c);cursor:pointer}
 .sw button[aria-pressed=true]{box-shadow:0 0 0 2px var(--ink)}
 .sw input[type=color]{width:38px;height:38px;border:0;background:none;padding:0;cursor:pointer}
+.sw button.auto{background:conic-gradient(from 90deg,#ff5a1f,#f5b800,#0e9f6e,#0071e3,#8b6dff,#d9467a,#ff5a1f);position:relative}
+.sw button.auto::after{content:"A";position:absolute;inset:7px;border-radius:50%;background:var(--card);font:700 11px/20px system-ui;color:var(--ink)}
+.lrow{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:8px}.lrow label{margin:0}
+.stl{display:grid;grid-template-columns:repeat(auto-fill,minmax(98px,1fr));gap:8px}
+.stl button{display:grid;gap:7px;padding:8px;border-radius:13px;border:1px solid var(--line);background:var(--card);cursor:pointer;color:var(--ink);text-align:left;font-size:13px;font-weight:600;transition:box-shadow .2s,transform .2s}
+.stl button:hover{transform:translateY(-1px)}
+.stl button[aria-pressed=true]{box-shadow:0 0 0 2px var(--blue);border-color:transparent}
+.stl i{display:flex;align-items:flex-end;justify-content:space-between;height:46px;padding:7px 8px;border-radius:8px;background:var(--b);color:var(--k);font:var(--w) 21px/1 var(--f);font-style:normal;letter-spacing:-.02em;overflow:hidden}
+.stl i b{width:12px;height:12px;border-radius:50%;background:var(--a);flex:none}
+.stl i.auto{background:linear-gradient(135deg,#f6f1e9 0 33%,#0b0b0d 33% 66%,#f3f3ef 66%);color:#fff;font:700 13px/1 system-ui;align-items:center;justify-content:center;text-shadow:0 1px 3px rgb(0 0 0/.5)}
+.gbox{border:1px solid var(--line);border-radius:14px;padding:14px;display:grid;gap:12px;margin:0;min-width:0}
+.gbox legend{font-weight:600;font-size:14px;padding:0 6px}
+.hint.warn{color:#b25000}
 .prev{position:sticky;top:72px;display:grid;gap:10px}
 .pbar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between}
 .frame{background:var(--panel);border:1px solid var(--soft);border-radius:18px;padding:12px;display:flex;justify-content:center;height:calc(100svh - 170px);min-height:520px}
@@ -282,7 +295,7 @@ details.obj p{margin-top:8px;color:var(--ink)}
 .msite .mmap{height:34px;margin:10px 12px 12px;border-radius:8px;background:repeating-linear-gradient(45deg,var(--soft) 0 6px,var(--panel) 6px 12px)}
 .bub{background:var(--blue);color:#fff;border-radius:16px 16px 16px 4px;padding:10px 12px;font-size:13px;line-height:1.4;max-width:92%}
 .bub.me{background:var(--card);color:var(--ink);border-radius:16px 16px 4px 16px;justify-self:end}
-.feats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:32px;margin-top:44px}
+.feats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:32px;margin-top:44px}
 .feat svg{width:30px;height:30px;color:var(--blue);margin-bottom:10px}
 .feat h3{margin-bottom:6px}
 .feat p{color:var(--mute);font-size:15px}
@@ -297,6 +310,7 @@ details.obj p{margin-top:8px;color:var(--ink)}
 .lcta{background:var(--ink);color:var(--bg);border-radius:28px;padding:clamp(40px,6vw,76px) clamp(24px,5vw,64px);text-align:center;display:grid;gap:18px;justify-items:center}
 .lcta h2{color:var(--bg);margin:0 auto}
 .lcta p{opacity:.7;max-width:560px}
+@media(max-width:1080px){.feats{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:860px){.steps{grid-template-columns:minmax(0,1fr)}.feats{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:600px){.hsearch{grid-template-columns:minmax(0,1fr)}.hsearch select{border-left:0;border-top:1px solid var(--soft)}.fc.c{display:none}.fc.a{left:4%;top:8%}.fc.b{right:4%;top:auto;bottom:8%}.feats{grid-template-columns:minmax(0,1fr)}.stage{height:340px}}
 
@@ -381,7 +395,7 @@ details.obj p{margin-top:8px;color:var(--ink)}
     <div class="step">
      <div class="mini"><div class="msite"><div class="mh">Chez Marcel</div><div class="ml" style="width:70%"></div><div class="ml" style="width:45%"></div><div class="mmap"></div></div></div>
      <h3>Crée</h3>
-     <p>Un clic et la maquette est prête, avec son adresse, ses horaires et sa position sur la carte. Tu ajustes les textes, tu ajoutes ses photos.</p>
+     <p>Un clic et son site est prêt, dans un style pensé pour son métier, avec ses horaires, sa carte et la réservation en ligne. Chaque commerce a un site différent.</p>
     </div>
     <div class="step">
      <div class="mini"><div class="bub">Je vous ai préparé une maquette de votre site, je vous l'envoie par SMS ?</div><div class="bub me">Oui, envoyez.</div></div>
@@ -398,9 +412,11 @@ details.obj p{margin-top:8px;color:var(--ink)}
     <div class="feat"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="4.5"/><path d="M12 12l6-6"/></svg><h3>Un rayon, pas une ville</h3><p>Une commune ou tout ce qui se trouve à 3, 5, 10 ou 20 km. Idéal quand tu habites dans un village.</p></div>
     <div class="feat"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg><h3>Le nom du gérant</h3><p>SIREN, date de création et dirigeant, tirés de l'annuaire officiel. Tu demandes la bonne personne dès le premier appel.</p></div>
     <div class="feat"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 12h16M12 4v16" opacity=".3"/><rect x="3" y="3" width="18" height="18" rx="4"/><path d="M8 12l3 3 5-6"/></svg><h3>Les bons prospects d'abord</h3><p>Franchises masquées, commerces « Facebook seulement » repérés, ceux qui ont un numéro en premier.</p></div>
-    <div class="feat"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><rect x="3" y="4" width="18" height="16" rx="3"/><path d="M3 9h18"/><circle cx="15" cy="15" r="2.5"/></svg><h3>Des sites qui font vrai</h3><p>Carte de l'emplacement, horaires, badge « ouvert maintenant », version téléphone et référencement Google inclus.</p></div>
+    <div class="feat"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><rect x="3" y="4" width="18" height="16" rx="3"/><path d="M3 9h18"/><circle cx="15" cy="15" r="2.5"/></svg><h3>Des sites uniques et animés</h3><p>Six styles, des formes générées pour chaque commerce, des animations fluides et une version téléphone soignée. Deux commerces n'ont jamais le même site.</p></div>
     <div class="feat"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M12 3v12M7 10l5 5 5-5"/><path d="M4 19h16"/></svg><h3>Le site appartient au client</h3><p>Un fichier que tu lui remets. Pas d'hébergement imposé, pas de site qui disparaît si tu arrêtes de payer.</p></div>
     <div class="feat"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><rect x="4" y="3" width="16" height="18" rx="3"/><path d="M8 8h8M8 12h8M8 16h5"/></svg><h3>Un vrai suivi</h3><p>Appels notés, relances datées, objectif de la semaine, chiffre d'affaires et export Excel.</p></div>
+    <div class="feat"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4"/><path d="M9 15l2 2 4-4"/></svg><h3>Réservation intégrée</h3><p>Rendez-vous, table, commande à emporter ou devis selon le métier. Les créneaux suivent ses horaires et la demande lui arrive par SMS, sans abonnement.</p></div>
+    <div class="feat"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></svg><h3>Prêt pour Google</h3><p>Fiche structurée avec horaires et adresse, titre et description soignés. Le site remonte quand on cherche son métier dans sa ville.</p></div>
    </div>
   </div>
  </div>
@@ -551,11 +567,9 @@ details.obj p{margin-top:8px;color:var(--ink)}
   <div class="gen">
    <form class="gform" id="gform">
     <div><label for="g-src">Partir d'un prospect</label><select id="g-src"></select></div>
-    <div><label>Modèle</label><div class="seg" id="g-tpl" role="group" aria-label="Modèle">
-     <button type="button" data-t="atelier" aria-pressed="true">Atelier</button>
-     <button type="button" data-t="table" aria-pressed="false">Table</button>
-     <button type="button" data-t="studio" aria-pressed="false">Studio</button>
-    </div><p class="hint">Atelier pour les artisans, Table pour les restos et commerces de bouche, Studio pour la beauté, la santé et les boutiques.</p></div>
+    <div><div class="lrow"><label>Style du site</label><button class="btn sm" type="button" id="g-var" title="Autre mise en page, autres formes, autre couleur">↻ Nouvelle variante</button></div>
+     <div class="stl" id="g-style" role="group" aria-label="Style du site"></div>
+     <p class="hint" id="g-shint"></p></div>
     <div><label>Couleur</label><div class="sw" id="g-col"></div></div>
     <div class="two">
      <div><label for="g-name">Nom du commerce</label><input id="g-name" type="text"></div>
@@ -563,7 +577,16 @@ details.obj p{margin-top:8px;color:var(--ink)}
     </div>
     <div><label for="g-tag">Accroche</label><input id="g-tag" type="text"></div>
     <div><label for="g-about">Présentation</label><textarea id="g-about"></textarea></div>
-    <div><label for="g-serv">Prestations, une par ligne</label><textarea id="g-serv" rows="5"></textarea><p class="hint">Ajoute un prix avec un tiret, par exemple « Coupe homme - 18 € ».</p></div>
+    <div><label for="g-serv">Prestations ou carte, une par ligne</label><textarea id="g-serv" rows="7"></textarea><p class="hint">Format « Nom - prix - durée », par exemple « Coupe homme - 18 € - 30 min ». Une ligne « # Couleur » crée une catégorie, une ligne « > texte » ajoute une description. Les prix proposés sont des exemples, fais-les valider par le commerçant.</p></div>
+    <fieldset class="gbox"><legend>Réservation en ligne</legend>
+     <div><label for="g-mode">Ce que le client peut demander</label><select id="g-mode"></select></div>
+     <div class="two">
+      <div><label for="g-smsTo">Demandes reçues par SMS au</label><input id="g-smsTo" type="tel" placeholder="Son portable, si différent"></div>
+      <div><label for="g-bookUrl">Ou son outil de réservation</label><input id="g-bookUrl" type="url" placeholder="Lien Planity, TheFork, Calendly…"></div>
+     </div>
+     <label class="check"><input type="checkbox" id="g-wa">Proposer aussi l'envoi par WhatsApp</label>
+     <p class="hint" id="g-bhint"></p>
+    </fieldset>
     <div class="two">
      <div><label for="g-phone">Téléphone</label><input id="g-phone" type="tel"></div>
      <div><label for="g-email">Email</label><input id="g-email" type="email"></div>
@@ -574,6 +597,11 @@ details.obj p{margin-top:8px;color:var(--ink)}
     </div>
     <div><label for="g-hours">Horaires, une ligne par jour ou groupe de jours</label><textarea id="g-hours" rows="4"></textarea></div>
     <div><label for="g-zone">Zone d'intervention (artisans)</label><input id="g-zone" type="text" placeholder="ex. Lille et 20 km autour"></div>
+    <div class="two">
+     <div><label for="g-since">Installé depuis (année)</label><input id="g-since" type="text" inputmode="numeric" placeholder="ex. 2012"></div>
+     <div><label for="g-first">Prénom du gérant</label><input id="g-first" type="text"></div>
+    </div>
+    <label class="check"><input type="checkbox" id="g-owner">Signer la présentation avec son prénom</label>
     <div><label for="g-rev">Un vrai avis client à citer (facultatif)</label><textarea id="g-rev" rows="3" placeholder="Copie un avis réel depuis sa fiche Google"></textarea></div>
     <div><label for="g-revby">Auteur de l'avis</label><input id="g-revby" type="text"></div>
     <div><label for="g-photos">Photos (la première sert d'image principale)</label><input id="g-photos" type="file" accept="image/*" multiple><div class="thumbs" id="g-thumbs"></div><p class="hint">Prends-les sur place ou demande-les au commerçant. Les photos restent sur ton appareil.</p></div>
@@ -582,6 +610,7 @@ details.obj p{margin-top:8px;color:var(--ink)}
      <div><label for="g-host">Hébergeur (mentions légales)</label><input id="g-host" type="text" placeholder="ex. Netlify, Cloudflare…"></div>
     </div>
     <label class="check" style="color:var(--ink);font-weight:500;font-size:15px"><input type="checkbox" id="g-mock">Bandeau « maquette » avec ton prénom et ton numéro, à retirer une fois vendu</label>
+    <label class="check"><input type="checkbox" id="g-credit">Mention « Site réalisé par » en bas de page</label>
     <button class="btn" type="button" id="g-reset">Repartir de zéro</button>
    </form>
    <div class="prev">
@@ -666,6 +695,7 @@ details.obj p{margin-top:8px;color:var(--ink)}
 <div class="toast" id="toast" role="status"><span id="tmsg"></span><button type="button" id="tbtn" class="hidden"></button></div>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.js"></script>
+<script src="moteur.js"></script>
 <script>
 {
 const $ = (s, r = document) => r.querySelector(s);
@@ -704,7 +734,6 @@ const TRADES = [
 ];
 TRADES.forEach((t, i) => { t.c = COLORS[i % COLORS.length]; t.re = t.f.map(([k, v]) => [k, new RegExp('^(' + v + ')$')]); });
 const TR = Object.fromEntries(TRADES.map(t => [t.id, t]));
-const ATELIER_P = '{n} intervient chez les particuliers et les professionnels à {v} et dans les environs. Devis gratuit, travail soigné, chantier laissé propre.';
 const OVERPASS = ['https://overpass-api.de/api/interpreter', 'https://overpass.private.coffee/api/interpreter', 'https://maps.mail.ru/osm/tools/overpass/api/interpreter', 'https://overpass.kumi.systems/api/interpreter'];
 const STATUS = [
  {id:'todo', l:'À appeler'}, {id:'callback', l:'À relancer'}, {id:'interested', l:'Intéressé'},
@@ -865,7 +894,7 @@ function fmtTel(raw) {
 }
 function norm(el) {
  const t = el.tags || {};
- const trade = TRADES.find(tr => tr.re.some(([k, re]) => t[k] && re.test(t[k])));
+ let hit; const trade = TRADES.find(tr => (hit = tr.re.find(([k, re]) => t[k] && re.test(t[k]))));
  if (!trade || !t.name) return null;
  const site = t.website || t['contact:website'] || t.url || '';
  const social = t['contact:facebook'] || t.facebook || t['contact:instagram'] || t.instagram || t['contact:tiktok'] || '';
@@ -880,7 +909,8 @@ function norm(el) {
   email: t.email || t['contact:email'] || '',
   street, postcode: t['addr:postcode'] || '', city: t['addr:city'] || '',
   ohRaw: t.opening_hours || '', hours: fmtHours(t.opening_hours),
-  lat: el.lat ?? el.center?.lat, lon: el.lon ?? el.center?.lon
+  lat: el.lat ?? el.center?.lat, lon: el.lon ?? el.center?.lon,
+  x: {k: hit ? t[hit[0]] : '', cuisine: t.cuisine || '', hd: t.hairdresser || '', takeaway: t.takeaway || '', delivery: t.delivery || '', outdoor: t.outdoor_seating || '', wheel: t.wheelchair || '', cards: t['payment:cards'] || t['payment:credit_cards'] || t['payment:debit_cards'] || '', veg: t['diet:vegetarian'] || t['diet:vegan'] || ''}
  };
  b.score = (b.phone ? 3 : 0) + (b.street ? 1 : 0) + (b.ohRaw ? 1 : 0) + (b.email ? 1 : 0) + (b.web === 'social' ? 1 : 0);
  return b;
@@ -1031,8 +1061,13 @@ async function findOwner(b) {
    const role = d?.qualite ? d.qualite.toLowerCase() : 'dirigeant';
    const dt = x.date_creation ? new Date(x.date_creation + 'T12:00:00').toLocaleDateString('fr-FR', {month:'long', year:'numeric'}) : '';
    const forme = x.complements?.est_entrepreneur_individuel ? 'entreprise individuelle' : '';
-   st.owners[b.id] = {nom:x.nom_complet || x.nom_raison_sociale || '', siren:x.siren || '', date:dt, dir, role, forme};
-   if (store.p[b.id]) { store.p[b.id].owner = dir; store.p[b.id].siren = x.siren; save(); }
+   const nn = v => String(v || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim();
+   const names = [x.nom_complet, x.nom_raison_sociale, ...(x.matching_etablissements || []).flatMap(m => m.liste_enseignes || [])].map(nn).filter(Boolean), bn = nn(b.name);
+   const strong = !!bn && names.some(n => n.includes(bn) || (n.length > 3 && bn.includes(n)));
+   const since = x.date_creation ? +x.date_creation.slice(0, 4) : '';
+   const first = d && d.prenoms ? d.prenoms.split(/[\s,]+/)[0].toLowerCase().replace(/(^|-)\p{L}/gu, m => m.toUpperCase()) : '';
+   st.owners[b.id] = {nom:x.nom_complet || x.nom_raison_sociale || '', siren:x.siren || '', date:dt, dir, role, forme, since, first, strong};
+   if (store.p[b.id]) Object.assign(store.p[b.id], {owner:dir, siren:x.siren, since, first, strong}), save();
   }
  } catch { st.owners[b.id] = 'none'; }
  render();
@@ -1106,7 +1141,7 @@ function follow(b, force) {
  if (!store.p[b.id]) {
   const o = st.owners[b.id];
   store.p[b.id] = {id:b.id, name:b.name, trade:b.trade, phone:b.phone, email:b.email, street:b.street, postcode:b.postcode, city:b.city || st.city?.nom || '', hours:b.hours, ohRaw:b.ohRaw, web:b.web, social:b.social, osm:b.osm,
-   status:'todo', calls:[], next:'', notes:'', amount:'', added:today(), owner:o && o.dir || '', siren:o && o.siren || '', lat:b.lat, lon:b.lon};
+   status:'todo', calls:[], next:'', notes:'', amount:'', added:today(), owner:o && o.dir || '', siren:o && o.siren || '', since:o && o.since || '', first:o && o.first || '', strong:!!(o && o.strong), lat:b.lat, lon:b.lon, x:b.x || {}};
   save(); updateCount(); if (!force) toast('Ajouté à tes prospects');
  }
 }
@@ -1196,49 +1231,80 @@ $('#pimp').addEventListener('change', async e => {
 });
 
 /* ---------- générateur de site ---------- */
-const PALETTE = ['#0071e3', '#1d1d1f', '#b3261e', '#2e7d32', '#8e5a2b', '#6a3fb5', '#c2185b', '#00796b'];
 const deN = n => /^le\s/i.test(n) ? 'du ' + n.slice(3) : /^les\s/i.test(n) ? 'des ' + n.slice(4) : 'de ' + n;
-const fill = (s, d) => String(s || '').replace(/\{n\}/g, d.name || 'Votre commerce').replace(/\{v\}/g, d.cityName || 'votre ville');
+const MOT = window.Moteur;
 function draftFrom(src) {
  const t = TR[src.trade] || TRADES[0];
  const cityName = src.city || '';
- const d = {src:src.id || '', tpl:t.t, color:{atelier:'#0071e3', table:'#b3261e', studio:'#00796b'}[t.t], name:src.name || '', trade:t.id, cityName,
+ const o = st.owners && typeof st.owners[src.id] === 'object' ? st.owners[src.id] : {};
+ const strong = !!(src.strong ?? o.strong);
+ const d = {v:2, src:src.id || '', style:'auto', seed:0, color:'', mode:'auto', name:src.name || '', trade:t.id, cityName,
   phone:src.phone || '', email:src.email || '', addr:src.street || '', city:[src.postcode, cityName].filter(Boolean).join(' '), hours:src.hours || '', ohRaw:src.ohRaw || '',
-  zone:t.t === 'atelier' && cityName ? `${cityName} et alentours` : '', rev:'', revby:'', siren:src.siren || '', host:'', lat:src.lat ?? null, lon:src.lon ?? null, mock:true};
- d.tag = fill(t.a, d); d.about = fill(t.p || ATELIER_P, d); d.serv = t.s; d.hoursOrig = d.hours;
+  zone:t.t === 'atelier' && cityName ? `${cityName} et alentours` : '', rev:'', revby:'', siren:strong ? src.siren || o.siren || '' : '', host:'', lat:src.lat ?? null, lon:src.lon ?? null, mock:true,
+  x:src.x || {}, since:strong ? String(src.since || o.since || '') : '', first:strong ? src.first || o.first || '' : '', showOwner:strong && !!(src.first || o.first),
+  smsTo:'', bookUrl:'', wa:true, credit:true};
+ retext(d); d.hoursOrig = d.hours;
  return d;
 }
+function retext(d) { if (!MOT) return; const c = MOT.content(d); d.tag = c.tag; d.about = c.about; d.serv = c.serv; }
 function startSite(id) { const p = store.p[id] || st.results.find(b => b.id === id); if (!p) return; store.draft = draftFrom(p); st.photos = []; save(); location.hash = 'site'; }
-const G = ['name', 'tag', 'about', 'serv', 'phone', 'email', 'addr', 'city', 'hours', 'zone', 'rev', 'revby', 'siren', 'host'];
+const G = ['name', 'tag', 'about', 'serv', 'phone', 'email', 'addr', 'city', 'hours', 'zone', 'rev', 'revby', 'siren', 'host', 'smsTo', 'bookUrl', 'since', 'first'];
+const CHK = {mock:'mock', credit:'credit', wa:'wa', owner:'showOwner'};
+function migrate(d) {
+ if (d.v === 2) return d;
+ Object.assign(d, {v:2, style:'auto', seed:0, color:'', mode:'auto', x:d.x || {}, since:'', first:'', showOwner:false, smsTo:'', bookUrl:'', wa:true, credit:true});
+ delete d.tpl; retext(d); return d;
+}
 function renderGen() {
+ if (!MOT) { $('#g-frame').srcdoc = '<p style="font:16px system-ui;padding:24px">Le moteur de sites n\'a pas pu se charger. Recharge la page.</p>'; return; }
  if (!store.draft) store.draft = draftFrom({name:'Le Comptoir de Léa', trade:'resto', city:'Lille', postcode:'59000', street:'12 rue de Gand', phone:'03 20 00 00 00', hours:'Mar–Sam 12:00–14:00, 19:00–22:30\nDim 12:00–15:00\nLun fermé'});
- const d = store.draft;
- $('#g-src').innerHTML = `<option value="">${store.draft.src ? 'Choisis un prospect' : 'Exemple, Le Comptoir de Léa'}</option>` + Object.values(store.p).map(p => `<option value="${esc(p.id)}"${p.id === d.src ? ' selected' : ''}>${esc(p.name)} · ${esc(p.city || '')}</option>`).join('');
+ const d = migrate(store.draft);
+ $('#g-src').innerHTML = `<option value="">${d.src ? 'Choisis un prospect' : 'Exemple, Le Comptoir de Léa'}</option>` + Object.values(store.p).map(p => `<option value="${esc(p.id)}"${p.id === d.src ? ' selected' : ''}>${esc(p.name)} · ${esc(p.city || '')}</option>`).join('');
  $('#g-trade').innerHTML = TRADES.map(t => `<option value="${t.id}"${t.id === d.trade ? ' selected' : ''}>${esc(t.l)}</option>`).join('');
  G.forEach(k => { $('#g-' + k).value = d[k] || ''; });
- $('#g-mock').checked = d.mock !== false;
- $$('#g-tpl button').forEach(b => b.setAttribute('aria-pressed', b.dataset.t === d.tpl));
- $('#g-col').innerHTML = PALETTE.map(c => `<button type="button" style="--c:${c}" data-c="${c}" aria-label="Couleur ${c}" aria-pressed="${c === d.color}"></button>`).join('') + `<input type="color" id="g-pick" value="${esc(d.color)}" aria-label="Autre couleur">`;
- renderThumbs(); preview();
+ Object.entries(CHK).forEach(([id, k]) => { $('#g-' + id).checked = d[k] !== false; });
+ $('#g-owner').checked = !!d.showOwner;
+ renderThumbs(); genUI(); preview();
 }
-let pTimer;
-function preview() { clearTimeout(pTimer); pTimer = setTimeout(() => { $('#g-frame').srcdoc = genSite(store.draft, st.photos); }, 150); }
+function genUI() {
+ const d = store.draft, I = MOT.describe(d), S = MOT.STYLES;
+ const chip = (id, s) => `<button type="button" data-s="${id}" aria-pressed="${d.style === id}"${s ? ` title="${esc(s.d)}"` : ''}>${s ? `<i style="--b:${s.bg};--k:${s.ink};--a:${(id === I.style ? I.acc : s.accents[0])};--f:${esc(s.h)};--w:${s.hw}">Aa<b></b></i>${esc(s.l)}` : `<i class="auto">Auto</i>Conseillé`}</button>`;
+ $('#g-style').innerHTML = chip('auto') + Object.entries(S).map(([id, s]) => chip(id, s)).join('');
+ const pal = [...new Set([I.acc, ...I.pal])].slice(0, 7);
+ $('#g-col').innerHTML = `<button type="button" class="auto" data-c="" aria-label="Couleur automatique" aria-pressed="${!d.color}"></button>` + pal.map(c => `<button type="button" style="--c:${c}" data-c="${c}" aria-label="Couleur ${c}" aria-pressed="${c === d.color}"></button>`).join('') + `<input type="color" id="g-pick" value="${esc(d.color || I.acc)}" aria-label="Autre couleur">`;
+ $('#g-shint').textContent = d.style === 'auto' ? `Style choisi pour ce métier : ${I.styleL}. « Nouvelle variante » change la mise en page, les formes et la couleur.` : (S[I.style].d + '.');
+ $('#g-mode').innerHTML = `<option value="auto"${d.mode === 'auto' ? ' selected' : ''}>Automatique, selon le métier (${esc(MOT.MODES[MOT.profile(d).mode])})</option>` + Object.entries(MOT.MODES).map(([k, l]) => `<option value="${k}"${k === d.mode ? ' selected' : ''}>${esc(l)}</option>`).join('');
+ const h = $('#g-bhint');
+ if (I.mode === 'none') { h.className = 'hint'; h.textContent = 'Pas de formulaire, le site met en avant le téléphone.'; }
+ else if (I.bookUrl) { h.className = 'hint'; h.textContent = 'Le bouton de réservation ouvre son outil actuel.'; }
+ else if (I.demo) { h.className = 'hint warn'; h.textContent = 'Aucun portable ni e-mail, la réservation fonctionne en mode démonstration. Ajoute son portable pour qu\'il reçoive les demandes par SMS.'; }
+ else { h.className = 'hint'; h.textContent = 'Le client remplit le formulaire, la demande part déjà rédigée ' + [I.sms && 'par SMS', I.sms && I.wa && 'par WhatsApp', I.email && 'par e-mail'].filter(Boolean).join(', ').replace(/, ([^,]*)$/, ' ou $1') + '. Les créneaux suivent ses horaires' + (I.known ? '.' : ', à compléter (horaires types en attendant).'); }
+}
+let pTimer, pFirst = true;
+const siteOf = (d, live) => MOT ? MOT.build(d, st.photos, {me:store.s.me || '', meTel:store.s.tel || '', noIntro:!!live}) : '';
+function preview() { clearTimeout(pTimer); pTimer = setTimeout(() => { $('#g-frame').srcdoc = siteOf(store.draft, !pFirst); pFirst = false; }, 180); }
+const regen = () => { save(); genUI(); preview(); };
 $('#gform').addEventListener('input', e => {
  const k = e.target.id.replace('g-', '');
- if (G.includes(k)) { store.draft[k] = e.target.value; if (k === 'city') store.draft.cityName = e.target.value.replace(/^\d{5}\s*/, ''); save(); preview(); }
+ if (G.includes(k)) { store.draft[k] = e.target.value; if (k === 'city') store.draft.cityName = e.target.value.replace(/^\d{5}\s*/, ''); if (k === 'phone' || k === 'smsTo' || k === 'email' || k === 'bookUrl' || k === 'hours') genUI(); save(); preview(); }
  if (e.target.id === 'g-pick') { store.draft.color = e.target.value; $$('#g-col button').forEach(b => b.setAttribute('aria-pressed', 'false')); save(); preview(); }
 });
-$('#g-mock').addEventListener('change', e => { store.draft.mock = e.target.checked; save(); preview(); });
-$('#g-src').addEventListener('change', e => { const p = store.p[e.target.value]; if (p) { store.draft = draftFrom(p); st.photos = []; save(); renderGen(); } });
-$('#g-trade').addEventListener('change', e => { const t = TR[e.target.value]; const d = store.draft; d.trade = t.id; d.tpl = t.t; d.tag = fill(t.a, d); d.about = fill(t.p || ATELIER_P, d); d.serv = t.s; save(); renderGen(); });
-$('#g-tpl').addEventListener('click', e => { const b = e.target.closest('button'); if (b) { store.draft.tpl = b.dataset.t; save(); $$('#g-tpl button').forEach(x => x.setAttribute('aria-pressed', x === b)); preview(); } });
-$('#g-col').addEventListener('click', e => { const b = e.target.closest('button'); if (b) { store.draft.color = b.dataset.c; save(); $$('#g-col button').forEach(x => x.setAttribute('aria-pressed', x === b)); $('#g-pick').value = b.dataset.c; preview(); } });
+$('#gform').addEventListener('change', e => {
+ const id = e.target.id.replace('g-', '');
+ if (CHK[id]) { store.draft[CHK[id]] = e.target.checked; save(); preview(); }
+ if (id === 'mode') { store.draft.mode = e.target.value; regen(); }
+});
+$('#g-src').addEventListener('change', e => { const p = store.p[e.target.value]; if (p) { store.draft = draftFrom(p); st.photos = []; pFirst = true; save(); renderGen(); } });
+$('#g-trade').addEventListener('change', e => { const d = store.draft; d.trade = e.target.value; d.x = {}; retext(d); save(); renderGen(); });
+$('#g-style').addEventListener('click', e => { const b = e.target.closest('button'); if (b) { store.draft.style = b.dataset.s; store.draft.color = ''; pFirst = true; regen(); } });
+$('#g-var').onclick = () => { store.draft.seed = (+store.draft.seed || 0) + 1; store.draft.color = ''; pFirst = true; regen(); };
+$('#g-col').addEventListener('click', e => { const b = e.target.closest('button'); if (b) { store.draft.color = b.dataset.c; $$('#g-col button').forEach(x => x.setAttribute('aria-pressed', x === b)); $('#g-pick').value = b.dataset.c || MOT.describe(store.draft).acc; regen(); } });
 $('#g-dev').addEventListener('click', e => { const b = e.target.closest('button'); if (b) { $('#frame').dataset.d = b.dataset.d; $$('#g-dev button').forEach(x => x.setAttribute('aria-pressed', x === b)); } });
-$('#g-reset').onclick = () => { const d = store.draft; store.draft = draftFrom(store.p[d.src] || {name:d.name, trade:d.trade, city:d.cityName}); save(); renderGen(); toast('Textes remis par défaut'); };
-const slug = s => (s || 'site').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '') || 'site';
-$('#g-dl').onclick = () => download(slug(store.draft.name) + '.html', genSite(store.draft, st.photos), 'text/html');
-$('#g-copy').onclick = () => copy(genSite(store.draft, st.photos));
-$('#g-open').onclick = () => { const u = URL.createObjectURL(new Blob([genSite(store.draft, st.photos)], {type:'text/html'})); const w = window.open(u, '_blank'); if (!w) toast('Ton navigateur a bloqué la fenêtre, utilise Télécharger'); };
+$('#g-reset').onclick = () => { const d = store.draft; const keep = {style:d.style, seed:d.seed, color:d.color, mode:d.mode}; store.draft = Object.assign(draftFrom(store.p[d.src] || {name:d.name, trade:d.trade, city:d.cityName}), keep); save(); renderGen(); toast('Textes remis par défaut'); };
+const slug = s => (s || 'site').normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '') || 'site';
+$('#g-dl').onclick = () => download(slug(store.draft.name) + '.html', siteOf(store.draft), 'text/html');
+$('#g-copy').onclick = () => copy(siteOf(store.draft));
+$('#g-open').onclick = () => { const u = URL.createObjectURL(new Blob([siteOf(store.draft)], {type:'text/html'})); const w = window.open(u, '_blank'); if (!w) toast('Ton navigateur a bloqué la fenêtre, utilise Télécharger'); };
 function renderThumbs() { $('#g-thumbs').innerHTML = st.photos.map((p, i) => `<img src="${p}" alt="Photo ${i + 1}">`).join(''); }
 function shrink(file) {
  return new Promise(res => {
@@ -1249,111 +1315,6 @@ function shrink(file) {
  });
 }
 $('#g-photos').addEventListener('change', async e => { const fs = [...e.target.files].slice(0, 6); st.photos = (await Promise.all(fs.map(shrink))).filter(Boolean); renderThumbs(); preview(); });
-
-function genSite(d, photos = []) {
- const e = esc, t = TR[d.trade] || TRADES[0], c = /^#[0-9a-f]{6}$/i.test(d.color) ? d.color : '#0071e3';
- const tel = (d.phone || '').replace(/[^\d+]/g, '');
- const items = (d.serv || '').split('\n').map(s => s.trim()).filter(Boolean).map(s => { const m = s.split(/\s+[-–—]\s+/); return {n:m[0], p:m.slice(1).join(' - ')}; });
- const hours = (d.hours || '').split('\n').map(s => s.trim()).filter(Boolean);
- const full = [d.addr, d.city].filter(Boolean).join(', ');
- const maps = 'https://www.google.com/maps/search/?api=1&query=' + enc([d.name, full].join(' '));
- const name = d.name || 'Votre commerce', city = d.cityName || '';
- const ld = {'@context':'https://schema.org', '@type':'LocalBusiness', name, description:d.tag || undefined, telephone:d.phone || undefined, email:d.email || undefined,
-  address:full ? {'@type':'PostalAddress', streetAddress:d.addr || undefined, postalCode:(d.city || '').match(/\d{5}/)?.[0], addressLocality:city || undefined, addressCountry:'FR'} : undefined,
-  openingHours:d.ohRaw && d.hours === d.hoursOrig ? d.ohRaw : undefined,
-  geo:d.lat != null ? {'@type':'GeoCoordinates', latitude:+(+d.lat).toFixed(6), longitude:+(+d.lon).toFixed(6)} : undefined};
- const oh = d.ohRaw && d.hours === d.hoursOrig ? d.ohRaw : '';
- const hasGeo = d.lat != null && d.lon != null && isFinite(d.lat) && isFinite(d.lon);
- const la = +d.lat, lo = +d.lon;
- const mapSrc = hasGeo ? `https://www.openstreetmap.org/export/embed.html?bbox=${(lo - .006).toFixed(5)}%2C${(la - .0032).toFixed(5)}%2C${(lo + .006).toFixed(5)}%2C${(la + .0032).toFixed(5)}&layer=mapnik&marker=${la.toFixed(6)}%2C${lo.toFixed(6)}` : '';
- const ini = (d.name || 'V').trim().charAt(0).toUpperCase();
- const fav = 'data:image/svg+xml,' + enc(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><rect width="64" height="64" rx="14" fill="${c}"/><text x="32" y="44" font-family="Arial,sans-serif" font-size="34" font-weight="700" fill="#fff" text-anchor="middle">${esc(ini)}</text></svg>`);
- const me = store.s.me || '', meTel = store.s.tel || '';
- const heroMap = d.tpl === 'studio' && !photos[0] && hasGeo;
- const ldTxt = JSON.stringify(ld).replace(/</g, '\\u003c');
- const T = {atelier:{f:'Archivo:wght@400;500;700;800', h:'"Archivo",system-ui,sans-serif', b:'"Archivo",system-ui,sans-serif', sec:'Nos services', cta:'Demander un devis'},
-  table:{f:'DM+Serif+Display&family=Inter:wght@400;500;600', h:'"DM Serif Display",Georgia,serif', b:'"Inter",system-ui,sans-serif', sec:d.trade === 'heberg' ? 'Nos services' : 'À la carte', cta:'Réserver'},
-  studio:{f:'Jost:wght@300;400;500;600', h:'"Jost",system-ui,sans-serif', b:'"Jost",system-ui,sans-serif', sec:'Prestations', cta:['fleur', 'bout'].includes(d.trade) ? 'Appeler' : 'Prendre rendez-vous'}}[d.tpl] || {};
- const hero = photos[0] ? `url('${photos[0]}')` : 'none';
- const css = `
-*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;font:17px/1.6 ${T.b};color:#1d1d1f;background:#fff;-webkit-font-smoothing:antialiased}
-a{color:inherit}img{max-width:100%;display:block}
-.w{max-width:1100px;margin:0 auto;padding:0 24px}
-h1,h2,h3{font-family:${T.h};line-height:1.08;letter-spacing:-.02em;margin:0;text-wrap:balance}
-h2{font-size:clamp(28px,4vw,40px);margin-bottom:28px}
-header{position:sticky;top:0;z-index:10;background:rgba(255,255,255,.88);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid #eee}
-header .w{display:flex;align-items:center;justify-content:space-between;gap:16px;height:64px}
-header b{font-family:${T.h};font-size:20px;letter-spacing:-.01em}
-nav{display:flex;gap:24px;align-items:center;font-size:15px}nav a{text-decoration:none;opacity:.75}nav a:hover,nav a.btn{opacity:1}
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:0 24px;border-radius:999px;background:${c};color:#fff;text-decoration:none;font-weight:600;font-size:16px;white-space:nowrap}
-.btn.o{background:transparent;color:inherit;box-shadow:inset 0 0 0 1.5px currentColor}
-section{padding:clamp(56px,8vw,104px) 0}
-.lead{font-size:clamp(18px,2vw,21px);opacity:.78;max-width:620px}
-.list{display:grid;gap:0;border-top:1px solid #e5e5ea}
-.list div{display:flex;justify-content:space-between;gap:20px;padding:18px 0;border-bottom:1px solid #e5e5ea;font-size:18px}
-.list span+span{white-space:nowrap;font-weight:600}
-.info{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:32px}
-.info h3{font-size:14px;font-family:${T.b};text-transform:none;letter-spacing:0;opacity:.6;font-weight:600;margin-bottom:10px}
-.info p{margin:0}.info a{text-decoration:none;font-weight:600;color:${c}}
-.gal{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px;margin-top:40px}.gal img{aspect-ratio:4/3;object-fit:cover;border-radius:14px;width:100%}
-blockquote{margin:0;font-family:${T.h};font-size:clamp(22px,3vw,30px);line-height:1.3;max-width:780px}blockquote cite{display:block;margin-top:16px;font:500 16px ${T.b};font-style:normal;opacity:.6}
-footer{padding:40px 0 56px;font-size:14px;color:#6e6e73;border-top:1px solid #eee}footer .w{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
-footer details{max-width:520px}footer summary{cursor:pointer}footer details p{margin:10px 0 0}
-.call{display:none}
-.open{display:inline-flex;align-items:center;gap:8px;font-size:14px;font-weight:600;background:#fff;color:#1d1d1f;padding:6px 14px 6px 12px;border-radius:999px;margin-bottom:20px;box-shadow:0 0 0 1px rgba(0,0,0,.08)}
-.open:empty{display:none}.open::before{content:"";width:8px;height:8px;border-radius:50%;background:#8e8e93}.open.on::before{background:#30b158}.open.off::before{background:#e5484d}
-.map{margin-top:40px;border-radius:20px;overflow:hidden;height:340px;background:#eee}.map iframe{width:100%;height:100%;border:0;display:block}
-.mock{background:#1d1d1f;color:#fff;font-size:13px;text-align:center;padding:9px 16px;line-height:1.4}.mock b{font-weight:600}
-@media(max-width:700px){nav a:not(.btn){display:none}header .btn{display:none}.call{display:flex;position:fixed;left:16px;right:16px;bottom:16px;z-index:20;box-shadow:0 8px 24px rgba(0,0,0,.18)}body{padding-bottom:84px}}
-` + ({
- atelier:`.hero{background:${c};color:#fff;padding:clamp(64px,10vw,128px) 0}.hero h1{font-size:clamp(40px,7vw,84px);font-weight:800;text-transform:none;max-width:900px}.hero .lead{color:#fff;opacity:.85;margin:20px 0 32px}.hero .btn{background:#fff;color:${c}}.hero .btn.o{background:transparent;color:#fff}.row{display:flex;flex-wrap:wrap;gap:12px}
-.hero.ph{background:linear-gradient(rgba(0,0,0,.55),rgba(0,0,0,.55)),${hero} center/cover}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:16px}.grid div{background:#f5f5f7;border-radius:16px;padding:24px;font-weight:600;font-size:18px;display:flex;flex-direction:column;gap:6px}.grid div span{font-weight:400;opacity:.65;font-size:16px}.grid div::before{content:"";width:28px;height:4px;border-radius:2px;background:${c};margin-bottom:10px}
-.zone{margin-top:32px;font-size:18px}.zone b{color:${c}}.alt{background:#f5f5f7}`,
- table:`.hero>.w{width:100%}.hero{min-height:min(78vh,720px);display:flex;align-items:flex-end;color:#fff;background:linear-gradient(180deg,rgba(0,0,0,.05) 30%,rgba(0,0,0,.7)),${photos[0] ? hero + ' center/cover' : `linear-gradient(135deg,${c},#1d1d1f)`};padding:0 0 clamp(48px,7vw,88px)}.hero h1{font-size:clamp(48px,8vw,104px);font-weight:400}.hero .lead{color:#fff;opacity:.9;margin:16px 0 28px}.row{display:flex;flex-wrap:wrap;gap:12px}.hero .btn.o{color:#fff}
-.list div{font-size:19px}.list div span:first-child{display:flex;gap:12px;align-items:baseline}.alt{background:#faf8f5}`,
- studio:`.hero{padding:0}.hero .w{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(24px,5vw,64px);align-items:center;padding-top:clamp(48px,7vw,88px);padding-bottom:clamp(48px,7vw,88px)}.hero h1{font-size:clamp(44px,7vw,88px);font-weight:300;letter-spacing:-.03em}.hero .lead{margin:20px 0 32px}.row{display:flex;flex-wrap:wrap;gap:12px}
-.pic{aspect-ratio:4/5;border-radius:28px;background:${photos[0] ? hero + ' center/cover' : `radial-gradient(circle at 30% 25%,color-mix(in srgb,${c} 35%,#fff),${c})`}}
-.pic{display:grid;place-items:center;overflow:hidden}.pic span{font:300 clamp(120px,18vw,220px)/1 ${T.h};color:rgba(255,255,255,.9)}
-.pmap{background:#eee}.pmap iframe{width:100%;height:100%;border:0}
-@media(max-width:760px){.hero .w{grid-template-columns:1fr}.pic{aspect-ratio:4/3}}
-.alt{background:color-mix(in srgb,${c} 6%,#fff)}h2{font-weight:400}`
- }[d.tpl] || '');
- const svc = d.tpl === 'atelier'
-  ? `<div class="grid">${items.map(i => `<div>${e(i.n)}${i.p ? `<span>${e(i.p)}</span>` : ''}</div>`).join('')}</div>${d.zone ? `<p class="zone">Zone d'intervention <b>${e(d.zone)}</b></p>` : ''}`
-  : `<div class="list">${items.map(i => `<div><span>${e(i.n)}</span>${i.p ? `<span>${e(i.p)}</span>` : ''}</div>`).join('')}</div>`;
- const ctas = `<div class="row">${tel ? `<a class="btn" href="tel:${e(tel)}">${d.tpl === 'atelier' ? 'Appeler' : T.cta} · ${e(d.phone)}</a>` : ''}${full ? `<a class="btn o" href="${e(maps)}">Venir nous voir</a>` : ''}</div>`;
- const heroHTML = d.tpl === 'studio'
-  ? `<section class="hero"><div class="w"><div>${oh ? '<span class="open" id="open"></span>' : ''}<h1>${e(name)}</h1><p class="lead">${e(d.tag)}</p>${ctas}</div>${heroMap ? `<div class="pic pmap"><iframe src="${e(mapSrc)}" title="Plan d'accès, ${e(name)}"></iframe></div>` : `<div class="pic" role="img" aria-label="${e(name)}">${photos[0] ? '' : `<span>${e(ini)}</span>`}</div>`}</div></section>`
-  : `<section class="hero${d.tpl === 'atelier' && photos[0] ? ' ph' : ''}"><div class="w">${oh ? '<span class="open" id="open"></span><br>' : ''}<h1>${e(name)}</h1><p class="lead">${e(d.tag)}</p>${ctas}</div></section>`;
- const openJS = oh ? `<script>(function(){var oh=${JSON.stringify(oh).replace(/</g, '\\u003c')},el=document.getElementById('open');if(!el)return;var D=['Su','Mo','Tu','We','Th','Fr','Sa'],n=new Date(),d=D[n.getDay()],m=n.getHours()*60+n.getMinutes(),o=false,k=false;if(/^\\s*24\\/7\\s*$/.test(oh)){o=k=true}else oh.split(';').forEach(function(r){var x=r.trim().match(/^([A-Za-z]{2}[A-Za-z,\\- ]*)\\s+(.+)$/);if(!x)return;var ds=[];x[1].split(',').forEach(function(p){var a=p.trim().split('-'),i=D.indexOf(a[0]),j=D.indexOf(a[1]||a[0]);if(i<0||j<0)return;for(var q=i;;q=(q+1)%7){ds.push(D[q]);if(q===j)break}});if(ds.indexOf(d)<0)return;k=true;o=false;if(/off|closed/.test(x[2]))return;x[2].split(',').forEach(function(t){var y=t.trim().match(/(\\d\\d):(\\d\\d)-(\\d\\d):(\\d\\d)/);if(y){var s=+y[1]*60+ +y[2],e=+y[3]*60+ +y[4];if(e<=s)e+=1440;if(m>=s&&m<e)o=true}})});if(k){el.textContent=o?'Ouvert maintenant':'Fermé pour le moment';el.className='open '+(o?'on':'off')}})();<\/script>` : '';
- const year = new Date().getFullYear();
- return `<!DOCTYPE html>
-<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>${e(name)}${city ? ' · ' + e(t.l) + ' à ' + e(city) : ''}</title>
-<meta name="description" content="${e(d.tag)}${city ? ' ' + e(name) + ', ' + e(full) + '.' : ''}">
-<link rel="icon" href="${fav}">
-<meta property="og:title" content="${e(name)}"><meta property="og:description" content="${e(d.tag)}"><meta property="og:type" content="website">
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=${T.f}&display=swap" rel="stylesheet">
-<script type="application/ld+json">${ldTxt}<\/script>
-<style>${css}</style></head><body>
-${d.mock !== false ? `<div class="mock">${me ? `Maquette proposée par <b>${e(me)}</b>${meTel ? ' · ' + e(meTel) : ''}. ` : 'Maquette. '}Ce site n'est pas encore officiel.</div>` : ''}
-<header><div class="w"><b>${e(name)}</b><nav><a href="#services">${e(T.sec)}</a>${hours.length ? '<a href="#infos">Horaires</a>' : ''}<a href="#infos">Contact</a>${tel ? `<a class="btn" href="tel:${e(tel)}">${e(d.phone)}</a>` : ''}</nav></div></header>
-${heroHTML}
-<section id="services"><div class="w"><h2>${e(T.sec)}</h2>${svc}</div></section>
-${d.about || photos.length > 1 ? `<section class="alt"><div class="w"><p class="lead" style="opacity:1;font-size:clamp(20px,2.4vw,26px);line-height:1.45;max-width:780px">${e(d.about)}</p>${photos.length > 1 ? `<div class="gal">${photos.slice(1).map((p, i) => `<img src="${p}" alt="${e(name)}, photo ${i + 2}" loading="lazy">`).join('')}</div>` : ''}</div></section>` : ''}
-${d.rev ? `<section><div class="w"><blockquote>« ${e(d.rev)} »<cite>${e(d.revby || 'Avis client')}, avis Google</cite></blockquote></div></section>` : ''}
-<section id="infos"${d.rev ? ' class="alt"' : ''}><div class="w"><h2>Infos pratiques</h2><div class="info">
-${hours.length ? `<div><h3>Horaires</h3><p>${hours.map(e).join('<br>')}</p></div>` : ''}
-${full ? `<div><h3>Adresse</h3><p>${e(d.addr)}${d.addr ? '<br>' : ''}${e(d.city)}</p><p style="margin-top:8px"><a href="${e(maps)}">Itinéraire</a></p></div>` : ''}
-<div><h3>Contact</h3><p>${tel ? `<a href="tel:${e(tel)}">${e(d.phone)}</a>` : ''}${d.email ? `<br><a href="mailto:${e(d.email)}">${e(d.email)}</a>` : ''}</p></div>
-</div>${hasGeo && !heroMap ? `<div class="map"><iframe src="${e(mapSrc)}" title="Plan d'accès, ${e(name)}"></iframe></div>` : ''}</div></section>
-<footer><div class="w"><span>© ${year} ${e(name)}${city ? ', ' + e(city) : ''}</span><details><summary>Mentions légales</summary><p>Éditeur du site ${e(name)}${d.siren ? ', SIREN ' + e(d.siren) : ''}${full ? ', ' + e(full) : ''}${d.phone ? ', ' + e(d.phone) : ''}.<br>Hébergeur ${d.host ? e(d.host) : 'à renseigner'}.<br>Ce site ne dépose aucun cookie.</p></details></div></footer>
-${tel ? `<a class="btn call" href="tel:${e(tel)}">${e(d.tpl === 'atelier' ? 'Appeler' : T.cta)}</a>` : ''}
-${openJS}
-</body></html>`;
-}
 
 /* ---------- kit de vente ---------- */
 const CALC = [['base', 'Site vitrine une page'], ['pages', 'Page supplémentaire', 'qty'], ['photos', 'Séance photo sur place'], ['domaine', 'Nom de domaine et mise en ligne, 1re année'], ['gbp', 'Fiche Google optimisée'], ['maint', 'Suivi et modifications, par mois']];

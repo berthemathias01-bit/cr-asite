@@ -15,7 +15,7 @@ jobs:
         with:
           node-version: 20
       - run: npm i --no-save playwright@1.49.1 && npx playwright install --with-deps chromium
-      - run: node .github/apercu/apercu.js
+      - run: node .github/apercu/$(grep -o '^[a-z0-9-]*\.js$' .github/apercu/demande.txt | head -1 || echo apercu.js)
         env:
           VILLE: ${{ vars.VILLE || 'Armentières' }}
       - name: Enregistrer les captures

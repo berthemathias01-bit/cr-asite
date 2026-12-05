@@ -2,3 +2,11 @@ ERREUR page.waitForSelector: Timeout 150000ms exceeded.
 Call log:
   - waiting for locator('.card') to be visible
 
+Statut affiché : Le serveur de cartes ne répond pas
+
+Les serveurs OpenStreetMap sont gratuits et parfois saturés. Réessaie dans une minute, ou réduis la zone et le nombre de métiers.
+
+Réessayer
++
+−
+ Leaflet | © contributeurs OpenStreetMap

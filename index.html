@@ -705,7 +705,7 @@ const TRADES = [
 TRADES.forEach((t, i) => { t.c = COLORS[i % COLORS.length]; t.re = t.f.map(([k, v]) => [k, new RegExp('^(' + v + ')$')]); });
 const TR = Object.fromEntries(TRADES.map(t => [t.id, t]));
 const ATELIER_P = '{n} intervient chez les particuliers et les professionnels à {v} et dans les environs. Devis gratuit, travail soigné, chantier laissé propre.';
-const OVERPASS = ['https://overpass-api.de/api/interpreter', 'https://overpass.kumi.systems/api/interpreter', 'https://overpass.private.coffee/api/interpreter'];
+const OVERPASS = ['https://overpass-api.de/api/interpreter', 'https://overpass.private.coffee/api/interpreter', 'https://maps.mail.ru/osm/tools/overpass/api/interpreter', 'https://overpass.kumi.systems/api/interpreter'];
 const STATUS = [
  {id:'todo', l:'À appeler'}, {id:'callback', l:'À relancer'}, {id:'interested', l:'Intéressé'},
  {id:'meeting', l:'RDV ou devis'}, {id:'won', l:'Vendu'}, {id:'lost', l:'Pas intéressé'}
@@ -812,20 +812,39 @@ function buildQuery(trades, scope) {
  const sel = Object.entries(byKey).map(([k, vs]) => `nwr["${k}"~"^(${[...vs].join('|')})$"]["name"]${scope};`).join('');
  return sel;
 }
-async function overpass(q) {
- let err;
- for (const url of OVERPASS) {
-  const ctl = new AbortController(); const tm = setTimeout(() => ctl.abort(), 100000);
-  try {
-   const r = await fetch(url, {method:'POST', body:'data=' + enc(q), headers:{'Content-Type':'application/x-www-form-urlencoded'}, signal:ctl.signal});
-   clearTimeout(tm);
-   if (!r.ok) { err = new Error('HTTP ' + r.status); continue; }
-   const j = await r.json();
-   if (j.remark && !(j.elements || []).length && /runtime error|timed out|out of memory/i.test(j.remark)) { err = new Error(j.remark); continue; }
-   return j;
-  } catch (e) { clearTimeout(tm); err = e; }
- }
- throw err || new Error('Serveur indisponible');
+const OCACHE = 'creasite.cache';
+function cacheGet(q) { try { const h = JSON.parse(localStorage.getItem(OCACHE) || '{}')[q]; return h && Date.now() - h.t < 432e5 ? h.d : null; } catch { return null; } }
+function cachePut(q, d) {
+ try {
+  const c = JSON.parse(localStorage.getItem(OCACHE) || '{}'); c[q] = {t:Date.now(), d};
+  const keys = Object.keys(c).sort((x, y) => c[y].t - c[x].t); keys.slice(4).forEach(k => delete c[k]);
+  localStorage.setItem(OCACHE, JSON.stringify(c));
+ } catch { try { localStorage.removeItem(OCACHE); } catch {} }
+}
+// Interroge un serveur, puis un second en parallèle s'il traîne : le premier qui répond gagne.
+function overpass(q) {
+ const hit = cacheGet(q); if (hit) return Promise.resolve(hit);
+ return new Promise((resolve, reject) => {
+  let next = 0, live = 0, done = false; const ctls = [], errs = [];
+  const launch = () => {
+   if (done) return;
+   if (next >= OVERPASS.length) { if (!live) { done = true; reject(new Error(errs.join(' · ') || 'Serveur indisponible')); } return; }
+   const url = OVERPASS[next++], host = url.split('/')[2]; live++;
+   const ctl = new AbortController(); ctls.push(ctl);
+   const tm = setTimeout(() => ctl.abort(), 95000), hedge = setTimeout(launch, 12000);
+   fetch(url, {method:'POST', body:'data=' + enc(q), headers:{'Content-Type':'application/x-www-form-urlencoded'}, signal:ctl.signal})
+    .then(async r => {
+     if (!r.ok) throw new Error('HTTP ' + r.status);
+     const j = await r.json();
+     if (j.remark && !(j.elements || []).length && /runtime error|timed out|out of memory|rate_limited/i.test(j.remark)) throw new Error('surchargé');
+     return j;
+    })
+    .then(j => { if (done) return; done = true; clearTimeout(hedge); ctls.forEach(c => c.abort()); cachePut(q, {elements:j.elements || []}); resolve(j); })
+    .catch(e => { if (done) return; errs.push(host + ' ' + (e.name === 'AbortError' ? 'trop long' : e.message)); clearTimeout(hedge); live--; launch(); })
+    .finally(() => clearTimeout(tm));
+  };
+  launch();
+ });
 }
 function fmtHours(oh) {
  if (!oh) return '';
@@ -892,7 +911,7 @@ async function search(e) {
  try {
   let data;
   if (r === 0) {
-   data = await overpass(`[out:json][timeout:90];area["ref:INSEE"="${st.city.code}"]["boundary"="administrative"]->.a;(${buildQuery(tr, '(area.a)')});out center tags;`);
+   data = await overpass(`[out:json][timeout:60];area["ref:INSEE"="${st.city.code}"]["boundary"="administrative"]->.a;(${buildQuery(tr, '(area.a)')});out center tags;`);
    if (!(data.elements || []).length) { note = 'Contour de la commune introuvable, recherche dans un rayon de 3 km.'; data = await overpass(`[out:json][timeout:90];(${buildQuery(tr, `(around:3000,${lat},${lon})`)});out center tags;`); }
   } else {
    data = await overpass(`[out:json][timeout:120];(${buildQuery(tr, `(around:${r * 1000},${lat},${lon})`)});out center tags;`);
@@ -909,7 +928,7 @@ async function search(e) {
   $('#mswitch').offsetParent ? $('#mswitch').scrollIntoView({behavior:'smooth', block:'start'}) : $('#res').scrollIntoView({behavior:'smooth', block:'start'});
  } catch (err) {
   clearInterval(bTimer); setBusy(false);
-  $('#list').innerHTML = `<div class="empty"><h3>Le serveur de cartes ne répond pas</h3><p class="small">Les serveurs OpenStreetMap sont gratuits et parfois saturés. Réessaie dans une minute, ou réduis la zone et le nombre de métiers.</p><button class="btn" type="button" id="retry">Réessayer</button></div>`;
+  $('#list').innerHTML = `<div class="empty"><h3>Le serveur de cartes ne répond pas</h3><p class="small">Les serveurs OpenStreetMap sont gratuits et parfois saturés. Réessaie dans une minute, ou réduis la zone et le nombre de métiers.</p><p class="small mute">${esc(err.message)}</p><button class="btn" type="button" id="retry">Réessayer</button></div>`;
   $('#retry').onclick = search;
  }
 }

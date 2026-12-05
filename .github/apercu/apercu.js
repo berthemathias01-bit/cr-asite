@@ -25,26 +25,33 @@ const note = s => { console.log(s); log.push(s); };
     await page.screenshot({ path: `${OUT}/2-recherche.png` });
     const cards = await page.$$eval('.card', cs => cs.map(c => c.innerText.replace(/\n+/g, ' | ')));
     note('Premières fiches :\n' + cards.slice(0, 25).join('\n'));
-    // fiche la plus complète avec horaires si possible
-    const idx = await page.$$eval('.card', cs => { const i = cs.findIndex(c => /\d\d \d\d|\+33/.test(c.innerText)); return i < 0 ? 0 : i; });
-    const card = page.locator('.card').nth(idx);
-    await card.locator('[data-a=more]').click();
-    await page.locator('.card').nth(idx).locator('[data-a=owner]').click().catch(() => {});
-    await page.waitForSelector('.owner, .det .mute', { timeout: 30000 }).catch(() => {});
-    await page.waitForTimeout(2500);
-    await page.locator('.card').nth(idx).scrollIntoViewIfNeeded();
-    await page.screenshot({ path: `${OUT}/3-fiche.png` });
-    note('Fiche choisie : ' + (await page.locator('.card').nth(idx).innerText()).replace(/\n+/g, ' | '));
-    await page.locator('.card').nth(idx).locator('[data-a=site]').click();
-    await page.waitForTimeout(3000);
-    await page.screenshot({ path: `${OUT}/4-generateur.png` });
-    const html = await page.evaluate(() => document.querySelector('#g-frame').srcdoc);
-    const tmp = path.join(require('os').tmpdir(), 'site.html'); fs.writeFileSync(tmp, html);
-    for (const [n, vp] of [['5-site-ordinateur', { width: 1440, height: 900 }], ['6-site-telephone', { width: 390, height: 844 }]]) {
-      const c2 = await browser.newContext({ viewport: vp, deviceScaleFactor: 2, locale: 'fr-FR', timezoneId: 'Europe/Paris', isMobile: vp.width < 500, hasTouch: vp.width < 500 });
-      const p2 = await c2.newPage(); await p2.goto('file://' + tmp); await p2.waitForLoadState('networkidle').catch(() => {}); await p2.waitForTimeout(4000);
-      await p2.screenshot({ path: `${OUT}/${n}.png`, fullPage: true }); await c2.close();
-    }
+    const pick = re => page.$$eval('.card', (cs, src) => { const r = new RegExp(src); const i = cs.findIndex(c => r.test(c.innerText) && /\d\d \d\d|\+33/.test(c.innerText)); return i; }, re);
+    const shots = async (tag, label) => {
+      const idx = await pick(label);
+      if (idx < 0) { note('Aucune fiche ' + label); return; }
+      const card = page.locator('.card').nth(idx);
+      await card.scrollIntoViewIfNeeded();
+      if (!(await card.locator('.det').count())) await card.locator('[data-a=more]').click();
+      await card.locator('[data-a=owner]').click().catch(() => {});
+      await page.waitForSelector('.owner, .det .mute', { timeout: 30000 }).catch(() => {});
+      await page.waitForTimeout(2500);
+      await card.scrollIntoViewIfNeeded();
+      await page.screenshot({ path: `${OUT}/3-fiche-${tag}.png` });
+      note('Fiche ' + tag + ' : ' + (await card.innerText()).replace(/\n+/g, ' | '));
+      await card.locator('[data-a=site]').click();
+      await page.waitForTimeout(3000);
+      await page.screenshot({ path: `${OUT}/4-generateur-${tag}.png` });
+      const html = await page.evaluate(() => document.querySelector('#g-frame').srcdoc);
+      const tmp = path.join(require('os').tmpdir(), 'site-' + tag + '.html'); fs.writeFileSync(tmp, html);
+      for (const [n, vp] of [['5-site-' + tag + '-ordinateur', { width: 1440, height: 900 }], ['6-site-' + tag + '-telephone', { width: 390, height: 844 }]]) {
+        const c2 = await browser.newContext({ viewport: vp, deviceScaleFactor: 2, locale: 'fr-FR', timezoneId: 'Europe/Paris', isMobile: vp.width < 500, hasTouch: vp.width < 500 });
+        const p2 = await c2.newPage(); await p2.goto('file://' + tmp); await p2.waitForLoadState('networkidle').catch(() => {}); await p2.waitForTimeout(6000);
+        await p2.screenshot({ path: `${OUT}/${n}.png`, fullPage: true }); await c2.close();
+      }
+      await page.goto(APP + '#recherche'); await page.waitForSelector('.card', { timeout: 150000 }); await page.waitForTimeout(2500);
+    };
+    await shots('coiffeur', '^Coiffeur');
+    await shots('restaurant', '^Restaurant');
     const m = await browser.newContext({ viewport: { width: 390, height: 844 }, deviceScaleFactor: 2, isMobile: true, hasTouch: true, locale: 'fr-FR' });
     const mp = await m.newPage(); await mp.goto(APP + '#accueil'); await mp.waitForTimeout(1500);
     await mp.screenshot({ path: `${OUT}/7-accueil-telephone.png` });

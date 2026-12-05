@@ -150,6 +150,9 @@ input:focus,select:focus,textarea:focus{outline:none;border-color:var(--blue);bo
 .status{font-size:14px;color:var(--mute);display:flex;align-items:center;gap:8px}
 .mswitch{display:none}
 .leaflet-container{font:inherit;background:var(--panel)}
+.leaflet-tile-pane{filter:grayscale(.92) contrast(.9) brightness(1.05)}
+:root[data-theme=dark] .leaflet-tile-pane{filter:invert(1) hue-rotate(180deg) grayscale(.9) brightness(.82) contrast(.92)}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .leaflet-tile-pane{filter:invert(1) hue-rotate(180deg) grayscale(.9) brightness(.82) contrast(.92)}}
 .leaflet-tooltip{font-size:13px;font-weight:600;border-radius:8px;padding:4px 8px}
 @media(max-width:900px){
  .sform{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
@@ -160,6 +163,9 @@ input:focus,select:focus,textarea:focus{outline:none;border-color:var(--blue);bo
  .res[data-m=list] .mapwrap{display:none}
  .res[data-m=map] .side{display:none}
  .mapwrap{height:68svh}
+ #webseg{display:flex;flex-wrap:nowrap}
+ #webseg button{flex:1 1 auto;padding:7px 8px;white-space:nowrap}
+ .rbar .row{flex-wrap:nowrap;gap:16px}
  .list{overflow:visible}
 }
 
@@ -480,7 +486,7 @@ details.obj p{margin-top:8px;color:var(--ink)}
       <button type="button" data-w="all" aria-pressed="false">Tous<span class="c" id="c-all"></span></button>
      </div>
      <div class="row">
-      <label class="check"><input type="checkbox" id="f-chain" checked>Masquer les franchises</label>
+      <label class="check"><input type="checkbox" id="f-chain" checked>Sans franchises</label>
       <label class="check"><input type="checkbox" id="f-phone">Avec téléphone</label>
      </div>
      <input type="text" id="f-q" placeholder="Filtrer par nom ou rue" aria-label="Filtrer par nom ou rue">
@@ -656,7 +662,7 @@ details.obj p{margin-top:8px;color:var(--ink)}
 </section>
 </main>
 
-<footer class="foot"><div class="wrap"><span>Créasite · données © contributeurs OpenStreetMap, annuaire des entreprises (data.gouv.fr), fonds de carte © CARTO</span><a href="#infos">Comment c'est gratuit</a></div></footer>
+<footer class="foot"><div class="wrap"><span>Créasite · données © contributeurs OpenStreetMap, annuaire des entreprises (data.gouv.fr), carte © contributeurs OpenStreetMap</span><a href="#infos">Comment c'est gratuit</a></div></footer>
 <div class="toast" id="toast" role="status"><span id="tmsg"></span><button type="button" id="tbtn" class="hidden"></button></div>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.js"></script>
@@ -988,9 +994,10 @@ async function findOwner(b) {
  try {
   const p = new URLSearchParams({q:b.name, per_page:'5', etat_administratif:'A'});
   if (b.postcode) p.set('code_postal', b.postcode); else if (st.city?.departement?.code) p.set('departement', st.city.departement.code);
-  const r = await fetch('https://recherche-entreprises.api.gouv.fr/search?' + p);
-  const j = r.ok ? await r.json() : {results:[]};
-  const x = (j.results || [])[0];
+  const get = async q => { const r = await fetch('https://recherche-entreprises.api.gouv.fr/search?' + q); return r.ok ? (await r.json()).results || [] : []; };
+  let res = await get(p);
+  if (!res.length && b.postcode && st.city?.departement?.code) { p.delete('code_postal'); p.set('departement', st.city.departement.code); res = await get(p); }
+  const x = res[0];
   if (!x) { st.owners[b.id] = 'none'; }
   else {
    const d = (x.dirigeants || []).find(d => d.type_dirigeant === 'personne physique' || d.nom);
@@ -1037,16 +1044,14 @@ $('#list').addEventListener('click', e => {
 let map, layer, tiles; const markers = new Map();
 const dark = () => document.documentElement.dataset.theme === 'dark' || (document.documentElement.dataset.theme !== 'light' && matchMedia('(prefers-color-scheme: dark)').matches);
 function setTiles() {
- if (!map) return; tiles && tiles.remove();
- tiles = L.tileLayer(`https://{s}.basemaps.cartocdn.com/${dark() ? 'dark_all' : 'light_all'}/{z}/{x}/{y}{r}.png`, {subdomains:'abcd', maxZoom:19, attribution:'© <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> · © <a href="https://carto.com/attributions">CARTO</a>'}).addTo(map);
+ if (!map || tiles) return;
+ tiles = L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {maxZoom:19, attribution:'© <a href="https://www.openstreetmap.org/copyright">contributeurs OpenStreetMap</a>'}).addTo(map);
 }
 function initMap() {
  if (map || !window.L) { if (!window.L) $('#map').innerHTML = '<div class="empty"><p class="small">La carte n\'a pas pu se charger. La liste fonctionne quand même.</p></div>'; return; }
  map = L.map('map', {preferCanvas:true, zoomControl:true, attributionControl:true});
  const c = st.city?.centre?.coordinates; map.setView(c ? [c[1], c[0]] : [46.7, 2.5], c ? 12 : 6);
  setTiles(); layer = L.layerGroup().addTo(map);
- matchMedia('(prefers-color-scheme: dark)').addEventListener('change', setTiles);
- new MutationObserver(setTiles).observe(document.documentElement, {attributes:true, attributeFilter:['data-theme']});
  if (st.results.length) drawMap(filtered(), true);
 }
 function styleMarker(id) {
@@ -1238,10 +1243,11 @@ function genSite(d, photos = []) {
  const ini = (d.name || 'V').trim().charAt(0).toUpperCase();
  const fav = 'data:image/svg+xml,' + enc(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><rect width="64" height="64" rx="14" fill="${c}"/><text x="32" y="44" font-family="Arial,sans-serif" font-size="34" font-weight="700" fill="#fff" text-anchor="middle">${esc(ini)}</text></svg>`);
  const me = store.s.me || '', meTel = store.s.tel || '';
+ const heroMap = d.tpl === 'studio' && !photos[0] && hasGeo;
  const ldTxt = JSON.stringify(ld).replace(/</g, '\\u003c');
  const T = {atelier:{f:'Archivo:wght@400;500;700;800', h:'"Archivo",system-ui,sans-serif', b:'"Archivo",system-ui,sans-serif', sec:'Nos services', cta:'Demander un devis'},
   table:{f:'DM+Serif+Display&family=Inter:wght@400;500;600', h:'"DM Serif Display",Georgia,serif', b:'"Inter",system-ui,sans-serif', sec:d.trade === 'heberg' ? 'Nos services' : 'À la carte', cta:'Réserver'},
-  studio:{f:'Jost:wght@300;400;500;600', h:'"Jost",system-ui,sans-serif', b:'"Jost",system-ui,sans-serif', sec:'Prestations', cta:'Prendre rendez-vous'}}[d.tpl] || {};
+  studio:{f:'Jost:wght@300;400;500;600', h:'"Jost",system-ui,sans-serif', b:'"Jost",system-ui,sans-serif', sec:'Prestations', cta:['fleur', 'bout'].includes(d.trade) ? 'Appeler' : 'Prendre rendez-vous'}}[d.tpl] || {};
  const hero = photos[0] ? `url('${photos[0]}')` : 'none';
  const css = `
 *{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;font:17px/1.6 ${T.b};color:#1d1d1f;background:#fff;-webkit-font-smoothing:antialiased}
@@ -1282,6 +1288,8 @@ footer details{max-width:520px}footer summary{cursor:pointer}footer details p{ma
 .list div{font-size:19px}.list div span:first-child{display:flex;gap:12px;align-items:baseline}.alt{background:#faf8f5}`,
  studio:`.hero .w{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(24px,5vw,64px);align-items:center;padding-top:clamp(48px,7vw,88px);padding-bottom:clamp(48px,7vw,88px)}.hero h1{font-size:clamp(44px,7vw,88px);font-weight:300;letter-spacing:-.03em}.hero .lead{margin:20px 0 32px}.row{display:flex;flex-wrap:wrap;gap:12px}
 .pic{aspect-ratio:4/5;border-radius:28px;background:${photos[0] ? hero + ' center/cover' : `radial-gradient(circle at 30% 25%,color-mix(in srgb,${c} 35%,#fff),${c})`}}
+.pic{display:grid;place-items:center;overflow:hidden}.pic span{font:300 clamp(120px,18vw,220px)/1 ${T.h};color:rgba(255,255,255,.9)}
+.pmap{background:#eee}.pmap iframe{width:100%;height:100%;border:0}
 @media(max-width:760px){.hero .w{grid-template-columns:1fr}.pic{aspect-ratio:4/3}}
 .alt{background:color-mix(in srgb,${c} 6%,#fff)}h2{font-weight:400}`
  }[d.tpl] || '');
@@ -1290,7 +1298,7 @@ footer details{max-width:520px}footer summary{cursor:pointer}footer details p{ma
   : `<div class="list">${items.map(i => `<div><span>${e(i.n)}</span>${i.p ? `<span>${e(i.p)}</span>` : ''}</div>`).join('')}</div>`;
  const ctas = `<div class="row">${tel ? `<a class="btn" href="tel:${e(tel)}">${d.tpl === 'atelier' ? 'Appeler' : T.cta} · ${e(d.phone)}</a>` : ''}${full ? `<a class="btn o" href="${e(maps)}">Venir nous voir</a>` : ''}</div>`;
  const heroHTML = d.tpl === 'studio'
-  ? `<section class="hero"><div class="w"><div>${oh ? '<span class="open" id="open"></span>' : ''}<h1>${e(name)}</h1><p class="lead">${e(d.tag)}</p>${ctas}</div><div class="pic" role="img" aria-label="${e(name)}"></div></div></section>`
+  ? `<section class="hero"><div class="w"><div>${oh ? '<span class="open" id="open"></span>' : ''}<h1>${e(name)}</h1><p class="lead">${e(d.tag)}</p>${ctas}</div>${heroMap ? `<div class="pic pmap"><iframe src="${e(mapSrc)}" title="Plan d'accès, ${e(name)}"></iframe></div>` : `<div class="pic" role="img" aria-label="${e(name)}">${photos[0] ? '' : `<span>${e(ini)}</span>`}</div>`}</div></section>`
   : `<section class="hero${d.tpl === 'atelier' && photos[0] ? ' ph' : ''}"><div class="w">${oh ? '<span class="open" id="open"></span><br>' : ''}<h1>${e(name)}</h1><p class="lead">${e(d.tag)}</p>${ctas}</div></section>`;
  const openJS = oh ? `<script>(function(){var oh=${JSON.stringify(oh).replace(/</g, '\\u003c')},el=document.getElementById('open');if(!el)return;var D=['Su','Mo','Tu','We','Th','Fr','Sa'],n=new Date(),d=D[n.getDay()],m=n.getHours()*60+n.getMinutes(),o=false,k=false;if(/^\\s*24\\/7\\s*$/.test(oh)){o=k=true}else oh.split(';').forEach(function(r){var x=r.trim().match(/^([A-Za-z]{2}[A-Za-z,\\- ]*)\\s+(.+)$/);if(!x)return;var ds=[];x[1].split(',').forEach(function(p){var a=p.trim().split('-'),i=D.indexOf(a[0]),j=D.indexOf(a[1]||a[0]);if(i<0||j<0)return;for(var q=i;;q=(q+1)%7){ds.push(D[q]);if(q===j)break}});if(ds.indexOf(d)<0)return;k=true;o=false;if(/off|closed/.test(x[2]))return;x[2].split(',').forEach(function(t){var y=t.trim().match(/(\\d\\d):(\\d\\d)-(\\d\\d):(\\d\\d)/);if(y){var s=+y[1]*60+ +y[2],e=+y[3]*60+ +y[4];if(e<=s)e+=1440;if(m>=s&&m<e)o=true}})});if(k){el.textContent=o?'Ouvert maintenant':'Fermé pour le moment';el.className='open '+(o?'on':'off')}})();<\/script>` : '';
  const year = new Date().getFullYear();
@@ -1314,7 +1322,7 @@ ${d.rev ? `<section><div class="w"><blockquote>« ${e(d.rev)} »<cite>${e(d.revb
 ${hours.length ? `<div><h3>Horaires</h3><p>${hours.map(e).join('<br>')}</p></div>` : ''}
 ${full ? `<div><h3>Adresse</h3><p>${e(d.addr)}${d.addr ? '<br>' : ''}${e(d.city)}</p><p style="margin-top:8px"><a href="${e(maps)}">Itinéraire</a></p></div>` : ''}
 <div><h3>Contact</h3><p>${tel ? `<a href="tel:${e(tel)}">${e(d.phone)}</a>` : ''}${d.email ? `<br><a href="mailto:${e(d.email)}">${e(d.email)}</a>` : ''}</p></div>
-</div>${hasGeo ? `<div class="map"><iframe src="${e(mapSrc)}" title="Plan d'accès, ${e(name)}" loading="lazy"></iframe></div>` : ''}</div></section>
+</div>${hasGeo && !heroMap ? `<div class="map"><iframe src="${e(mapSrc)}" title="Plan d'accès, ${e(name)}"></iframe></div>` : ''}</div></section>
 <footer><div class="w"><span>© ${year} ${e(name)}${city ? ', ' + e(city) : ''}</span><details><summary>Mentions légales</summary><p>Éditeur du site ${e(name)}${d.siren ? ', SIREN ' + e(d.siren) : ''}${full ? ', ' + e(full) : ''}${d.phone ? ', ' + e(d.phone) : ''}.<br>Hébergeur ${d.host ? e(d.host) : 'à renseigner'}.<br>Ce site ne dépose aucun cookie.</p></details></div></footer>
 ${tel ? `<a class="btn call" href="tel:${e(tel)}">${e(d.tpl === 'atelier' ? 'Appeler' : T.cta)}</a>` : ''}
 ${openJS}

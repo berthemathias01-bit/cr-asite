@@ -16,7 +16,7 @@ Un seul fichier, `index.html`. Pas de compte, pas de serveur, pas de crédits.
 - Commerces : OpenStreetMap via l'API Overpass
 - Communes : geo.api.gouv.fr
 - Entreprises : recherche-entreprises.api.gouv.fr
-- Fond de carte : CARTO
+- Fond de carte : OpenStreetMap
 
 Tes prospects restent dans ton navigateur (localStorage). Pense à faire « Sauvegarder » de temps en temps.
 

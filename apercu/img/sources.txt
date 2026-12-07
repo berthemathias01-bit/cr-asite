@@ -1,85 +1,83 @@
-menuis menuis2:1 erreur page.evaluate: Target page, context or browser has been closed
-menuis menuis2:6 erreur page.evaluate: Target page, context or browser has been closed
-menuis menuis2:0 erreur page.evaluate: Target page, context or browser has been closed
-bat 12 erreur page.evaluate: Target page, context or browser has been closed
-bat 0 erreur page.evaluate: Target page, context or browser has been closed
-bat 1 erreur page.evaluate: Target page, context or browser has been closed
-bat 2 erreur page.evaluate: Target page, context or browser has been closed
-bat 3 erreur page.evaluate: Target page, context or browser has been closed
-bat bat2:13 erreur page.evaluate: Target page, context or browser has been closed
-jardin 2 erreur page.evaluate: Target page, context or browser has been closed
-jardin 5 erreur page.evaluate: Target page, context or browser has been closed
-jardin 1 erreur page.evaluate: Target page, context or browser has been closed
-jardin 7 erreur page.evaluate: Target page, context or browser has been closed
-jardin 12 erreur page.evaluate: Target page, context or browser has been closed
-sante 12 erreur page.evaluate: Target page, context or browser has been closed
-sante 10 erreur page.evaluate: Target page, context or browser has been closed
-sante sante2:7 erreur page.evaluate: Target page, context or browser has been closed
-sante 13 erreur page.evaluate: Target page, context or browser has been closed
-sante 11 erreur page.evaluate: Target page, context or browser has been closed
-sante sante2:15 erreur page.evaluate: Target page, context or browser has been closed
-veto 0 erreur page.evaluate: Target page, context or browser has been closed
-veto 7 erreur page.evaluate: Target page, context or browser has been closed
-chien 6 erreur page.evaluate: Target page, context or browser has been closed
-chien 15 erreur page.evaluate: Target page, context or browser has been closed
-chien 9 erreur page.evaluate: Target page, context or browser has been closed
-chien 11 erreur page.evaluate: Target page, context or browser has been closed
-chien 13 erreur page.evaluate: Target page, context or browser has been closed
-chat 2 erreur page.evaluate: Target page, context or browser has been closed
-chat 4 erreur page.evaluate: Target page, context or browser has been closed
-chat 3 erreur page.evaluate: Target page, context or browser has been closed
-chat 12 erreur page.evaluate: Target page, context or browser has been closed
-chat 10 erreur page.evaluate: Target page, context or browser has been closed
-sport 2 erreur page.evaluate: Target page, context or browser has been closed
-sport danse:10 erreur page.evaluate: Target page, context or browser has been closed
-danse 10 erreur page.evaluate: Target page, context or browser has been closed
-danse 1 erreur page.evaluate: Target page, context or browser has been closed
-hotel 14 erreur page.evaluate: Target page, context or browser has been closed
-hotel 2 erreur page.evaluate: Target page, context or browser has been closed
-hotel 3 erreur page.evaluate: Target page, context or browser has been closed
-hotel 13 erreur page.evaluate: Target page, context or browser has been closed
-hotel 0 erreur page.evaluate: Target page, context or browser has been closed
-gite 7 erreur page.evaluate: Target page, context or browser has been closed
-gite 0 erreur page.evaluate: Target page, context or browser has been closed
-gite 3 erreur page.evaluate: Target page, context or browser has been closed
-gite 11 erreur page.evaluate: Target page, context or browser has been closed
-gite 4 erreur page.evaluate: Target page, context or browser has been closed
-camping 13 erreur page.evaluate: Target page, context or browser has been closed
-camping 10 erreur page.evaluate: Target page, context or browser has been closed
-camping 14 erreur page.evaluate: Target page, context or browser has been closed
-camping 11 erreur page.evaluate: Target page, context or browser has been closed
-photo 12 erreur page.evaluate: Target page, context or browser has been closed
-photo 3 erreur page.evaluate: Target page, context or browser has been closed
-photo 13 erreur page.evaluate: Target page, context or browser has been closed
-photo 7 erreur page.evaluate: Target page, context or browser has been closed
-photo 2 erreur page.evaluate: Target page, context or browser has been closed
-photo photo2:14 erreur page.evaluate: Target page, context or browser has been closed
-photo photo2:12 erreur page.evaluate: Target page, context or browser has been closed
-mode 0 erreur page.evaluate: Target page, context or browser has been closed
-mode 11 erreur page.evaluate: Target page, context or browser has been closed
-mode boutique:5 erreur page.evaluate: Target page, context or browser has been closed
-chauss 8 erreur page.evaluate: Target page, context or browser has been closed
-chauss 3 erreur page.evaluate: Target page, context or browser has been closed
-chauss 1 erreur page.evaluate: Target page, context or browser has been closed
-bijou 10 erreur page.evaluate: Target page, context or browser has been closed
-livre 4 erreur page.evaluate: Target page, context or browser has been closed
-livre 3 erreur page.evaluate: Target page, context or browser has been closed
-livre 5 erreur page.evaluate: Target page, context or browser has been closed
-livre 7 erreur page.evaluate: Target page, context or browser has been closed
-optic 7 erreur page.evaluate: Target page, context or browser has been closed
-optic 8 erreur page.evaluate: Target page, context or browser has been closed
-velo 6 erreur page.evaluate: Target page, context or browser has been closed
-velo 0 erreur page.evaluate: Target page, context or browser has been closed
-velo 2 erreur page.evaluate: Target page, context or browser has been closed
-deco 1 erreur page.evaluate: Target page, context or browser has been closed
-deco 4 erreur page.evaluate: Target page, context or browser has been closed
-deco 11 erreur page.evaluate: Target page, context or browser has been closed
-deco 14 erreur page.evaluate: Target page, context or browser has been closed
-jouet 12 erreur page.evaluate: Target page, context or browser has been closed
-jouet 11 erreur page.evaluate: Target page, context or browser has been closed
-jouet 13 erreur page.evaluate: Target page, context or browser has been closed
-jouet 3 erreur page.evaluate: Target page, context or browser has been closed
-jouet 2 erreur page.evaluate: Target page, context or browser has been closed
-boutique 5 erreur page.evaluate: Target page, context or browser has been closed
-boutique 10 erreur page.evaluate: Target page, context or browser has been closed
-boutique 6 erreur page.evaluate: Target page, context or browser has been closed
+menuis-4.webp 1280x960 CC BY-SA 4.0 Roy Egloff https://commons.wikimedia.org/wiki/File:CH.ZG.Zug_Museum-Burg-Zug_shoemaker%27s-workbench-around-1930.jpg
+menuis-5.webp 1280x848 CC BY-SA 4.0 Jules Verne Times Two https://commons.wikimedia.org/wiki/File:Close-up_of_an_old_wood_plank,_Ponte_de_Sor,_Portugal_(approx._GPS_location)_julesvernex2.jpg
+menuis-6.webp 1280x853 CC BY 3.0 Gestumblindi https://commons.wikimedia.org/wiki/File:Pile_of_wood_R%C3%BCti_bei_B%C3%BCren.jpg
+bat-1.webp 1280x853 CC BY-SA 4.0 Dillan Payne https://commons.wikimedia.org/wiki/File:Suburban_Housing_Construction_in_Bowmanville,_September_26_2026_(07).jpg
+bat-2.webp 1280x720 CC BY-SA 4.0 CEphoto, Uwe Aranas https://commons.wikimedia.org/wiki/File:Nabawan_Sabah_Construction-of-a-traditional-house-01.jpg
+bat-3.webp 1280x800 CC BY-SA 4.0 This Photo was taken by Timothy A. Gonsalves. Feel free to use my photos, but pl https://commons.wikimedia.org/wiki/File:House_Construction_Testa_Zanskar_Jun24_A7CR_01179.jpg
+bat-4.webp 1280x853 CC BY-SA 4.0 This Photo was taken by Timothy A. Gonsalves. Feel free to use my photos, but pl https://commons.wikimedia.org/wiki/File:House_Construction_Zamtang_Zanskar_Jun24_A7CR_01122.jpg
+bat-5.webp 1280x853 CC BY-SA 4.0 This Photo was taken by Timothy A. Gonsalves. Feel free to use my photos, but pl https://commons.wikimedia.org/wiki/File:House_Construction_Inakanahalli_Coorg_Jun24_A7CR_01424.jpg
+bat-6.webp 1280x859 CC BY-SA 4.0 Jules Verne Times Two https://commons.wikimedia.org/wiki/File:Renovation_works_at_the_old_Arco_do_Cego_tram_depot,_Duque_de_%C3%81vila_Avenue,_Lisbon,_Portugal_julesvernex2.jpg
+jardin-1.webp 1280x960 CC BY 4.0 Aciarium https://commons.wikimedia.org/wiki/File:DSC07729_Sommerblumenschau_Pavilion,_Flower_Gardens_Hirschstetten,_2025-07.jpg
+jardin-2.webp 1280x853 CC BY-SA 4.0 Basile Morin https://commons.wikimedia.org/wiki/File:Shinjuku_Gyoen_National_Garden_and_NTT_DoCoMo_Yoyogi_Building,_Tokyo,_Japan.jpg
+jardin-3.webp 1280x794 CC BY-SA 4.0 Subhrajyoti07 https://commons.wikimedia.org/wiki/File:Cherry_Resort_inside_Temi_Tea_Garden,_Namchi,_Sikkim.jpg
+jardin-4.webp 1280x853 CC BY-SA 4.0 UnpetitproleX https://commons.wikimedia.org/wiki/File:Tea_garden_at_Nagri_in_the_Kangra_Valley_of_Himachal_Pradesh,_India.jpg
+jardin-5.webp 942x1400 CC BY-SA 4.0 Amir Pashaei https://commons.wikimedia.org/wiki/File:Fin_Garden_Kushak.jpg
+sante-1.webp 1280x854 CC BY 2.0 Shixart1985 https://commons.wikimedia.org/wiki/File:Physiotherapist_working_examining_treating_injured_leg_of_male_patient.jpg
+sante-2.webp 1280x854 CC BY 2.0 Shixart1985 https://commons.wikimedia.org/wiki/File:Physiotherapist_making_the_massage_of_tense_calf.jpg
+sante-3.webp 1280x853 CC BY 4.0 Alexkom000 https://commons.wikimedia.org/wiki/File:2026-11-22_Treatment_room_aboard_Gil_Eannes.jpg
+sante-4.webp 1280x854 CC BY 2.0 Shixart1985 https://commons.wikimedia.org/wiki/File:Leg_treatment_in_physiatry_closeup._Physiotherapist_working_examining_treating.jpg
+sante-5.webp 1280x817 CC BY 4.0 MelConfidentiel https://commons.wikimedia.org/wiki/File:Physiotherapist_explaining_pelvic_floor.jpg
+sante-6.webp 1050x1400 CC BY 3.0 AroundClaremont https://commons.wikimedia.org/wiki/File:Michelle%27s_Skin_Treatment_Room_-_panoramio_(2).jpg
+veto-1.webp 1280x853 Public domain USDAgov https://commons.wikimedia.org/wiki/File:Farrier_and_Veterinarian_at_a_Farm_in_Hardwood,_Maryland_on_April_30,_2025_-_80.jpg
+veto-2.webp 1280x853 Public domain USDAgov https://commons.wikimedia.org/wiki/File:Farrier_and_Veterinarian_at_a_Farm_in_Hardwood,_Maryland_on_April_30,_2025_-_70.jpg
+chien-1.webp 1280x853 CC BY-SA 4.0 Dllu https://commons.wikimedia.org/wiki/File:Samoyed_dog_two_year_old_female_dllu.jpg
+chien-2.webp 1280x1091 CC0 W.carter https://commons.wikimedia.org/wiki/File:Dog_at_N%C3%B8rre_Vorup%C3%B8r_Strand.jpg
+chien-3.webp 1280x960 CC BY-SA 4.0 Basile Morin https://commons.wikimedia.org/wiki/File:Liver_yellow_dog_in_the_water_looking_at_viewer_at_golden_hour_in_Don_Det_Laos.jpg
+chien-4.webp 1280x853 CC BY-SA 4.0 Basile Morin https://commons.wikimedia.org/wiki/File:White_dog_sleeping_on_the_floor_with_puppies_after_nursing_in_Don_Det_Laos.jpg
+chien-5.webp 1280x793 CC0 Wilfredo Rodríguez (Wilfredor) https://commons.wikimedia.org/wiki/File:Dog_in_Chacachacare.jpg
+chat-1.webp 1280x853 CC BY-SA 4.0 Terragio67 https://commons.wikimedia.org/wiki/File:Calico_cat,_-_Assisi,_Italy.jpg
+chat-2.webp 1280x779 CC BY-SA 3.0 Alvesgaspar https://commons.wikimedia.org/wiki/File:Cat_August_2010-3.jpg
+chat-3.webp 1258x1400 CC BY 4.0 Юрий Д.К. https://commons.wikimedia.org/wiki/File:Cat_in_Efremov,_Russia1.jpg
+chat-4.webp 1280x848 CC BY-SA 4.0 Jakub Hałun https://commons.wikimedia.org/wiki/File:20160729_-_Stray_cat_-_Mandalay_Hill_-_Mandalay,_Myanmar_-_5862.jpg
+chat-5.webp 1280x896 CC BY-SA 4.0 Kakoula10 https://commons.wikimedia.org/wiki/File:One_eye_female_cat_2.jpg
+sport-1.webp 1280x959 CC BY-SA 4.0 Matti Blume https://commons.wikimedia.org/wiki/File:Gym,_GLV1,_Nairobi_(20250810-LRM_20250810_050004).jpg
+sport-2.webp 1280x853 CC BY-SA 4.0 Virtual-Pano https://commons.wikimedia.org/wiki/File:783_3_(%2B_3)_dancers_performing_on_stage_V-P.jpg
+danse-1.webp 1280x853 CC BY-SA 4.0 Steffen Prößdorf https://commons.wikimedia.org/wiki/File:2024-10-31_Event,_Show,_Let%27s_Dance_STP_8366_by_Stepro-2.jpg
+hotel-1.webp 1280x914 CC BY-SA 4.0 Basile Morin https://commons.wikimedia.org/wiki/File:Lounge_at_Amantaka_luxury_Resort_%26_Hotel_at_blue_hour_in_Luang_Prabang_Laos.jpg
+hotel-2.webp 1280x853 CC BY-SA 4.0 Basile Morin https://commons.wikimedia.org/wiki/File:Reception_lounge_at_Amantaka_luxury_Resort_%26_Hotel_at_blue_hour_in_Luang_Prabang_Laos.jpg
+hotel-3.webp 1280x853 CC BY-SA 4.0 Basile Morin https://commons.wikimedia.org/wiki/File:Lobby_lounge_of_Amantaka_Suite_Amantaka_luxury_Resort_%26_Hotel_Luang_Prabang_Laos.jpg
+hotel-4.webp 1280x853 CC BY-SA 4.0 Basile Morin https://commons.wikimedia.org/wiki/File:Bathroom_of_Khan_Pool_Suite_in_Amantaka_luxury_Resort_%26_Hotel_in_Luang_Prabang_Laos.jpg
+hotel-5.webp 1280x853 CC BY-SA 4.0 Basile Morin https://commons.wikimedia.org/wiki/File:Restaurant_room_of_Amantaka_luxury_Resort_%26_Hotel_in_Luang_Prabang_Laos.jpg
+gite-1.webp 1280x853 CC BY-SA 4.0 Dominic Nelson https://commons.wikimedia.org/wiki/File:Nefyn_-_Penbryn_Holborn_cottage_-_Sep_2025.jpg
+gite-2.webp 1280x854 CC BY-SA 4.0 Berthold Werner https://commons.wikimedia.org/wiki/File:Ireland_Molly_Gallivan%27s_Cottage_BW_2025-09-13_10-55-30.jpg
+gite-3.webp 1280x956 CC BY-SA 4.0 Acroterion https://commons.wikimedia.org/wiki/File:Stone_Cottage_Val-Kill_NY1.jpg
+gite-4.webp 1280x853 CC BY-SA 4.0 Photograph by Mike Peel (www.mikepeel.net). https://commons.wikimedia.org/wiki/File:At_Royal_Botanic_Gardens,_Kew_2025_055_-_Queen_Charlotte%27s_Cottage.jpg
+gite-5.webp 1280x851 CC BY-SA 4.0 Berthold Werner https://commons.wikimedia.org/wiki/File:Ireland_Molly_Gallivan%27s_Cottage_BW_2025-09-13_10-58-59.jpg
+camping-1.webp 1280x799 CC0 Bernard Gagnon https://commons.wikimedia.org/wiki/File:Hotel_Camp_Ulziit_Khishig_03.jpg
+camping-2.webp 1280x761 CC0 Bernard Gagnon https://commons.wikimedia.org/wiki/File:Alag_Tsar_Tourist_Camp.jpg
+camping-3.webp 1280x781 CC0 Bernard Gagnon https://commons.wikimedia.org/wiki/File:Hotel_Camp_Shiveet_Mankhan_02.jpg
+camping-4.webp 1280x735 CC BY 4.0 Michielverbeek https://commons.wikimedia.org/wiki/File:Bij_Schagen_Sint_Maartenszee,_de_Pettemerduinen_bij_de_camping_IMG_3185_2024-06-23_13.35.jpg
+photo-1.webp 1280x854 CC BY-SA 4.0 Franz van Duns https://commons.wikimedia.org/wiki/File:Sony_Alpha_7R_IV_elevated_front_view_of_camera_body_with_exposed_sensor.jpg
+photo-2.webp 1280x776 CC BY-SA 4.0 Dmitry Makeev https://commons.wikimedia.org/wiki/File:Camera_lens_-_Canon_EF_70-200mm_f4L_USM.jpg
+photo-3.webp 1280x851 CC BY-SA 4.0 Dmitry Makeev https://commons.wikimedia.org/wiki/File:Camera_Zenit_TTL._Olympics_-_80.jpg
+photo-4.webp 1280x886 CC BY-SA 4.0 LoMit https://commons.wikimedia.org/wiki/File:Beier_Beirax_folding_camera.jpg
+photo-5.webp 1280x1047 CC BY-SA 4.0 Dmitry Makeev https://commons.wikimedia.org/wiki/File:Lens_camera_Industar_26_m.jpg
+photo-6.webp 1280x960 CC BY 4.0 Myotus https://commons.wikimedia.org/wiki/File:Photo_studio_set_up_at_museum_to_photograph_objects-artifacts-02.jpg
+photo-7.webp 1280x960 CC BY 4.0 Myotus https://commons.wikimedia.org/wiki/File:Photo_studio_set_up_at_museum_to_photograph_objects-artifacts-05.jpg
+mode-1.webp 1280x779 CC BY-SA 4.0 Krzysztof Golik https://commons.wikimedia.org/wiki/File:Clothing_store_Modas_Trevo_in_Barcelos.jpg
+mode-2.webp 1280x1295 CC BY-SA 4.0 Yann Forget https://commons.wikimedia.org/wiki/File:Boutique_Lacoste,_Champs_Elys%C3%A9es,_Paris.jpg
+mode-3.webp 1280x853 CC0 Jebulon https://commons.wikimedia.org/wiki/File:Window_of_old_shop_Vienna.jpg
+chauss-1.webp 1280x827 CC BY-SA 4.0 Jules Verne Times Two https://commons.wikimedia.org/wiki/File:Pristine_abandoned_dress_shoes,_Rovisco_Pais_Avenue,_Lisbon,_Portugal_julesvernex2.jpg
+chauss-2.webp 1280x896 CC BY-SA 4.0 Rhododendrites https://commons.wikimedia.org/wiki/File:Bata_Shoe_Museum_-_Helene_Arpels_shoe_(91343).jpg
+chauss-3.webp 1280x960 CC BY-SA 4.0 Pitchoon76 https://commons.wikimedia.org/wiki/File:Traditional_Moroccan_shoes_called_%22babouches%22.JPG
+bijou-1.webp 933x1400 CC BY-SA 4.0 Suyash Dwivedi https://commons.wikimedia.org/wiki/File:Bhil_community_woman_wearing_traditional_silver_hand_jewelry,_Jhabua,_Madhya_Pradesh,_India_(2).jpg
+livre-1.webp 1280x854 CC BY-SA 4.0 Roman Eisele https://commons.wikimedia.org/wiki/File:Part_of_a_bookshelf_containing_books_by_ancient_philosophers_(1.1).jpg
+livre-2.webp 1050x1400 CC0 Roc0ast3r https://commons.wikimedia.org/wiki/File:International_books_at_Kent_Library.jpg
+livre-3.webp 1280x854 CC BY-SA 4.0 Roman Eisele https://commons.wikimedia.org/wiki/File:Part_of_a_bookshelf_containing_books_by_Aristotle_(1).jpg
+livre-4.webp 1280x853 CC BY-SA 3.0 Jorge Royan https://commons.wikimedia.org/wiki/File:A_tower_of_used_books_-_8444.jpg
+optic-1.webp 1280x659 CC BY-SA 3.0 kallerna https://commons.wikimedia.org/wiki/File:Prestige_-sun_glasses.JPG
+optic-2.webp 1280x853 CC BY-SA 2.0 fr Rama &amp; Musée Bolo https://commons.wikimedia.org/wiki/File:Silicon_Graphics_3D_glasses-IMG_4199.jpg
+velo-1.webp 1280x960 CC BY-SA 4.0 Matti Blume https://commons.wikimedia.org/wiki/File:Bicycle,_IAA_Summit_2023,_Munich_(P1110794).jpg
+velo-2.webp 1280x850 CC BY-SA 3.0 Isiwal https://commons.wikimedia.org/wiki/File:Zagreb_Ulica_Ivana_Tkal%C4%8Di%C4%87a_53_bicycles.jpg
+velo-3.webp 1280x873 CC BY-SA 4.0 Dietmar Rabich https://commons.wikimedia.org/wiki/File:Rome_(Italy),_Bicycle_--_2013_--_4368.jpg
+deco-1.webp 1280x696 CC0 Wilfredo Rodríguez (Wilfredor) https://commons.wikimedia.org/wiki/File:Living_room_in_apartment_of_Condom%C3%ADnio_do_Edif%C3%ADcio_Zaher,_Le_Blond,_Rio_de_Janeiro,_Brazil.jpg
+deco-2.webp 1280x853 CC BY-SA 4.0 Frank Schulenburg https://commons.wikimedia.org/wiki/File:Living_room_of_34988_Crows_Nest_Drive,_Sea_Ranch-1397.jpg
+deco-3.webp 1280x853 CC BY-SA 4.0 Basile Morin https://commons.wikimedia.org/wiki/File:Interior_of_the_library_at_Amantaka_luxury_Resort_%26_Hotel_in_Luang_Prabang_Laos.jpg
+deco-4.webp 1280x853 CC BY-SA 4.0 Basile Morin https://commons.wikimedia.org/wiki/File:Interior_view_of_the_Wangz_hotel_lounge_with_shining_parquet_curved_ceiling_and_round_table_Singapore.jpg
+jouet-1.webp 1280x852 CC0 Jebulon https://commons.wikimedia.org/wiki/File:Red_car_toy.jpg
+jouet-2.webp 1280x852 CC0 Jebulon https://commons.wikimedia.org/wiki/File:Grey_toy_car.jpg
+jouet-3.webp 1280x852 CC0 Jebulon https://commons.wikimedia.org/wiki/File:Yellow_toy_car.jpg
+jouet-4.webp 1280x853 CC BY-SA 2.0 de Lothar Spurzem https://commons.wikimedia.org/wiki/File:Feuerwehrauto_von_G%C3%BCnthermann_-_tin_toy_(um_1950).jpg
+jouet-5.webp 1280x853 CC0 W.carter https://commons.wikimedia.org/wiki/File:Plastic_toy_truck_and_pail_in_sand.jpg
+boutique-1.webp 1280x853 CC BY-SA 4.0 Basile Morin https://commons.wikimedia.org/wiki/File:TWG_Tea_shop_entrance_in_Singapore.jpg
+boutique-2.webp 1280x853 CC BY-SA 4.0 Lusi Lindwurm https://commons.wikimedia.org/wiki/File:Rainbow_yarn_for_knitting,_display_in_front_of_a_needlework_shop_in_Graz,_Austria,_GW23-100.jpg

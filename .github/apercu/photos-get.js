@@ -19,9 +19,9 @@ const res = JSON.parse(fs.readFileSync(path.join(process.cwd(), 'apercu', 'photo
       if (done[from + ':' + idx]) { (bank[key] = bank[key] || []).push(done[from + ':' + idx]); continue; }
       try {
         const UA = { 'user-agent': 'CreasitePhotoBank/1.0 (https://github.com/berthemathias01-bit/cr-asite)' };
-        const urls = it.thumb && it.thumb.includes('/500px-') ? [it.thumb.replace('/500px-', '/1920px-'), it.thumb.replace('/500px-', '/1280px-'), it.url] : [it.url];
-        let r; for (const u of urls) { for (let a = 0; a < 6; a++) { r = await fetch(u, { headers: UA }); if (r.status !== 429 && r.status < 500) break; await sleep(1000 * Math.max(+r.headers.get('retry-after') || 0, 20 * (a + 1))); } if (r.ok) break; }
-        await sleep(1500);
+        const urls = it.thumb && /\/\d+px-/.test(it.thumb) ? [it.thumb.replace(/\/\d+px-/, '/1280px-'), it.thumb.replace(/\/\d+px-/, '/960px-')] : [it.url];
+        let r; for (const u of urls) { for (let a = 0; a < 3; a++) { r = await fetch(u, { headers: UA, signal: AbortSignal.timeout(30000) }).catch(() => ({ ok: false, status: 599, headers: new Headers() })); if (r.status !== 429 && r.status < 500) break; await sleep(1000 * Math.min(60, Math.max(+r.headers.get('retry-after') || 0, 15 * (a + 1)))); } if (r.ok) break; }
+        await sleep(2500);
         if (!r.ok) throw new Error('http ' + r.status);
         const buf = Buffer.from(await r.arrayBuffer());
         const type = r.headers.get('content-type') || 'image/jpeg';

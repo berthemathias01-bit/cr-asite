@@ -17,7 +17,7 @@
    COLOUR blanc pur, encre #1d1d1f, bleu #0071e3 pour les opportunités, orange pour « réseaux seulement », vert pour les ventes
    TYPE   SF Pro sur Apple, Inter ailleurs ; titres 600 serrés
    LAYOUT barre du haut, recherche en une ligne, liste + carte côte à côte ; sur téléphone, onglets en bas et bascule liste/carte */
-:root{color-scheme:light dark;--bg:light-dark(#fff,#000);--panel:light-dark(#f5f5f7,#1c1c1e);--card:light-dark(#fff,#1c1c1e);--ink:light-dark(#1d1d1f,#f5f5f7);--mute:light-dark(#6e6e73,#98989d);--line:light-dark(#d2d2d7,#38383a);--soft:light-dark(#e8e8ed,#2c2c2e);--blue:light-dark(#0071e3,#2997ff);--bluebg:light-dark(#e8f1fc,#0a2440);--orange:light-dark(#b25000,#ff9f0a);--orangebg:light-dark(#fff1e3,#3a2400);--green:light-dark(#1a7f37,#30d158);--greenbg:light-dark(#e6f4ea,#0d2e17);--red:light-dark(#d70015,#ff453a);--glass:light-dark(rgb(255 255 255/.88),rgb(22 22 23/.88))}
+:root{--eo:cubic-bezier(.23,1,.32,1);color-scheme:light dark;--bg:light-dark(#fff,#000);--panel:light-dark(#f5f5f7,#1c1c1e);--card:light-dark(#fff,#1c1c1e);--ink:light-dark(#1d1d1f,#f5f5f7);--mute:light-dark(#6e6e73,#98989d);--line:light-dark(#d2d2d7,#38383a);--soft:light-dark(#e8e8ed,#2c2c2e);--blue:light-dark(#0071e3,#2997ff);--bluebg:light-dark(#e8f1fc,#0a2440);--orange:light-dark(#b25000,#ff9f0a);--orangebg:light-dark(#fff1e3,#3a2400);--green:light-dark(#1a7f37,#30d158);--greenbg:light-dark(#e6f4ea,#0d2e17);--red:light-dark(#d70015,#ff453a);--glass:light-dark(rgb(255 255 255/.88),rgb(22 22 23/.88))}
 :root[data-theme=light]{color-scheme:light}
 :root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
@@ -63,9 +63,9 @@ button,input,select,textarea{font:inherit;color:inherit}
 }
 
 /* boutons et champs */
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:44px;padding:0 18px;border-radius:12px;border:1px solid var(--line);background:var(--card);font-weight:500;font-size:15px;cursor:pointer;white-space:nowrap;color:var(--ink)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:44px;padding:0 18px;border-radius:12px;border:1px solid var(--line);background:var(--card);font-weight:500;font-size:15px;cursor:pointer;white-space:nowrap;color:var(--ink);transition:background-color .2s ease,border-color .2s ease,filter .2s ease,transform 160ms var(--eo);-webkit-tap-highlight-color:transparent}
 .btn:hover{background:var(--panel)}
-.btn:active{transform:scale(.98)}
+.btn:active{transform:scale(.97)}
 .btn.primary{background:var(--blue);border-color:var(--blue);color:#fff;font-weight:600}
 .btn.primary:hover{filter:brightness(1.08)}
 .btn.sm{min-height:36px;padding:0 12px;font-size:14px;border-radius:10px}
@@ -217,7 +217,7 @@ input:focus,select:focus,textarea:focus{outline:none;border-color:var(--blue);bo
 .prev{position:sticky;top:72px;display:grid;gap:10px}
 .pbar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between}
 .frame{background:var(--panel);border:1px solid var(--soft);border-radius:18px;padding:12px;display:flex;justify-content:center;height:calc(100svh - 170px);min-height:520px}
-.frame iframe{width:100%;height:100%;border:0;border-radius:10px;background:#fff;transition:width .25s}
+.frame iframe{width:100%;height:100%;border:0;border-radius:10px;background:#fff}
 .frame[data-d=mobile] iframe{width:390px;max-width:100%}
 .hint{font-size:13px;color:var(--mute);margin-top:6px}
 .drop{font-size:14px;color:var(--mute)}
@@ -244,7 +244,7 @@ input:focus,select:focus,textarea:focus{outline:none;border-color:var(--blue);bo
 .dlg-b{display:grid;gap:8px}.dlg-s{display:flex;gap:8px;margin-top:14px}.dlg-s input{flex:1}
 .amb{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px;max-height:min(60vh,560px);overflow:auto;margin-top:12px}
 .amb button{position:relative;aspect-ratio:4/3;border:0;padding:0;border-radius:10px;overflow:hidden;cursor:pointer;background:var(--soft)}
-.amb img{width:100%;height:100%;object-fit:cover;transition:transform .3s}.amb button:hover img{transform:scale(1.05)}
+.amb img{width:100%;height:100%;object-fit:cover}
 .amb span{position:absolute;left:6px;bottom:6px;font-size:10px;font-weight:600;padding:2px 6px;border-radius:5px;background:rgb(0 0 0/.55);color:#fff}
 .amb button.busy{opacity:.45;cursor:progress}.amb button.on{outline:3px solid var(--blue);outline-offset:-3px}
 @media(max-width:900px){.gen{grid-template-columns:minmax(0,1fr)}.prev{position:static}.frame{height:75svh}}
@@ -293,8 +293,6 @@ details.obj p{margin-top:8px;color:var(--ink)}
 .hnote{font-size:13px;color:var(--mute);margin-top:12px}
 .stage{position:relative;height:clamp(300px,36vw,460px);border-radius:28px;overflow:hidden;background:var(--panel);margin-top:clamp(32px,5vw,56px)}
 .stage svg{position:absolute;inset:0;width:100%;height:100%}
-.stage .sweep{transform-origin:600px 230px;animation:sweep 6s linear infinite}
-@media(prefers-reduced-motion:reduce){.stage .sweep{animation:none}}
 .fc{position:absolute;background:var(--card);border:1px solid var(--soft);border-radius:14px;padding:12px 14px;box-shadow:0 4px 14px rgb(0 0 0/.08);font-size:14px;display:grid;gap:3px;min-width:190px;text-align:left}
 .fc b{font-size:15px}
 .fc .badge{margin:4px 0 0;justify-self:start}
@@ -319,10 +317,9 @@ details.obj p{margin-top:8px;color:var(--ink)}
 .msite .mmap{height:34px;margin:10px 12px 12px;border-radius:8px;background:repeating-linear-gradient(45deg,var(--soft) 0 6px,var(--panel) 6px 12px)}
 .bub{background:var(--blue);color:#fff;border-radius:16px 16px 16px 4px;padding:10px 12px;font-size:13px;line-height:1.4;max-width:92%}
 .bub.me{background:var(--card);color:var(--ink);border-radius:16px 16px 4px 16px;justify-self:end}
-.feats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:32px;margin-top:44px}
-.feat svg{width:30px;height:30px;color:var(--blue);margin-bottom:10px}
-.feat h3{margin-bottom:6px}
-.feat p{color:var(--mute);font-size:15px}
+.feats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:56px;margin:40px 0 0}
+.feats div{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:20px;padding:22px 0;border-top:1px solid var(--line)}
+.feats dt{font-weight:600;font-size:17px}.feats dd{margin:0;color:var(--mute);font-size:15px;line-height:1.55}
 .cmpw{overflow-x:auto;margin-top:36px}
 .cmp{width:100%;border-collapse:collapse;font-size:16px;min-width:520px}
 .cmp th,.cmp td{text-align:left;padding:16px 12px;border-bottom:1px solid var(--soft);vertical-align:top}
@@ -334,15 +331,22 @@ details.obj p{margin-top:8px;color:var(--ink)}
 .lcta{background:var(--ink);color:var(--bg);border-radius:28px;padding:clamp(40px,6vw,76px) clamp(24px,5vw,64px);text-align:center;display:grid;gap:18px;justify-items:center}
 .lcta h2{color:var(--bg);margin:0 auto}
 .lcta p{opacity:.7;max-width:560px}
-@media(max-width:1080px){.feats{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media(max-width:860px){.steps{grid-template-columns:minmax(0,1fr)}.feats{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media(max-width:600px){.hsearch{grid-template-columns:minmax(0,1fr)}.hsearch select{border-left:0;border-top:1px solid var(--soft)}.fc.c{display:none}.fc.a{left:4%;top:8%}.fc.b{right:4%;top:auto;bottom:8%}.feats{grid-template-columns:minmax(0,1fr)}.stage{height:340px}}
+@media(max-width:1080px){.feats{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:860px){.steps{grid-template-columns:minmax(0,1fr)}.feats{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){.hsearch{grid-template-columns:minmax(0,1fr)}.hsearch select{border-left:0;border-top:1px solid var(--soft)}.fc.c{display:none}.fc.a{left:4%;top:8%}.fc.b{right:4%;top:auto;bottom:8%}.feats div{grid-template-columns:minmax(0,1fr);gap:6px}.stage{height:340px}}
 
 /* toast */
-.toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,20px);opacity:0;background:var(--ink);color:var(--bg);padding:12px 16px;border-radius:14px;font-size:15px;display:flex;gap:14px;align-items:center;z-index:3000;transition:.2s;pointer-events:none;max-width:calc(100% - 32px)}
+.toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,20px);opacity:0;background:var(--ink);color:var(--bg);padding:12px 16px;border-radius:14px;font-size:15px;display:flex;gap:14px;align-items:center;z-index:3000;transition:opacity .2s ease,transform .35s var(--eo);pointer-events:none;max-width:calc(100% - 32px)}
 .toast.on{opacity:1;transform:translate(-50%,0);pointer-events:auto}
 .toast button{background:none;border:0;color:var(--blue);font-weight:600;cursor:pointer;padding:4px}
 @media(max-width:760px){.toast{bottom:92px}}
+/* finitions : appui, fenêtres, mouvement réduit */
+.chip,.seg button,.tabs a,.stl button,.slot,.amb button,.card{transition:background-color .2s ease,border-color .2s ease,color .2s ease,box-shadow .2s ease,transform 160ms var(--eo)}
+.chip:active,.seg button:active,.stl button:active,.slot:active,.amb button:active,.tabs a:active{transform:scale(.97)}
+@media(hover:none){.stl button:hover{transform:none}}
+dialog[open]{animation:dlgin .22s var(--eo)}dialog[open]::backdrop{animation:dlgfade .22s ease}
+@keyframes dlgin{from{opacity:0;transform:scale(.96)}}@keyframes dlgfade{from{opacity:0}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}
 </style>
 </head>
 <body>
@@ -367,7 +371,7 @@ details.obj p{margin-top:8px;color:var(--ink)}
  <div class="wrap">
   <div class="lhero">
    <h1>Trouve des clients. Crée leur site. Vends&#8209;le.</h1>
-   <p class="sub">Créasite te montre les commerces sans site internet autour de toi, prépare leur site en deux minutes et te donne les mots pour le vendre. Gratuit, sans compte, sans carte bancaire.</p>
+   <p class="sub">Les commerces sans site autour de toi, leur site prêt en deux minutes. Gratuit, sans compte.</p>
    <form class="hsearch" id="hform" autocomplete="off">
     <input id="h-city" type="text" placeholder="Ta ville ou ton code postal" aria-label="Ville ou code postal">
     <select id="h-trade" aria-label="Métier"></select>
@@ -432,15 +436,14 @@ details.obj p{margin-top:8px;color:var(--ink)}
  <div class="lsec gray">
   <div class="wrap">
    <h2>Pensé pour ceux qui prospectent vraiment.</h2>
-   <div class="feats">
-    <div class="feat"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="4.5"/><path d="M12 12l6-6"/></svg><h3>Un rayon, pas une ville</h3><p>Une commune ou tout ce qui se trouve à 3, 5, 10 ou 20 km. Idéal quand tu habites dans un village.</p></div>
-    <div class="feat"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg><h3>Le nom du gérant</h3><p>SIREN, date de création et dirigeant, tirés de l'annuaire officiel. Tu demandes la bonne personne dès le premier appel.</p></div>
-    <div class="feat"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 12h16M12 4v16" opacity=".3"/><rect x="3" y="3" width="18" height="18" rx="4"/><path d="M8 12l3 3 5-6"/></svg><h3>Les bons prospects d'abord</h3><p>Franchises masquées, commerces « Facebook seulement » repérés, ceux qui ont un numéro en premier.</p></div>
-    <div class="feat"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><rect x="3" y="4" width="18" height="16" rx="3"/><path d="M3 9h18"/><circle cx="15" cy="15" r="2.5"/></svg><h3>Des sites uniques et animés</h3><p>Six styles, des formes générées pour chaque commerce, des animations fluides et une version téléphone soignée. Deux commerces n'ont jamais le même site.</p></div>
-    <div class="feat"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M12 3v12M7 10l5 5 5-5"/><path d="M4 19h16"/></svg><h3>Le site appartient au client</h3><p>Un fichier que tu lui remets. Pas d'hébergement imposé, pas de site qui disparaît si tu arrêtes de payer.</p></div>
-    <div class="feat"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><rect x="4" y="3" width="16" height="18" rx="3"/><path d="M8 8h8M8 12h8M8 16h5"/></svg><h3>Un vrai suivi</h3><p>Appels notés, relances datées, objectif de la semaine, chiffre d'affaires et export Excel.</p></div>
-    <div class="feat"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4"/><path d="M9 15l2 2 4-4"/></svg><h3>Réservation intégrée</h3><p>Rendez-vous, table, commande à emporter ou devis selon le métier. Les créneaux suivent ses horaires et la demande lui arrive par SMS, sans abonnement.</p></div>
-    <div class="feat"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></svg><h3>Prêt pour Google</h3><p>Fiche structurée avec horaires et adresse, titre et description soignés. Le site remonte quand on cherche son métier dans sa ville.</p></div>
+   <dl class="feats">
+    <div><dt>Un rayon, pas une ville</dt><dd>Ta commune ou tout ce qui se trouve à 3, 5, 10 ou 20 km. Idéal quand tu habites dans un village.</dd></div>
+    <div><dt>Les bons prospects d'abord</dt><dd>Franchises masquées, commerces « Facebook seulement » repérés, ceux qui ont un numéro en premier.</dd></div>
+    <div><dt>Le nom du gérant</dt><dd>SIREN, date de création et dirigeant, tirés de l'annuaire officiel. Tu demandes la bonne personne dès le premier appel.</dd></div>
+    <div><dt>Un site complet en un clic</dt><dd>Photos, textes, horaires et réservation déjà en place, adaptés au métier. Colle sa fiche Google, tout se remplit.</dd></div>
+    <div><dt>Le site appartient au client</dt><dd>Un seul fichier que tu lui remets. Pas d'hébergement imposé, pas de site qui disparaît si tu arrêtes de payer.</dd></div>
+    <div><dt>Un vrai suivi</dt><dd>Appels notés, relances datées, objectif de la semaine, chiffre d'affaires et export Excel.</dd></div>
+   </dl>
    </div>
   </div>
  </div>
@@ -477,7 +480,7 @@ details.obj p{margin-top:8px;color:var(--ink)}
  <div class="lsec">
   <div class="wrap">
    <div class="lcta">
-    <h2>Ton premier client est peut-être à deux rues de chez toi.</h2>
+    <h2>Ton premier client est <span style="white-space:nowrap">peut-être</span> à deux rues de chez toi.</h2>
     <p>Lance une recherche sur ta ville, ça prend trente secondes.</p>
     <a class="btn primary" href="#recherche">Lancer une recherche</a>
    </div>
@@ -602,7 +605,7 @@ details.obj p{margin-top:8px;color:var(--ink)}
     <div><label>Couleur</label><div class="sw" id="g-col"></div></div>
     <div><div class="lrow"><label>Photos</label><span style="display:flex;gap:6px"><button class="btn sm" type="button" id="g-add">Ajouter</button><button class="btn sm" type="button" id="g-amb">Photos d'ambiance</button></span></div>
      <div class="slots" id="g-slots"></div><input type="file" id="g-file" accept="image/*" hidden>
-     <p class="hint">Clique sur une case ou directement sur une image de l'aperçu. Tu peux aussi glisser une photo, ou la copier depuis sa fiche Google (clic droit, « Copier l'image ») puis faire Ctrl+V ici. Les photos restent sur ton appareil.</p></div>
+     <p class="hint">Des photos d'illustration sont choisies selon le métier. Clique sur une image, ici ou dans l'aperçu, pour en changer. Quand tu as ses vraies photos, glisse-les ici ou colle-les (Ctrl+V).</p></div>
     <div><label for="g-art">Formes graphiques quand il manque une photo</label><select id="g-art"><option value="auto">En haut de page seulement</option><option value="plus">Partout</option><option value="none">Aucune, texte seul</option></select></div>
     <div class="two">
      <div><label for="g-name">Nom du commerce</label><input id="g-name" type="text"></div>
@@ -672,7 +675,7 @@ details.obj p{margin-top:8px;color:var(--ink)}
 </section>
 
 <dialog id="sdlg" class="dlg sm"><h3 id="sdlg-t">Photo</h3><p class="small mute" style="margin:6px 0 16px">Prends-la sur place, demande-la au commerçant, ou copie-la depuis sa fiche Google (clic droit, « Copier l'image ») puis fais Ctrl+V.</p>
- <div class="dlg-b"><button class="btn primary" type="button" data-s="file">Choisir sur l'ordinateur</button><button class="btn" type="button" data-s="amb">Photos d'ambiance</button><button class="btn" type="button" data-s="del">Retirer la photo</button><button class="btn" type="button" data-s="x">Annuler</button></div></dialog>
+ <div class="dlg-b"><button class="btn primary" type="button" data-s="next">Autre photo d'illustration</button><button class="btn" type="button" data-s="file">Choisir sur l'ordinateur</button><button class="btn" type="button" data-s="amb">Photos d'ambiance</button><button class="btn" type="button" data-s="del">Retirer la photo</button><button class="btn" type="button" data-s="x">Annuler</button></div></dialog>
 <dialog id="amb" class="dlg"><div class="lrow" style="align-items:flex-start"><div><h3>Photos d'ambiance</h3><p class="small mute" style="margin-top:4px">Photos libres de droits pour illustrer la maquette, l'auteur est crédité en bas du site si besoin. Pour le vrai site, remplace-les par ses propres photos.</p></div><button class="btn sm" type="button" id="amb-ok">Terminé</button></div>
  <form id="amb-f" class="dlg-s"><input id="amb-q" type="search" aria-label="Rechercher des photos" placeholder="ex. bread, haircut, pizza"><button class="btn sm primary">Chercher</button></form>
  <div class="amb" id="amb-r"></div></dialog>
@@ -1340,16 +1343,16 @@ $('#gform').addEventListener('change', e => {
  if (id === 'art') { store.draft.art = e.target.value; save(); preview(); }
 });
 $('#g-src').addEventListener('change', e => { const p = store.p[e.target.value]; if (p) { store.draft = draftFrom(p); st.py = 0; pFirst = true; save(); renderGen(); } });
-$('#g-trade').addEventListener('change', e => { const d = store.draft; d.trade = e.target.value; d.x = {}; retext(d); save(); renderGen(); });
+$('#g-trade').addEventListener('change', e => { const d = store.draft; d.trade = e.target.value; d.x = {}; retext(d); save(); refreshAuto(); renderGen(); });
 $('#g-style').addEventListener('click', e => { const b = e.target.closest('button'); if (b) { store.draft.style = b.dataset.s; store.draft.color = ''; pFirst = true; regen(); } });
-$('#g-var').onclick = () => { store.draft.seed = (+store.draft.seed || 0) + 1; store.draft.color = ''; pFirst = true; regen(); };
+$('#g-var').onclick = () => { store.draft.seed = (+store.draft.seed || 0) + 1; store.draft.color = ''; pFirst = true; refreshAuto(); regen(); };
 $('#g-col').addEventListener('click', e => { const b = e.target.closest('button'); if (b) { store.draft.color = b.dataset.c; $$('#g-col button').forEach(x => x.setAttribute('aria-pressed', x === b)); $('#g-pick').value = b.dataset.c || MOT.describe(store.draft).acc; regen(); } });
 $('#g-dev').addEventListener('click', e => { const b = e.target.closest('button'); if (b) { $('#frame').dataset.d = b.dataset.d; $$('#g-dev button').forEach(x => x.setAttribute('aria-pressed', x === b)); } });
 $('#g-reset').onclick = () => { const d = store.draft; const keep = {style:d.style, seed:d.seed, color:d.color, mode:d.mode}; store.draft = Object.assign(draftFrom(store.p[d.src] || {name:d.name, trade:d.trade, city:d.cityName}), keep); save(); renderGen(); toast('Textes remis par défaut'); };
 const slug = s => (s || 'site').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '') || 'site';
-$('#g-dl').onclick = () => download(slug(store.draft.name) + '.html', siteOf(store.draft), 'text/html');
-$('#g-copy').onclick = () => copy(siteOf(store.draft));
-$('#g-open').onclick = () => { const u = URL.createObjectURL(new Blob([siteOf(store.draft)], {type:'text/html'})); const w = window.open(u, '_blank'); if (!w) toast('Ton navigateur a bloqué la fenêtre, utilise Télécharger'); };
+$('#g-dl').onclick = async () => download(slug(store.draft.name) + '.html', await siteFull(store.draft), 'text/html');
+$('#g-copy').onclick = async () => copy(await siteFull(store.draft));
+$('#g-open').onclick = async () => { const w = window.open('', '_blank'); if (!w) return toast('Ton navigateur a bloqué la fenêtre, utilise Télécharger'); w.location = URL.createObjectURL(new Blob([await siteFull(store.draft)], {type:'text/html'})); };
 /* photos : 0 principale, 1 présentation, 2 à 7 galerie. Gardées dans le navigateur (IndexedDB) */
 const SLOTS = ['Principale', 'Présentation', 'Galerie 1', 'Galerie 2', 'Galerie 3', 'Galerie 4', 'Galerie 5', 'Galerie 6'];
 const PDB = (() => {
@@ -1359,7 +1362,7 @@ const PDB = (() => {
 })();
 const phKey = () => 'ph:' + (store.draft.src || 'exemple');
 let phLoaded = null;
-async function loadPhotos() { const k = phKey(); if (phLoaded === k) return; phLoaded = k; st.photos = []; renderSlots(); const v = await PDB.get(k); if (phKey() !== k) return; st.photos = Array.isArray(v) ? v : []; renderSlots(); if (st.photos.length) preview(); }
+async function loadPhotos() { const k = phKey(); if (phLoaded === k) return; phLoaded = k; st.photos = autoPhotos(store.draft); renderSlots(); preview(); const v = await PDB.get(k); if (phKey() !== k || !Array.isArray(v) || !v.some(Boolean)) return; st.photos = v; renderSlots(); preview(); }
 function renderSlots() {
  const P = st.photos;
  $('#g-slots').innerHTML = SLOTS.map((l, i) => { const ph = P[i]; return `<div class="slot${ph ? ' on' : ''}" data-i="${i}" tabindex="0" role="button" aria-label="${l}, ${ph ? 'changer la photo' : 'ajouter une photo'}">${ph ? `<img src="${ph.src}" alt="">` : '<b>＋</b>'}<span>${l}</span>${ph ? `<button type="button" class="x" data-x="${i}" aria-label="Retirer la photo ${l}">×</button>` : ''}</div>`; }).join('');
@@ -1383,11 +1386,56 @@ function shrink(file) {
   img.src = u;
  });
 }
+/* photos d'illustration choisies automatiquement selon le métier (photos libres de Wikimedia Commons dans img/, auteur crédité quand la licence le demande) */
+const BANK = {"resto":[["resto-1.webp",1400,949],["resto-2.webp",1400,1400,"Basile Morin, CC BY-SA 4.0","https://commons.wikimedia.org/wiki/File:Inside_of_The_Greenhouse_Restaurant_with_vertical_symmetry_impression_at_the_hotel_The_Ritz-Carlton_Millenia_Singapore.jpg"],["resto-3.webp",1400,933,"Basile Morin, CC BY-SA 4.0","https://commons.wikimedia.org/wiki/File:Restaurant_room_of_Amantaka_luxury_Resort_%26_Hotel_in_Luang_Prabang_Laos.jpg"],["resto-4.webp",1400,933,"Basile Morin, CC BY-SA 4.0","https://commons.wikimedia.org/wiki/File:Restaurant_table_at_Amantaka_luxury_Resort_%26_Hotel_in_Luang_Prabang_Laos.jpg"],["resto-5.webp",1400,788,"Basile Morin, CC BY-SA 4.0","https://commons.wikimedia.org/wiki/File:The_Clifford_Pier_restaurant_at_The_Fullerton_Bay_Hotel_Singapore.jpg"],["resto-6.webp",1400,1071,"Basile Morin, CC BY-SA 4.0","https://commons.wikimedia.org/wiki/File:Row_of_round_tables_and_doors_in_restaurant_of_Amantaka_luxury_Resort_%26_Hotel_in_Luang_Prabang_Laos.jpg"]],"pizza":[["pizza-1.webp",1400,711,"Rjcastillo, CC BY-SA 4.0","https://commons.wikimedia.org/wiki/File:Pizza_Tradici%C3%B3n_Napolitana.jpg"],["pizza-2.webp",1400,938],["pizza-3.webp",1400,1050],["pizza-4.webp",1159,1400,"Arungupta408, CC BY-SA 4.0","https://commons.wikimedia.org/wiki/File:Pizza_food.jpg"],["pizza-5.webp",1400,1039,"Rhododendrites, CC BY-SA 4.0","https://commons.wikimedia.org/wiki/File:L%26B_Spumoni_Gardens_pizza_(41436).jpg"],["pizza-6.webp",1400,1110,"Petar Milošević, CC BY-SA 4.0","https://commons.wikimedia.org/wiki/File:Vegetarian_Pizza.jpg"]],"burger":[["burger-1.webp",1400,1400,"Acabashi, CC BY-SA 4.0","https://commons.wikimedia.org/wiki/File:Cheeseburger_with_onions_at_Hatfield_Heath_Festival_2017.jpg"],["burger-2.webp",1400,844,"Evan-Amos, CC BY-SA 3.0","https://commons.wikimedia.org/wiki/File:McDonald%27s_McDouble_burger.jpg"]],"sushi":[["sushi-1.webp",1400,1050],["sushi-2.webp",1400,890,"Dllu, CC BY-SA 4.0","https://commons.wikimedia.org/wiki/File:Grocery_store_sushi_from_Pittsburgh_2.jpg"],["sushi-3.webp",1400,1050],["sushi-4.webp",1400,1050,"Dllu, CC BY-SA 4.0","https://commons.wikimedia.org/wiki/File:Sushi_box_from_Yubu_by_the_Shota.jpg"],["sushi-5.webp",1400,1050],["sushi-6.webp",1400,1050]],"asian":[["asian-1.webp",1400,930],["asian-2.webp",1400,940,"Sarkar Sayantan, CC BY-SA 4.0","https://commons.wikimedia.org/wiki/File:Momo_soup_with_shrimp_and_noodles.jpg"],["asian-3.webp",1400,930]],"indian":[["indian-1.webp",1120,1400,"Sarkar Sayantan, CC BY-SA 4.0","https://commons.wikimedia.org/wiki/File:Hilsa_curry_with_aubergine_and_pumpkin.jpg"],["indian-2.webp",1400,1050,"Kalakki at Malayalam Wikipedia, CC BY-SA 2.5","https://commons.wikimedia.org/wiki/File:Meen_curry_2.JPG"],["indian-3.webp",1400,933,"https://onlybestrecipes.com/egg-curry-recipeegg-curry-recipe/, CC BY-SA 4.0","https://commons.wikimedia.org/wiki/File:Spicy_Anda_Curry.jpg"],["indian-4.webp",1400,1050],["indian-5.webp",1400,933,"Jubair1985, CC BY-SA 4.0","https://commons.wikimedia.org/wiki/File:Bangladeshi_Prawn_Curry.jpg"]],"frites":[["frites-1.webp",1400,1050],["frites-2.webp",1400,990],["frites-3.webp",1400,1400],["frites-4.webp",1400,1050],["frites-5.webp",1400,1050,"Grendelkhan, CC BY-SA 4.0","https://commons.wikimedia.org/wiki/File:Fish_and_chips_plate_with_peas.jpg"]],"kebab":[["kebab-1.webp",1400,933,"Moheen Reeyad, CC BY-SA 4.0","https://commons.wikimedia.org/wiki/File:Sultan_Kebab,_Sultan_Turkish_Restaurant,_Bussorah_Street_(201928).jpg"],["kebab-2.webp",1400,1054]],"mezze":[["mezze-1.webp",1400,930,"Nikodem Nijaki, CC BY-SA 3.0","https://commons.wikimedia.org/wiki/File:Tzatziki_meze_or_appetizer,_also_used_as_a_sauce.jpg"],["mezze-2.webp",1400,1050,"Satdeep Gill, CC BY-SA 4.0","https://commons.wikimedia.org/wiki/File:Homemade_hummus_and_pita_03.jpg"]],"cafe":[["cafe-1.webp",1072,1400],["cafe-2.webp",1400,933],["cafe-3.webp",1400,933,"Kritzolina, CC BY-SA 4.0","https://commons.wikimedia.org/wiki/File:Cup_of_espresso_02.jpg"],["cafe-4.webp",1400,937],["cafe-5.webp",1400,932,"Ezarate, CC BY-SA 4.0","https://commons.wikimedia.org/wiki/File:CocoLatte-MDP-jul2016.jpg"],["cafe-6.webp",1400,788,"Irvan Ary Maulana, CC BY-SA 4.0","https://commons.wikimedia.org/wiki/File:Matcha_tea_latte_with_rosetta_latte_art.jpg"],["cafe-7.webp",1400,1319,"Friedrich Haag, CC BY-SA 4.0","https://commons.wikimedia.org/wiki/File:Gray_espresso_cup_with_amaretto_1.jpg"]],"bar":[["bar-1.webp",1400,914,"Sumit Surai, CC BY-SA 4.0","https://commons.wikimedia.org/wiki/File:Goblet_of_Fire_Cocktail.jpg"],["bar-2.webp",1050,1400,"Matti Blume, CC BY-SA 4.0","https://commons.wikimedia.org/wiki/File:Wiki_Loves_Cocktails_at_WikiCon_2017,_2017_(1Y7A1492).jpg"],["bar-3.webp",1116,1400],["bar-4.webp",1400,1050,"Grendelkhan, CC BY-SA 3.0","https://commons.wikimedia.org/wiki/File:Welcome_cocktails_on_Fiji_Airways_910.jpg"],["bar-5.webp",1400,1400,"Ilikefood, CC BY-SA 4.0","https://commons.wikimedia.org/wiki/File:Brandy_flip_in_stemmed_cocktail_glass.jpg"],["bar-6.webp",1400,1050]],"boulang":[["boulang-1.webp",1400,933,"Dmitry Makeev, CC BY-SA 4.0","https://commons.wikimedia.org/wiki/File:Breads_of_Russia.jpg"],["boulang-2.webp",1400,934,"Virtual-Pano, CC BY-SA 4.0","https://commons.wikimedia.org/wiki/File:6312_sourdough_bread.jpg"],["boulang-3.webp",1400,1400],["boulang-4.webp",1400,877,"Dmitry Makeev, CC BY-SA 4.0","https://commons.wikimedia.org/wiki/File:Breads_of_Moskovskaya_Oblast._img_006.jpg"],["boulang-5.webp",1400,1400],["boulang-6.webp",1400,933,"Kritzolina, CC BY-SA 4.0","https://commons.wikimedia.org/wiki/File:Brown_bread_made_with_dinkel_wheat_and_millet_03.jpg"],["boulang-7.webp",935,1400,"Shixart1985, CC BY 2.0","https://commons.wikimedia.org/wiki/File:French_croissant_ready_for_sale_in_restaurant._Man_holding_croissant_on_the_black_plate.jpg"]],"patis":[["patis-1.webp",1400,803],["patis-2.webp",1400,933,"M0tty, CC BY-SA 3.0","https://commons.wikimedia.org/wiki/File:Macarons_Marcolini_02.jpg"],["patis-3.webp",1400,931,"Two Helmets Cooking, CC BY 2.0","https://commons.wikimedia.org/wiki/File:Choux_pastry_buns,_2009.jpg"],["patis-4.webp",1400,933,"Superbass, CC BY-SA 4.0","https://commons.wikimedia.org/wiki/File:2018-12-20-Turkish_pastry_with_cream_filling-1253.jpg"],["patis-5.webp",1400,1050,"RhinoMind, CC BY-SA 3.0","https://commons.wikimedia.org/wiki/File:Danish_pastry.JPG"]],"choco":[["choco-1.webp",1400,1321],["choco-2.webp",1400,933,"Kritzolina, CC BY-SA 4.0","https://commons.wikimedia.org/wiki/File:Chocolate_covered_gingerbread_cookies_02.jpg"],["choco-3.webp",1400,1082,"Chris Woodrich, CC BY-SA 4.0","https://commons.wikimedia.org/wiki/File:Chocolate_Easter_eggs_in_foil,_Canada,_2026-02-27_01.jpg"],["choco-4.webp",1400,985,"Marc-Lautenbacher, CC BY-SA 4.0","https://commons.wikimedia.org/wiki/File:Cupcakes,_chocolate_and_strawberry_flavour.jpg"]],"boucher":[["boucher-1.webp",1400,1070]],"fromage":[["fromage-1.webp",1400,1006,"Superbass, CC BY-SA 4.0","https://commons.wikimedia.org/wiki/File:Korbk%C3%A4se_SB_02_WikiCheese_Lokal_K.jpg"],["fromage-2.webp",1400,1007,"Frank Schulenburg, CC BY-SA 4.0","https://commons.wikimedia.org/wiki/File:Cowgirl_Creamery_Point_Reyes_-_Red_Hawk_cheese.jpg"],["fromage-3.webp",1400,1064,"Yann Forget, CC BY-SA 4.0","https://commons.wikimedia.org/wiki/File:Belper_M%C3%BCrggel_B,_WikiCheese_Lausanne.jpg"],["fromage-4.webp",1400,862,"Yann Forget, CC BY-SA 4.0","https://commons.wikimedia.org/wiki/File:Soubois,_WikiCheese_Lausanne,_10-2016.jpg"],["fromage-5.webp",1400,933,"Ailura, CC BY-SA 3.0 at","https://commons.wikimedia.org/wiki/File:20150125_Tobermory,_Isle_of_Mull_Cheese_-_Der_Schweizer_-_WikiLovesCheese_Vienna_8919.jpg"],["fromage-6.webp",1400,933,"Ailura, CC BY-SA 3.0 at","https://commons.wikimedia.org/wiki/File:20150125_Le_Gruy%C3%A8re_AOP_R%C3%A9serve_-_Der_Schweizer_-_WikiLovesCheese_Vienna_8830.jpg"]],"primeur":[["primeur-1.webp",1400,1050,"Hans Hillewaert, CC BY-SA 3.0","https://commons.wikimedia.org/wiki/File:Vegetable_market_in_Heraklion.jpg"],["primeur-2.webp",1400,933,"CEphoto, Uwe Aranas, CC BY-SA 3.0","https://commons.wikimedia.org/wiki/File:Kundasang_Sabah_Vegetable-Market-06.jpg"],["primeur-3.webp",1400,805,"CEphoto, Uwe Aranas, CC BY-SA 3.0","https://commons.wikimedia.org/wiki/File:Kundasang_Sabah_Vegetable-Market-09.jpg"],["primeur-4.webp",1400,930,"By en:User:Daderot., CC BY-SA 3.0","https://commons.wikimedia.org/wiki/File:Fruit_Stall_in_Barcelona_Market.jpg"],["primeur-5.webp",1400,933,"CEphoto, Uwe Aranas, CC BY-SA 3.0","https://commons.wikimedia.org/wiki/File:Kundasang_Sabah_Vegetable-Market-05.jpg"]],"poisson":[["poisson-1.webp",1400,1050,"A. J. T. Johnsingh, WWF-India and NCF, CC BY-SA 3.0","https://commons.wikimedia.org/wiki/File:Fish_market_Roing_Arunachal_DSCN3607.JPG"],["poisson-2.webp",1400,1050,"Kritzolina, CC BY-SA 4.0","https://commons.wikimedia.org/wiki/File:Fishes_for_Sale_in_Dhaka_02.jpg"]],"vin":[["vin-1.webp",1400,787,"Ka23 13, CC BY-SA 4.0","https://commons.wikimedia.org/wiki/File:WineBottles_20230715_191850.jpg"],["vin-2.webp",1400,937,"flöschen, CC BY 2.0","https://commons.wikimedia.org/wiki/File:Wine_bottles_Alko_Helsinki_Old_Market_Hall.jpg"],["vin-3.webp",1050,1400,"Mauro Cateb, CC BY-SA 4.0","https://commons.wikimedia.org/wiki/File:Wine_bottles_in_perspective.jpg"],["vin-4.webp",1400,1021,"Vyacheslav Argenberg, CC BY 4.0","https://commons.wikimedia.org/wiki/File:Tsimlyansk_wines,_Wine_bottles,_Rostov-on-Don,_Russia.jpg"],["vin-5.webp",1400,1050,"Maou Hargou Lok, CC BY-SA 4.0","https://commons.wikimedia.org/wiki/File:HK_SW_%E4%B8%8A%E7%92%B0_Sheung_Wan_%E4%BF%A1%E5%BE%B7%E4%B8%AD%E5%BF%83_Shun_Tak_Centre_mall_shop_%E9%87%91%E9%90%98%E9%85%92%E7%AA%96_Queensway_Wines_February_2020_SS2_06.jpg"]],"ferme":[["ferme-1.webp",1400,1138],["ferme-2.webp",1400,933],["ferme-3.webp",1400,1032,"Vieve Forward, CC BY-SA 2.0","https://commons.wikimedia.org/wiki/File:Children_shopping_at_the_Organic_Farm_Shop,_Abbey_Home_Farm,_Burford_Road,_Cirencester_-_geograph.org.uk_-_3295737.jpg"]],"the":[["the-1.webp",1400,933,"Jubair1985, CC BY-SA 4.0","https://commons.wikimedia.org/wiki/File:Red_Tea.jpg"],["the-2.webp",1400,959],["the-3.webp",1400,780,"Prosthetic Head, CC BY-SA 4.0","https://commons.wikimedia.org/wiki/File:TeaSet.jpg"],["the-4.webp",1400,933,"A S M Jobaer, CC BY-SA 4.0","https://commons.wikimedia.org/wiki/File:Roasted_coffee_beans_on_the_surface._01.jpg"],["the-5.webp",1400,933,"Daniel Schwen, CC BY 3.0","https://commons.wikimedia.org/wiki/File:Coffee_Beans_macro_5.jpg"],["the-6.webp",1400,1304,"AntanO, CC BY-SA 4.0","https://commons.wikimedia.org/wiki/File:Cup_of_black_tea.JPG"]],"coiff":[["coiff-1.webp",1400,788],["coiff-2.webp",1050,1400,"Mr.ちゅらさん, CC BY 4.0","https://commons.wikimedia.org/wiki/File:Hair_Salon_Yoneda%27s_3.jpg"],["coiff-4.webp",1400,933,"Tessa Bury, CC BY 4.0","https://commons.wikimedia.org/wiki/File:Village_Barber_Cutting_Station.jpg"]],"barber":[["coiff-4.webp",1400,933,"Tessa Bury, CC BY 4.0","https://commons.wikimedia.org/wiki/File:Village_Barber_Cutting_Station.jpg"],["coiff-1.webp",1400,788],["coiff-2.webp",1050,1400,"Mr.ちゅらさん, CC BY 4.0","https://commons.wikimedia.org/wiki/File:Hair_Salon_Yoneda%27s_3.jpg"]],"beaute":[["beaute-1.webp",1400,933,"Basile Morin, CC BY-SA 4.0","https://commons.wikimedia.org/wiki/File:Spa_massage_parlor_in_Amantaka_luxury_Resort_%26_Hotel_in_Luang_Prabang_Laos.jpg"],["beaute-2.webp",1400,1050,"Craft Cosmetics, CC BY-SA 4.0","https://commons.wikimedia.org/wiki/File:%D0%9A%D1%80%D0%B0%D1%84%D1%82%D0%BE%D0%B2%D0%B0%D1%8F_%D0%BA%D0%BE%D1%81%D0%BC%D0%B5%D1%82%D0%B8%D0%BA%D0%B0_Craft_Cosmetics.jpg"],["beaute-3.webp",1400,928,"Basile Morin, CC BY-SA 4.0","https://commons.wikimedia.org/wiki/File:Spa_massage_parlor_panoramic_view_in_Amantaka_luxury_Resort_%26_Hotel_in_Luang_Prabang_Laos.jpg"],["beaute-4.webp",1400,1054,"Tails Wx, CC BY-SA 4.0","https://commons.wikimedia.org/wiki/File:Queer_manicure_example.jpg"],["beaute-5.webp",1400,933],["beaute-6.webp",1400,933,"Basile Morin, CC BY-SA 4.0","https://commons.wikimedia.org/wiki/File:Spa_bathrobes_and_massage_parlor_in_Amantaka_luxury_Resort_%26_Hotel_in_Luang_Prabang_Laos.jpg"],["beaute-7.webp",1050,1400,"Theknowhau, CC BY-SA 4.0","https://commons.wikimedia.org/wiki/File:French_Manicure_with_Glitter_nail_art_on_ring_finger.jpg"]],"massage":[["beaute-1.webp",1400,933,"Basile Morin, CC BY-SA 4.0","https://commons.wikimedia.org/wiki/File:Spa_massage_parlor_in_Amantaka_luxury_Resort_%26_Hotel_in_Luang_Prabang_Laos.jpg"],["beaute-3.webp",1400,928,"Basile Morin, CC BY-SA 4.0","https://commons.wikimedia.org/wiki/File:Spa_massage_parlor_panoramic_view_in_Amantaka_luxury_Resort_%26_Hotel_in_Luang_Prabang_Laos.jpg"],["beaute-6.webp",1400,933,"Basile Morin, CC BY-SA 4.0","https://commons.wikimedia.org/wiki/File:Spa_bathrobes_and_massage_parlor_in_Amantaka_luxury_Resort_%26_Hotel_in_Luang_Prabang_Laos.jpg"],["massage-1.webp",1400,874,"Adoscam, CC BY-SA 4.0","https://commons.wikimedia.org/wiki/File:M%C3%A9lange_du_Beurre_de_karit%C3%A9_et_huiles_essentielles_dans_une_boite_pour_massage_02.jpg"]],"fleur":[["fleur-1.webp",1400,1050,"Jebulon, CC BY-SA 3.0","https://commons.wikimedia.org/wiki/File:Bouquet_de_roses_roses.jpg"],["fleur-2.webp",1050,1400,"Suyash Dwivedi, CC BY-SA 4.0","https://commons.wikimedia.org/wiki/File:Rose_and_carnation_flower_bouquet_01.jpg"],["fleur-3.webp",1400,933,"Petro Stelte, CC BY-SA 4.0","https://commons.wikimedia.org/wiki/File:Flower-bouquet-wild-flowers-Sitia-Crete-Greece.jpg"],["fleur-4.webp",974,1400],["fleur-5.webp",1050,1400,"JackyM59, CC BY-SA 4.0","https://commons.wikimedia.org/wiki/File:Bouquet_de_roses_doubles_-_Rosier_buisson.jpg"],["fleur-6.webp",1041,1400,"George Chernilevsky, CC BY 4.0","https://commons.wikimedia.org/wiki/File:Bouquet_2026_G1.jpg"],["fleur-7.webp",1400,1400,"Photo by and (c)2007 Derek Ramsey (Ram-Man). Location credit to the Chanticleer , CC BY-SA 3.0","https://commons.wikimedia.org/wiki/File:Tulip_Tulipa_clusiana_%27Lady_Jane%27_Rock_Ledge_Flower_2000px.jpg"]],"garage":[["garage-1.webp",1400,934,"Martin Vorel, CC BY-SA 4.0","https://commons.wikimedia.org/wiki/File:Car_repair_shop.jpg"],["garage-2.webp",1400,1050,"W.carter, CC BY-SA 4.0","https://commons.wikimedia.org/wiki/File:Car_repair_garage_in_Brastad.jpg"],["garage-3.webp",1400,1050,"Ermell, CC BY-SA 4.0","https://commons.wikimedia.org/wiki/File:Leimershof_7._US-Car-Treffen_1937_Ford_Mustang_Motor-20230909-RM-154942.jpg"],["garage-4.webp",1400,935,"Shixart1985, CC BY 2.0","https://commons.wikimedia.org/wiki/File:Young_mechanic_with_laptop_doing_car_diagnostic_at_automobile_repair_shop_close.jpg"],["garage-5.webp",935,1400,"Shixart1985, CC BY 2.0","https://commons.wikimedia.org/wiki/File:Old_car_mechanic_in_his_repair_shop_standing_next_to_the_car.jpg"],["garage-6.webp",1400,933,"Matti Blume, CC BY-SA 4.0","https://commons.wikimedia.org/wiki/File:Bugatti_W16,_Berlin_(1X7A3942).jpg"],["garage-7.webp",935,1400,"Shixart1985, CC BY 2.0","https://commons.wikimedia.org/wiki/File:Car_mechanic_worker_repairing_suspension_of_lifted_automobile_at_auto_repair_garage_shop.jpg"]],"pneu":[["pneu-1.webp",1400,807,"CEphoto, Uwe Aranas, CC BY-SA 3.0","https://commons.wikimedia.org/wiki/File:Gombak_Malaysia_Tyre-repair-shop-01.jpg"],["pneu-2.webp",1400,927,"Clément Bucco-Lechat, CC BY-SA 3.0","https://commons.wikimedia.org/wiki/File:Geneva_MotorShow_2013_-_Subaru_WRX_STI_tyre.jpg"],["pneu-3.webp",1400,1050,"Tokumeigakarinoaoshima, CC BY-SA 4.0","https://commons.wikimedia.org/wiki/File:The_tire_wheel_of_Honda_FIT_LUXE_2WD_(6BA-GR1).jpg"],["pneu-4.webp",1400,933,"Blood Red Sandman, CC BY 4.0","https://commons.wikimedia.org/wiki/File:All-terrain_tyre_on_Land_Rover_wheel,_Oban,_July_2020.jpg"]],"moto":[["moto-1.webp",1400,1049,"MB-one, CC BY-SA 4.0","https://commons.wikimedia.org/wiki/File:Police_motorcycle,_Ho_Chi_Minh_(LRM_20230826_171335).jpg"],["moto-2.webp",1400,898],["moto-3.webp",933,1400,"Dietmar Rabich, CC BY-SA 4.0","https://commons.wikimedia.org/wiki/File:Rome_(Italy),_Motorcycle_--_2013_--_3560.jpg"],["moto-4.webp",1400,1059,"Jules Verne Times Two, CC BY-SA 4.0","https://commons.wikimedia.org/wiki/File:Rusty_motorcycle,_Marqu%C3%AAs_S%C3%A1_da_Bandeira_Street,_Lisbon,_Portugal_julesvernex2.jpg"]],"autoec":[["autoec-1.webp",1400,933,"Lothar Spurzem, CC BY-SA 2.0 de","https://commons.wikimedia.org/wiki/File:Triumph_TR_4A_(2014-06-15_048_Sp)_Steering-wheel.JPG"],["autoec-2.webp",1400,933,"Matti Blume, CC BY-SA 4.0","https://commons.wikimedia.org/wiki/File:70_Years_Porsche_Sports_Car,_Berlin_(1X7A3958).jpg"],["autoec-3.webp",1400,680]],"plomb":[["plomb-1.webp",1400,933,"Basile Morin, CC BY-SA 4.0","https://commons.wikimedia.org/wiki/File:Bathroom_of_Khan_Pool_Suite_in_Amantaka_luxury_Resort_%26_Hotel_in_Luang_Prabang_Laos.jpg"],["plomb-2.webp",1050,1400],["plomb-3.webp",1400,933,"Isiwal, CC BY-SA 4.0","https://commons.wikimedia.org/wiki/File:Karlsbad_Kaiserbad_19th_century_bathroom-0383.jpg"],["plomb-4.webp",1400,1050]],"elec":[["elec-1.webp",1400,788,"Dmitry G, CC BY-SA 3.0","https://commons.wikimedia.org/wiki/File:Fuse_box_hager.JPG"],["elec-2.webp",1400,1050,"Dmitry G, CC BY-SA 3.0","https://commons.wikimedia.org/wiki/File:Fuse_box_for_garage.JPG"],["elec-3.webp",930,1400,"Team Massachusetts 4D Home, CC BY 2.0","https://commons.wikimedia.org/wiki/File:Electrician_Mike_Hughes_Installing_Meter_Base.jpg"],["elec-4.webp",1400,729],["elec-5.webp",1400,1274,"W.carter, CC BY-SA 4.0","https://commons.wikimedia.org/wiki/File:Old_distribution_board_in_workshop.jpg"],["elec-6.webp",1400,934,"Sid Mbog, CC BY-SA 4.0","https://commons.wikimedia.org/wiki/File:Electrician_at_work.jpg"]],"couvr":[["couvr-1.webp",1400,759,"WClarke, CC BY-SA 4.0","https://commons.wikimedia.org/wiki/File:Casita_with_roof_tiles_in_Costa_Rica.jpg"],["couvr-2.webp",1400,934,"The Cosmonaut, CC BY-SA 2.5 ca","https://commons.wikimedia.org/wiki/File:Tiled_roof_of_San_Nicol%C3%B2_l%27Arena1.jpg"],["couvr-3.webp",1400,933,"José Luiz, CC BY-SA 4.0","https://commons.wikimedia.org/wiki/File:Roof_tiles_-_Cathedral_of_Monreale_-_Italy_2015.JPG"],["couvr-4.webp",1400,1050,"W.carter, CC BY-SA 4.0","https://commons.wikimedia.org/wiki/File:Roof_tiles_packed_in_crate_1.jpg"],["couvr-5.webp",1400,1050,"László Szalai (Beyond silence), CC BY-SA 3.0","https://commons.wikimedia.org/wiki/File:Tiled_roof_in_Dubrovnik.jpg"],["couvr-6.webp",1400,883,"High Contrast, CC BY 3.0 de","https://commons.wikimedia.org/wiki/File:Ceramic_tile_roof_in_Germany,_2012.JPG"]],"menuis":[["menuis-1.webp",1400,935,"CEphoto, Uwe Aranas, CC BY-SA 3.0","https://commons.wikimedia.org/wiki/File:Carpenter-tools_Beveled-edge-chisel-two-angle-gauges-and-carpenters-pencil-01.jpg"],["menuis-2.webp",1400,935,"CEphoto, Uwe Aranas, CC BY-SA 3.0","https://commons.wikimedia.org/wiki/File:Germany_Plane-with-wood-shavings-and-carpenters-pencil-01.jpg"],["menuis-3.webp",1400,1051,"CEphoto, Uwe Aranas, CC BY-SA 3.0","https://commons.wikimedia.org/wiki/File:Singapadu_Bali_Carpenters-workshop-01.jpg"]]};
+const ALIAS = {bouche:['epicerie', 'fromage', 'primeur', 'vin'], animaux:['veto', 'chien', 'chat'], heberg:['hotel', 'gite'], bout:['boutique', 'mode', 'deco']};
+const hh = s => [...String(s)].reduce((h, c) => (Math.imul(h, 31) + c.charCodeAt(0)) >>> 0, 7);
+function photoKeys(d) {
+ const x = d.x || {}, t = d.trade, hay = String([x.cuisine, x.k, x.hd, d.name].join(' ')).normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase(), K = [];
+ const first = list => { for (const [re, k] of list) if (re.test(hay)) { K.push(k); return; } };
+ if (t === 'resto' || t === 'cafe') first([[/pizz|ital|trattoria/, 'pizza'], [/burger|smash/, 'burger'], [/sushi|japon|japan|ramen|maki/, 'sushi'], [/chin|asia|vietnam|thai|wok|\bpho\b|korean|coree/, 'asian'], [/indi|pakistan|curry|tandoori/, 'indian'], [/crep|galette|breton/, 'crepe'], [/frit|friture|chips/, 'frites'], [/kebab|tacos|doner|turkish|grill/, 'kebab'], [/liban|lebanese|grec|greek|mediterr|maroc|moroccan|couscous|mezze|oriental/, 'mezze'], [/\bbar\b|pub|biere|beer|cocktail|brasseur/, 'bar']]);
+ if (t === 'coiff' && /barb/.test(hay)) K.push('barber');
+ const byK = {butcher:'boucher', cheese:'fromage', seafood:'poisson', wine:'vin', greengrocer:'primeur', farm:'ferme', deli:'epicerie', coffee:'the', tea:'the', pastry:'patis', chocolate:'choco',
+  tattoo:'tattoo', massage:'massage', tyres:'pneu', car:'auto', motorcycle:'moto', veterinary:'veto', pet_grooming:'chien', dance:'danse', dancing_school:'danse',
+  camp_site:'camping', hotel:'hotel', guest_house:'gite', chalet:'gite', apartment:'gite', optician:'optic', bicycle:'velo', clothes:'mode', shoes:'chauss', jewelry:'bijou', books:'livre', furniture:'deco', interior_decoration:'deco', toys:'jouet'};
+ if (byK[x.k] && !(t === 'resto' && x.k === 'seafood')) K.push(byK[x.k]);
+ K.push(t, ...(ALIAS[t] || []));
+ return K.filter((k, i) => BANK[k] && K.indexOf(k) === i);
+}
+function bankPool(d) {
+ const seen = new Set(), out = [], r = hh((d.name || '') + '|' + (+d.seed || 0));
+ for (const k of photoKeys(d)) { const L = BANK[k], o = r % L.length; for (let i = 0; i < L.length; i++) { const p = L[(i + o) % L.length]; if (!seen.has(p[0])) { seen.add(p[0]); out.push(p); } } }
+ return out;
+}
+const bankPhoto = p => ({src:'img/' + p[0], auto:true, credit:p[3] ? {t:p[3], u:p[4]} : null});
+function autoPhotos(d) {
+ const pool = bankPool(d); if (!pool.length) return [];
+ const hi = Math.max(0, pool.findIndex(p => p[1] / p[2] >= 1.25)), hero = pool[hi];
+ const rest = pool.filter((p, i) => i !== hi);
+ return [hero, ...rest].slice(0, 6).map(bankPhoto);
+}
+/* remet des photos d'illustration tant que le commerçant n'a pas ses propres photos */
+function refreshAuto() { if (st.photos.some(p => p && !p.auto)) return; st.photos = autoPhotos(store.draft); PDB.del(phKey()); renderSlots(); }
+function nextAuto(i) {
+ const used = new Set(st.photos.filter(Boolean).map(p => p.src)), pool = bankPool(store.draft).map(bankPhoto);
+ const cur = st.photos[i] && st.photos[i].src, k = pool.findIndex(p => p.src === cur);
+ for (let n = 1; n <= pool.length; n++) { const p = pool[(Math.max(k, -1) + n + pool.length) % pool.length]; if (!used.has(p.src)) return p; }
+ return null;
+}
+/* au téléchargement, les photos sont intégrées au fichier : le site ne dépend de rien */
+async function inlinePhotos(P) {
+ return Promise.all(P.map(async p => {
+  if (!p || !p.src || p.src.startsWith('data:')) return p;
+  try { const r = await fetch(p.src); if (!r.ok) throw 0; const b = await r.blob(); return {...p, src:await new Promise((res, rej) => { const f = new FileReader(); f.onload = () => res(f.result); f.onerror = rej; f.readAsDataURL(b); })}; }
+  catch { return {...p, src:new URL(p.src, location.href).href}; }
+ }));
+}
+const siteFull = async d => MOT ? MOT.build(d, await inlinePhotos(st.photos), {me:store.s.me || '', meTel:store.s.tel || ''}) : '';
 /* choix d'un emplacement : depuis la grille ou en cliquant sur une image de l'aperçu */
 function pickSlot(i) {
  st.slotSel = i; const has = !!st.photos[i];
  $('#sdlg-t').textContent = i === 0 ? 'Photo principale, en haut du site' : i === 1 ? 'Photo de la présentation' : 'Photo de la galerie';
- $('#sdlg [data-s=del]').hidden = !has; $('#sdlg [data-s=file]').textContent = has ? 'Remplacer par une photo de l\'ordinateur' : 'Choisir sur l\'ordinateur';
+ $('#sdlg [data-s=del]').hidden = !has; $('#sdlg [data-s=file]').textContent = has ? 'Remplacer par une photo de l\'ordinateur' : 'Choisir sur l\'ordinateur'; $('#sdlg [data-s=next]').hidden = !bankPool(store.draft).length;
  $('#sdlg').showModal();
 }
 $('#sdlg').addEventListener('click', e => {
@@ -1395,6 +1443,7 @@ $('#sdlg').addEventListener('click', e => {
  const s = b.dataset.s, i = st.slotSel;
  if (s === 'file') { $('#g-file').dataset.i = i; $('#g-file').multiple = i >= 2; $('#g-file').click(); }
  if (s === 'amb') openAmb();
+ if (s === 'next') { const p = nextAuto(i); if (p) setPhoto(i, p); else toast('Pas d\'autre photo pour ce métier'); }
  if (s === 'del') { setPhoto(i, null); toast('Photo retirée'); }
  $('#sdlg').close();
 });

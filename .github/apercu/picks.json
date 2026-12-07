@@ -45,7 +45,7 @@
  "gite": [7, 0, 3, 11, 4],
  "camping": [13, 10, 14, 11],
  "photo": [12, 3, 13, 7, 2, "photo2:14", "photo2:12"],
- "mode": [0, 11, "boutique:5"],
+ "mode": [0, "boutique:5"],
  "chauss": [8, 3, 1],
  "bijou": [10],
  "livre": [4, 3, 5, 7],

@@ -6,13 +6,14 @@ const picks = JSON.parse(fs.readFileSync(path.join(__dirname, 'picks.json'), 'ut
 const res = JSON.parse(fs.readFileSync(path.join(process.cwd(), 'apercu', 'photos', 'results.json'), 'utf8'));
 (async () => {
   const b = await chromium.launch(); const page = await b.newPage();
-  const bank = {}, log = [];
+  const bank = {}, log = [], done = {};
   for (const [key, list] of Object.entries(picks)) {
     let n = 0;
     for (const pick of list) {
       const [from, idx] = String(pick).includes(':') ? String(pick).split(':') : [key, pick];
       const it = (res[from] || [])[+idx];
       if (!it) { log.push(`${key} ${pick} absent`); continue; }
+      if (done[from + ':' + idx]) { (bank[key] = bank[key] || []).push(done[from + ':' + idx]); continue; }
       try {
         const UA = { 'user-agent': 'CreasitePhotoBank/1.0 (https://github.com/berthemathias01-bit/cr-asite)' };
         const urls = it.thumb && it.thumb.includes('/500px-') ? [it.thumb.replace('/500px-', '/1920px-'), it.thumb.replace('/500px-', '/1280px-'), it.url] : [it.url];
@@ -23,17 +24,18 @@ const res = JSON.parse(fs.readFileSync(path.join(process.cwd(), 'apercu', 'photo
         const out = await page.evaluate(async ({ b64, type }) => {
           const blob = await (await fetch(`data:${type};base64,${b64}`)).blob();
           const bmp = await createImageBitmap(blob);
-          const k = Math.min(1, 1600 / Math.max(bmp.width, bmp.height));
+          const k = Math.min(1, 1400 / Math.max(bmp.width, bmp.height));
           const w = Math.round(bmp.width * k), h = Math.round(bmp.height * k);
           const c = new OffscreenCanvas(w, h); c.getContext('2d').drawImage(bmp, 0, 0, w, h);
-          const o = await c.convertToBlob({ type: 'image/webp', quality: 0.72 });
+          const o = await c.convertToBlob({ type: 'image/webp', quality: 0.7 });
           const fr = new FileReader(); const d = await new Promise(res => { fr.onload = () => res(fr.result); fr.readAsDataURL(o); });
           return { w, h, d };
         }, { b64: buf.toString('base64'), type });
         const file = `${key}-${++n}.webp`;
         fs.writeFileSync(path.join(OUT, file), Buffer.from(out.d.split(',')[1], 'base64'));
         const free = /^(CC0|Public domain|PD)/i.test(it.lic || '');
-        (bank[key] = bank[key] || []).push(free ? [file, out.w, out.h] : [file, out.w, out.h, `${(it.by || 'Auteur inconnu').replace(/\s+/g, ' ')} (${it.lic})`, it.land]);
+        const entry = free ? [file, out.w, out.h] : [file, out.w, out.h, `${(it.by || 'Auteur inconnu').replace(/\s+/g, ' ')}, ${it.lic}`, it.land];
+        done[from + ':' + idx] = entry; (bank[key] = bank[key] || []).push(entry);
         log.push(`${file} ${out.w}x${out.h} ${it.lic} ${it.by} ${it.land}`);
       } catch (e) { log.push(`${key} ${pick} erreur ${e.message}`); }
     }

@@ -6,7 +6,10 @@ const picks = JSON.parse(fs.readFileSync(path.join(__dirname, 'picks.json'), 'ut
 const res = JSON.parse(fs.readFileSync(path.join(process.cwd(), 'apercu', 'photos', 'results.json'), 'utf8'));
 (async () => {
   const b = await chromium.launch(); const page = await b.newPage();
-  const bank = {}, log = [], done = {};
+  const bank = {}, log = [], GOT = path.join(OUT, 'got.json');
+  const done = fs.existsSync(GOT) ? JSON.parse(fs.readFileSync(GOT, 'utf8')) : {};
+  const sleep = ms => new Promise(r => setTimeout(r, ms));
+  const used = new Set(Object.values(done).map(e => e[0]));
   for (const [key, list] of Object.entries(picks)) {
     let n = 0;
     for (const pick of list) {
@@ -17,7 +20,8 @@ const res = JSON.parse(fs.readFileSync(path.join(process.cwd(), 'apercu', 'photo
       try {
         const UA = { 'user-agent': 'CreasitePhotoBank/1.0 (https://github.com/berthemathias01-bit/cr-asite)' };
         const urls = it.thumb && it.thumb.includes('/500px-') ? [it.thumb.replace('/500px-', '/1920px-'), it.thumb.replace('/500px-', '/1280px-'), it.url] : [it.url];
-        let r; for (const u of urls) { r = await fetch(u, { headers: UA }); if (r.ok) break; }
+        let r; for (const u of urls) { for (let a = 0; a < 6; a++) { r = await fetch(u, { headers: UA }); if (r.status !== 429 && r.status < 500) break; await sleep(1000 * Math.max(+r.headers.get('retry-after') || 0, 20 * (a + 1))); } if (r.ok) break; }
+        await sleep(1500);
         if (!r.ok) throw new Error('http ' + r.status);
         const buf = Buffer.from(await r.arrayBuffer());
         const type = r.headers.get('content-type') || 'image/jpeg';
@@ -31,11 +35,11 @@ const res = JSON.parse(fs.readFileSync(path.join(process.cwd(), 'apercu', 'photo
           const fr = new FileReader(); const d = await new Promise(res => { fr.onload = () => res(fr.result); fr.readAsDataURL(o); });
           return { w, h, d };
         }, { b64: buf.toString('base64'), type });
-        const file = `${key}-${++n}.webp`;
+        let file; do file = `${key}-${++n}.webp`; while (used.has(file)); used.add(file);
         fs.writeFileSync(path.join(OUT, file), Buffer.from(out.d.split(',')[1], 'base64'));
         const free = /^(CC0|Public domain|PD)/i.test(it.lic || '');
         const entry = free ? [file, out.w, out.h] : [file, out.w, out.h, `${(it.by || 'Auteur inconnu').replace(/\s+/g, ' ')}, ${it.lic}`, it.land];
-        done[from + ':' + idx] = entry; (bank[key] = bank[key] || []).push(entry);
+        done[from + ':' + idx] = entry; (bank[key] = bank[key] || []).push(entry); fs.writeFileSync(GOT, JSON.stringify(done)); fs.writeFileSync(path.join(OUT, 'bank.json'), JSON.stringify(bank));
         log.push(`${file} ${out.w}x${out.h} ${it.lic} ${it.by} ${it.land}`);
       } catch (e) { log.push(`${key} ${pick} erreur ${e.message}`); }
     }

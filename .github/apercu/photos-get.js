@@ -1,4 +1,4 @@
-// Télécharge les photos libres choisies (picks.json) et les réduit en webp pour la banque d'images de l'appli.
+// Télécharge les photos libres choisies (picks.json, indices des planches) et les réduit en webp pour la banque d'images de l'appli.
 const { chromium } = require('playwright');
 const fs = require('fs'), path = require('path');
 const OUT = path.join(process.cwd(), 'apercu', 'img'); fs.mkdirSync(OUT, { recursive: true });
@@ -14,7 +14,9 @@ const res = JSON.parse(fs.readFileSync(path.join(process.cwd(), 'apercu', 'photo
       const it = (res[from] || [])[+idx];
       if (!it) { log.push(`${key} ${pick} absent`); continue; }
       try {
-        const r = await fetch(it.url, { headers: { 'user-agent': 'Mozilla/5.0 photo-bank' } });
+        const UA = { 'user-agent': 'CreasitePhotoBank/1.0 (https://github.com/berthemathias01-bit/cr-asite)' };
+        const urls = it.thumb && it.thumb.includes('/500px-') ? [it.thumb.replace('/500px-', '/1920px-'), it.thumb.replace('/500px-', '/1280px-'), it.url] : [it.url];
+        let r; for (const u of urls) { r = await fetch(u, { headers: UA }); if (r.ok) break; }
         if (!r.ok) throw new Error('http ' + r.status);
         const buf = Buffer.from(await r.arrayBuffer());
         const type = r.headers.get('content-type') || 'image/jpeg';
@@ -30,8 +32,9 @@ const res = JSON.parse(fs.readFileSync(path.join(process.cwd(), 'apercu', 'photo
         }, { b64: buf.toString('base64'), type });
         const file = `${key}-${++n}.webp`;
         fs.writeFileSync(path.join(OUT, file), Buffer.from(out.d.split(',')[1], 'base64'));
-        (bank[key] = bank[key] || []).push([file, out.w, out.h]);
-        log.push(`${file} ${out.w}x${out.h} ${it.src} ${it.lic} ${it.land}`);
+        const free = /^(CC0|Public domain|PD)/i.test(it.lic || '');
+        (bank[key] = bank[key] || []).push(free ? [file, out.w, out.h] : [file, out.w, out.h, `${(it.by || 'Auteur inconnu').replace(/\s+/g, ' ')} (${it.lic})`, it.land]);
+        log.push(`${file} ${out.w}x${out.h} ${it.lic} ${it.by} ${it.land}`);
       } catch (e) { log.push(`${key} ${pick} erreur ${e.message}`); }
     }
   }
